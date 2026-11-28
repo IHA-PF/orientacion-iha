@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const browser=await chromium.launch({headless:true});
+const primaryGreen="rgb(11, 85, 64)";
 const pages=[
- ["/","homepage",".os-header-start"],
- ["/es/","language landing",".iha-global-primary"],
- ["/es/prepare-su-caso/","legal intake",".iha-global-primary"],
- ["/en/prepare-your-case/","legal intake en",".iha-global-primary"],
+ ["/","homepage",".iha-nav-start"],
+ ["/es/","language landing",".iha-nav-start"],
+ ["/es/prepare-su-caso/","legal intake",".iha-nav-start"],
+ ["/en/prepare-your-case/","legal intake en",".iha-nav-start"],
  ["/orientador/","location guide","#app>.hero .btn"]
 ];
 const error=[];
@@ -31,19 +32,17 @@ try{
     assert.equal(state.markLoaded,true,path+" logo must load");
     assert.equal(state.text,"rgb(16, 16, 16)",path+" body text uses Guesty ink");
     assert.equal(state.bg,"rgb(255, 255, 255)",path+" body uses Guesty white");
-    if(cta){
-      const el=page.locator(cta).first();
-      if(await el.count()){
-        // Legacy controls animate from their initial green into the new teal.
-        // Wait for the real computed value to settle before asserting.
-        await page.waitForFunction(selector=>{
-          const node=document.querySelector(selector);
-          return !!node&&getComputedStyle(node).backgroundColor==="rgb(0, 122, 103)";
-        },cta,{timeout:3500});
-        const bg=await el.evaluate(x=>getComputedStyle(x).backgroundColor);
-        assert.equal(bg,"rgb(0, 122, 103)",path+" primary action uses Guesty teal, was "+bg);
-      }
-    }
+    const action=page.locator(cta).first();
+    await action.waitFor({state:"visible",timeout:12000});
+    await page.waitForFunction(({selector,color})=>{
+      const node=document.querySelector(selector);
+      return node&&getComputedStyle(node).backgroundColor===color;
+    },{selector:cta,color:primaryGreen},{timeout:3500});
+    const style=await action.evaluate(node=>{
+      const css=getComputedStyle(node);
+      return {background:css.backgroundColor,radius:css.borderRadius};
+    });
+    assert.deepEqual(style,{background:primaryGreen,radius:"12px"},path+" primary action uses the shared IHA style");
     const dims=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
     if(dims.scroll>dims.viewport+10){const offenders=await page.evaluate(()=>[...document.querySelectorAll("body *")].map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,classes:el.className?.toString().slice(0,75),right:Math.round(r.right),left:Math.round(r.left),width:Math.round(r.width),text:el.textContent?.trim().slice(0,35)}}).filter(o=>o.right>innerWidth+8&&o.width>0).sort((a,b)=>b.right-a.right).slice(0,12));console.log("Overflow diagnostic",path,width,JSON.stringify(offenders));}
     assert.ok(dims.scroll<=dims.viewport+10,path+" layout must not overflow: "+JSON.stringify(dims));
