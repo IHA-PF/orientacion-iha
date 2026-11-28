@@ -17,9 +17,10 @@ try{
   assert.equal(dimensions.fit,"contain");
   console.log("First screen",width,JSON.stringify({title,panel,lead}));
   if(width===1887){
-   assert.ok(title.x>90 && title.x<145 && title.y>115 && title.y<180,"title origin");
-   assert.ok(panel.x>1000 && panel.x<1140 && panel.y>350 && panel.y<445,"choice panel origin");
-   assert.ok(panel.width>630 && panel.width<760,"choice panel width");
+   const header=await box(".iha-nav-layout"), content=await box(".os-premium-inner"), footer=await box("footer > .foot-in");
+   assert.ok([header,footer].every(b=>Math.abs(b.x-content.x)<1&&Math.abs(b.width-content.width)<1),"wide-screen grid aligns header, home and footer");
+   assert.ok(Math.abs(title.x-content.x)<1&&title.y>=header.height,"title begins on the content grid");
+   assert.ok(panel.x>=title.x+title.width&&Math.abs(panel.x+panel.width-content.x-content.width)<1,"choice panel stays within the grid");
    await page.screenshot({path:"test-artifacts/home-reference-width.png"});
    const preview=await page.screenshot({type:"jpeg",quality:53});
    console.log("HOME_REVIEW="+preview.toString("base64"));
