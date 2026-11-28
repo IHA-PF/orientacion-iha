@@ -399,3 +399,159 @@ html body #app > .hero button.btn{
  color:#ffffff!important;
  border-color:#007a67!important;
 }
+
+/* IHA typography and call-to-action styles. The layer overrides legacy page rules. */
+@font-face {
+  font-family: "IHA Public Sans";
+  src: url("/fonts/public-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IHA Public Sans";
+  src: url("/fonts/public-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IHA Public Sans";
+  src: url("/fonts/public-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IHA Public Sans";
+  src: url("/fonts/public-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IHA Source Serif 4";
+  src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IHA Source Serif 4";
+  src: url("/fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer iha-coherence {
+  :root {
+    --iha-coherence-font-body: "IHA Public Sans", Arial, sans-serif;
+    --iha-coherence-font-heading: "IHA Source Serif 4", Georgia, serif;
+    --iha-action-green: #0b5540;
+    --iha-action-dark: #073d2e;
+    --iha-action-border: #25705a;
+    --iha-action-radius: 12px;
+    --iha-action-height: 48px;
+    --iha-action-padding: 19px;
+  }
+
+  :root :where(
+    body, header, main, footer, section, article, nav, p, li, dt, dd, table,
+    .lead, legend, label, input, select, textarea, button, summary, a, small,
+    .home-option-sub, .home-picker-brand, .editorial-caption, .iha-service-art-price, .home-option > span,
+    .iha-nav-layout .iha-nav-link
+  ):not(:is(.os-wordmark, .iha-wordmark-text)) {
+    font-family: var(--iha-coherence-font-body) !important;
+  }
+
+  :root :where(
+    h1, h2, h3, h4, h5, h6, .h2, .home-picker legend, .os-title
+  ),
+  :root :is(h1, h2, h3, .os-title) em {
+    font-family: var(--iha-coherence-font-heading) !important;
+    font-weight: 600 !important;
+  }
+
+  :root :where(
+    a.go, a.btn, a.iha-nav-start, a.iha-global-primary, a.iha-global-secondary,
+    .iha-global-final > a, .iha-service-hero-action, .iha-main-cta,
+    .iha-final > a, .legal360-intro-cta, .os-header-start, .os-simple-cta,
+    .os-primary-cta, .os-host-cta, a.os-host-link, .iha-sub-cta a,
+    .home-picker button[type="submit"], a.store-link, #app > .hero .btn,
+    #app a.cta, #app button.cta, .iha-intake button[type="submit"],
+    .iha-intake-draft a[href^="mailto:"], .iha-intake-draft button
+  ):not(:where(.iha-nav-original-cta, [hidden])) {
+    --iha-coherence-button-background: var(--iha-action-green);
+    --iha-coherence-button-ink: #fff;
+    --iha-coherence-button-border: var(--iha-action-green);
+    --iha-coherence-button-hover: var(--iha-action-dark);
+    --iha-coherence-button-hover-ink: #fff;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    min-height: var(--iha-action-height) !important;
+    max-width: 100%;
+    padding: 10px var(--iha-action-padding) !important;
+    border: 1px solid var(--iha-coherence-button-border) !important;
+    border-radius: var(--iha-action-radius) !important;
+    background: var(--iha-coherence-button-background) !important;
+    color: var(--iha-coherence-button-ink) !important;
+    box-shadow: none !important;
+    font: 700 15px/1.3 var(--iha-coherence-font-body) !important;
+    letter-spacing: normal !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    transform: none !important;
+    white-space: normal !important;
+
+    &:hover {
+      background: var(--iha-coherence-button-hover) !important;
+      color: var(--iha-coherence-button-hover-ink) !important;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--iha-action-border) !important;
+      outline-offset: 3px !important;
+    }
+  }
+
+  :root :where(
+    .iha-global-secondary, .home-shortcuts .store-link, .store-links .store-link,
+    .profile-detail .store-link, .store-news > .store-link, a.os-host-link,
+    .legal360-intro-cta, .iha-intake-draft button
+  ) {
+    --iha-coherence-button-background: #fff;
+    --iha-coherence-button-ink: var(--iha-action-green);
+    --iha-coherence-button-border: var(--iha-action-border);
+    --iha-coherence-button-hover: #ebf6f0;
+    --iha-coherence-button-hover-ink: var(--iha-action-dark);
+  }
+
+  :root :is(a, button, input)[style] {
+    font-family: var(--iha-coherence-font-body) !important;
+  }
+
+  :root :where(
+    a.go, a.btn, .iha-nav-start, .iha-global-primary, .iha-global-secondary,
+    .iha-service-hero-action, .iha-main-cta, .legal360-intro-cta, .os-header-start,
+    .os-primary-cta, a.store-link, #app > .hero .btn
+  )::after {
+    content: none !important;
+  }
+
+  @media (max-width: 1279px) {
+    :root {
+      --iha-action-height: 44px;
+      --iha-action-padding: 14px;
+    }
+
+    :root a.iha-nav-start {
+      font-size: 14px !important;
+      white-space: nowrap !important;
+    }
+  }
+
+  @media (max-width: 370px) {
+    :root a.iha-nav-start {
+      --iha-action-padding: 10px;
+      font-size: 13px !important;
+    }
+  }
+}
