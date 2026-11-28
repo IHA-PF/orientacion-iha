@@ -10,7 +10,7 @@
  const current=document.currentScript;
  const base=current&&current.src?new URL(".",current.src):new URL("/",location.href);
  const path=(f)=>new URL(f,base).href;
- const cssUrl=path("iha-guesty-theme.css?v=20261123-v3");
+ const cssUrl=path("iha-guesty-theme.css?v=20261128-grid");
  const existing=document.getElementById("iha-brand-theme")||document.querySelector('link[href*="iha-guesty-theme.css"]');
  if(existing){existing.id="iha-brand-theme";if(existing.href!==cssUrl)existing.href=cssUrl;}
  else {const css=document.createElement("link");css.rel="stylesheet";css.id="iha-brand-theme";css.href=cssUrl;document.head.append(css);}

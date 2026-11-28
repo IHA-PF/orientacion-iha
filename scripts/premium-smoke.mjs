@@ -29,7 +29,7 @@ try{
     // Arquitectura simple (27/11/2026): sin franja ni tarjetas genéricas repetidas en cada página.
     assert.equal(await page.locator(".iha-global-feature-card, .iha-global-trust").count(),0,path+" no generic repeated blocks");
     assert.equal(await page.locator(".iha-global-actions a").count(),2,path+" two clear actions");
-    assert.equal(await page.locator(".iha-global-visual img").evaluate(n=>n.complete && n.naturalWidth>0),true,path+" hero must load image");
+    assert.equal(await page.locator(".iha-global-visual").count(),0,path+" hero uses text and actions");
     const style=await page.locator(".iha-global-hero").evaluate(n=>getComputedStyle(n).display);
     assert.equal(style,"grid",path+" premium grid CSS should be active");
    }else{
@@ -63,7 +63,7 @@ try{
    if(lang==="es")await page.screenshot({path:"test-artifacts/legal360-home-preview-fixed.png",fullPage:false});
    await page.close();
  }
- // Transparent header acceptance: homepage, hero subpages and an illustrated service page.
+ // Header and hero spacing on the homepage and an interior page.
  for(const [path,headerSel,heroSel] of [
    ["/?lang=es","header.bar",".os-simple-home"],
    ["/es/prepare-su-caso/","body > header",".iha-global-hero"]
@@ -96,16 +96,23 @@ try{
   // A blurred dark opaque header is not a transparent header. Check actual alpha.
   const alpha=c=>{const m=c.match(/rgba?\(([^)]+)\)/);return m?(m[1].split(",")[3]===undefined?1:Number(m[1].split(",")[3])):1};
   assert.ok(alpha(style.background)<=0.5,path+" initial navbar must show underlying content (alpha <= 0.50): "+JSON.stringify(style));
-  const artwork=await page.locator(heroSel).evaluate(el=>{
-    const computed=getComputedStyle(el);
-    if(el.classList.contains("iha-global-hero"))return Boolean(el.querySelector(".iha-global-visual img")?.complete);
-    if(el.classList.contains("os-simple-home"))return !!el.querySelector(".home-preview img")?.naturalWidth;
-    return computed.backgroundImage.includes("iha-premium-");
-  });
-  assert.ok(artwork,path+" hero artwork must be behind transparent navbar");
   assert.ok(style.headerHeight>40,path+" must have a substantial nav");
-  const top=await page.locator(heroSel).boundingBox();
-  assert.ok(top&&top.y>=-3&&top.y<50,path+" must extend beneath the header: "+JSON.stringify(top));
+  const hero=await page.locator(heroSel).boundingBox();
+  if(path.includes("?lang=es")){
+    const photo=await page.locator(".home-preview img").evaluate(el=>el.complete&&el.naturalWidth>0);
+    assert.ok(photo,path+" homepage photo loads");
+    assert.ok(hero&&hero.y>=-3&&hero.y<50,path+" homepage begins beneath the header");
+  }else{
+    const bounds=await page.evaluate(()=>{
+      const edges=selector=>{
+        const {left,right}=document.querySelector(selector).getBoundingClientRect();
+        return [Math.round(left),Math.round(right)];
+      };
+      return [edges(".iha-nav-layout"),edges(".iha-global-hero"),edges("main.w"),edges("footer > .w")];
+    });
+    assert.ok(bounds.every(([left,right])=>left===bounds[0][0]&&right===bounds[0][1]),path+" common grid");
+    assert.ok(hero&&hero.y>=style.headerHeight,path+" interior hero starts below the header");
+  }
   await page.evaluate(()=>window.scrollTo(0,550));
   await page.waitForFunction(()=>document.body.classList.contains("iha-glass-scrolled"),{timeout:3000});
   // Even after scrolling, the reference header remains frosted rather than opaque.

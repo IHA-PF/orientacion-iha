@@ -435,44 +435,6 @@ const homeCopy={
   "Preços"
  ]
 };
-const artLabels={
- "es": [
-  "Alojamiento",
-  "Documentos",
-  "Pruebas",
-  "Descripción de los hechos",
-  "Documentos de respaldo",
-  "Cronología del caso",
-  "Revisión del caso"
- ],
- "en": [
-  "Property",
-  "Documents",
-  "Evidence",
-  "Statement of facts",
-  "Supporting documents",
-  "Case chronology",
-  "Case review"
- ],
- "fr": [
-  "Logement",
-  "Documents",
-  "Preuves",
-  "Exposé des faits",
-  "Pièces justificatives",
-  "Chronologie du dossier",
-  "Étude du dossier"
- ],
- "pt": [
-  "Imóvel",
-  "Documentos",
-  "Provas",
-  "Descrição dos fatos",
-  "Documentos comprobatórios",
-  "Cronologia do caso",
-  "Análise do caso"
- ]
-};
 const profileCopy={
  "es": [
   "Qué hacer según su caso",
@@ -647,38 +609,10 @@ function render(){
  introLink.href="#como-trabajamos";
  legalIntro.append(introCopy,introLink);
  wrap.prepend(legalIntro);
- const visualLabels=artLabels[lang]||artLabels.es;
  const buttons=[],panels=[];
- const circleObserver=typeof IntersectionObserver==="function" && !matchMedia("(prefers-reduced-motion: reduce)").matches
-   ?new IntersectionObserver((entries,observer)=>{
-     for(const entry of entries){
-       if(!entry.isIntersecting)continue;
-       entry.target.classList.add("circles-in-view");
-       observer.unobserve(entry.target);
-     }
-   },{threshold:.35})
-   :null;
- function serviceVisual(index){
-   const visual=make("span","service-visual visual-"+index);
-   visual.setAttribute("aria-hidden","true");
-   if(index===1){
-     const stack=make("span","evidence-stack");
-     visualLabels.slice(3,6).forEach((label,i)=>stack.append(make("span","evidence-note note-"+i,label)));
-     visual.append(stack);
-   }else{
-     const photo=make("img","");
-     photo.src=index===0?"/assets/iha-stay.jpg":"/assets/consumer-orientation.jpg?v=approved";photo.alt="";photo.width=800;photo.height=800;photo.loading="lazy";photo.decoding="async";visual.append(photo);
-     const overlay=make("span",index===0?"property-tags":"case-slip");
-     if(index===0)visualLabels.slice(0,3).forEach(label=>overlay.append(make("span","",label)));
-     else overlay.append(make("span","case-rule","IHA"),make("span","",({es:"Derechos del consumidor",en:"Consumer rights",fr:"Droits des consommateurs",pt:"Direitos do consumidor"}[lang]||"Derechos del consumidor")));
-     visual.append(overlay);
-   }
-   circleObserver?.observe(visual);
-   return visual;
- }
  const select=i=>{buttons.forEach((b,j)=>{b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j})};
  [d.hosts,d.conflicts,d.consumers].forEach((name,i)=>{
-   const tab=make("button","editorial-tab");tab.append(serviceVisual(i),make("span","editorial-caption",name));tab.type="button";tab.id="family-tab-"+i;tab.setAttribute("role","tab");
+   const tab=make("button","editorial-tab");tab.append(make("span","editorial-caption",name),make("span","editorial-description",t.tags[i]));tab.type="button";tab.id="family-tab-"+i;tab.setAttribute("role","tab");
    const panel=make("div","store-panel");panel.id="family-panel-"+i;panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);tab.setAttribute("aria-controls",panel.id);
    const copy=make("div");copy.append(make("h3","",t.heads[i]),make("p","store-copy",t.copy[i]));
    if(i===2)copy.append(link(t.cta[i],catalog+"#consumers"));
@@ -694,12 +628,11 @@ function render(){
  const [profileTitle,...stories]=profileCopy[lang]||profileCopy.es;
  const profiles=block(profileTitle);profiles.classList.add("profile-banners");
  const stack=make("div","profile-stack");profiles.append(stack);
- [[d.travel,d.proof,base+d.evidence+"/","traveller"],[d.consumers,d.case,svcBase+d.analysis+"/","buyer"],[d.hosts,d.protect,base+d.host+"/","host"]].forEach(([audience,action,url,scene],i)=>{
+ [[d.travel,d.proof,base+d.evidence+"/"],[d.consumers,d.case,svcBase+d.analysis+"/"],[d.hosts,d.protect,base+d.host+"/"]].forEach(([audience,action,url],i)=>{
    const banner=make("article","profile-banner");
-   const photo=make("img","profile-photo");photo.src="/assets/profile-"+scene+".jpg";photo.alt="";photo.loading="lazy";photo.decoding="async";
    const title=make("div","profile-title");title.append(make("h3","",stories[i][0]),make("span","profile-label",audience));
    const detail=make("div","profile-detail");detail.append(make("p","",stories[i][1]),link(action,url));
-   banner.append(photo,title,detail);stack.append(banner);
+   banner.append(title,detail);stack.append(banner);
  });
  // «Lo nuevo» (27/11/2026): las dos novedades más recientes, con su fecha y su estado, y el enlace a la página completa.
  const news={
@@ -745,4 +678,4 @@ const app=document.getElementById("app");if(!app)return;new MutationObserver(ren
 
 
 /* IHA global brand deployment for the dynamic main homepage. */
-;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261127-arc";s.defer=true;document.head.appendChild(s)})();
+;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261128-grid";s.defer=true;document.head.appendChild(s)})();

@@ -16,10 +16,6 @@ ready(()=>{
  const esc=x=>String(x).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const crumb=main.querySelector(":scope > .crumb"),h1=main.querySelector(":scope > h1"),lead=main.querySelector(":scope > .lead");
  if(!h1)return;
- const full=(h1.textContent+" "+(lead?.textContent||"")+" "+location.pathname).toLowerCase();
- const host=/anfitri|host|hôte|hosped|hospedagem|logement|alojamiento|alojamento|location courte|rental|vivienda|imóvel|inmueble|finca|rnt|pot|turism|imóvel|aluguel/.test(full);
- const conflict=/conflit|conflict|litig|reclam|claim|complaint|medi|resolv|gesti[oó]n de casos|défend/.test(full);
- const heroImage=host?"/assets/iha-premium-host.svg":conflict?"/assets/iha-premium-conflict.svg":"/assets/iha-premium-consumer.svg";
  body.classList.add("iha-global-page");
  const nav=document.createElement("nav");nav.className="iha-global-nav";nav.setAttribute("aria-label","IHA");
  for(const [name,url] of [["home",hrefs.home],["services",hrefs.services],["legal",hrefs.legal]]){const a=document.createElement("a");a.href=url;a.textContent=t[name];nav.append(a)}
@@ -42,10 +38,7 @@ ready(()=>{
    const prefer=main.querySelector('a[href*="situation=litige&asunto="]');tech.href=prefer?prefer.getAttribute("href"):hrefs.prepare;tech.textContent=t.start;}
  if(main.querySelector("#iha-intake"))action.href="#iha-intake";
  actions.append(action,tech);left.append(actions);
- const picture=document.createElement("div");picture.className="iha-global-visual";
- const img=document.createElement("img");img.src=heroImage;img.alt="";img.width=900;img.height=650;img.decoding="async";img.fetchPriority="high";picture.append(img);
- const chip=document.createElement("span");chip.className="iha-global-chip";chip.textContent=t.badge;picture.append(chip);
- top.append(left,picture); main.before(top);
+ top.append(left);main.before(top);
  const strip=document.createElement("div");strip.className="iha-global-trust";
  for(const [ic,label,sub] of [["§",t.host,t.hostSub],["◇",t.conflict,t.conflictSub],["✓",t.consumer,t.consumerSub]]){const d=document.createElement("div");d.className="iha-global-trust-item";const icon=document.createElement("span");icon.className="iha-global-trust-icon";icon.textContent=ic;const txt=document.createElement("div");const strong=document.createElement("strong");strong.textContent=label;const small=document.createElement("small");small.textContent=sub;txt.append(strong,small);d.append(icon,txt);strip.append(d)}
  /* Arquitectura simple (27/11/2026): sin franja genérica de tres tarjetas. */

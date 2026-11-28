@@ -570,3 +570,213 @@ html body #app > .hero button.btn{
     }
   }
 }
+
+/* Shared content grid and card treatments for the public site. */
+@layer iha-layout {
+  :root {
+    --iha-grid-gutter: clamp(15px, 4.167vw, 64px);
+    --iha-grid-width: min(1320px, calc(100% - 2 * var(--iha-grid-gutter)));
+    --iha-panel: #f0f7f3;
+    --iha-panel-line: #d5e4da;
+    --iha-panel-ink: #153b2e;
+    --iha-panel-text: #405d51;
+    --iha-panel-accent: #0b5540;
+    --iha-panel-radius: 16px;
+  }
+
+  :root :where(
+    body > header > .iha-nav-layout, body > footer > .foot-in, body > footer > .w,
+    body > main.w, body > main.store-wrap, body.iha-site-surface > main.page,
+    body.iha-global-page > .iha-global-hero, body.iha-global-page > .iha-global-trust,
+    #app > .os-simple-home > .os-premium-inner, #app > .w, #app > .wrap,
+    #app > .band > .in.narrow, #app > .in.narrow,
+    #iha-experience > .store-wrap, #app > .iha-subpage-experience > .iha-sub-inner,
+    body.iha-site-surface > .iha-subpage-experience > .iha-sub-inner
+  ) {
+    box-sizing: border-box !important;
+    width: var(--iha-grid-width) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  :root :where(#app > .in.narrow .psec > :is(p, ul, ol)) {
+    max-width: 76ch;
+  }
+
+  :root :where(body > .wrap:has(> #app > .hero)) {
+    box-sizing: border-box !important;
+    width: var(--iha-grid-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  :root :where(body > .wrap > #app) {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  :root :where(.iha-global-hero, .store-hero, .iha-service-hero, #app > .hero) {
+    background: var(--iha-panel) !important;
+    box-shadow: none !important;
+    border: 1px solid var(--iha-panel-line) !important;
+    border-radius: var(--iha-panel-radius) !important;
+  }
+
+  :root :where(
+    .iha-global-hero, .store-hero:has(> img[src*="iha-premium-"]),
+    .iha-service-hero:has(.iha-service-hero-art:not(:has(.iha-service-art-price)))
+  ) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+  }
+
+  :root :where(.iha-global-hero) {
+    margin-top: calc(var(--iha-glass-h, 78px) + clamp(14px, 2vw, 28px)) !important;
+    padding-top: 0 !important;
+    margin-bottom: clamp(20px, 3vw, 42px) !important;
+  }
+
+  :root :where(.iha-global-hero-copy, .iha-service-hero, .store-hero) {
+    padding: clamp(22px, 4.1vw, 58px) !important;
+  }
+
+  :root :where(.iha-global-hero-copy h1, .store-hero h1) {
+    max-width: 26ch !important;
+  }
+
+  :root :where(
+    .iha-global-visual, .iha-global-feature-card > img[src*="iha-premium-"],
+    .store-hero > img[src*="iha-premium-"],
+    .iha-service-hero-art:not(:has(.iha-service-art-price)), .service-visual, .profile-photo,
+    .iha-sub-photo > span
+  ) {
+    display: none !important;
+  }
+
+  :root :where(
+    .iha-global-hero, .iha-service-hero, .iha-service-hero-art, .profile-banner
+  )::before,
+  :root :where(.iha-service-hero-art)::after {
+    content: none !important;
+  }
+
+  :root :where(.iha-service-hero-art:has(.iha-service-art-price)) {
+    min-height: 0 !important;
+    background: #fff !important;
+    border: 1px solid var(--iha-panel-line) !important;
+    border-radius: var(--iha-panel-radius) !important;
+  }
+
+  :root :where(.iha-service-art-inner) {
+    color: var(--iha-panel-ink) !important;
+  }
+
+  :root :where(.iha-service-art-price) {
+    font-size: clamp(29px, 4vw, 52px) !important;
+  }
+
+  :root .legal360-intro-title em {
+    background: none !important;
+    color: var(--iha-panel-accent) !important;
+  }
+
+  :root :where(.editorial-services .store-tabs, .profile-stack) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: clamp(12px, 1.8vw, 24px) !important;
+  }
+
+  :root :where(.editorial-services .editorial-choice, .profile-banner) {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: start !important;
+    align-self: stretch !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: clamp(18px, 2.4vw, 32px) !important;
+    background: #fff !important;
+    border: 1px solid var(--iha-panel-line) !important;
+    border-radius: var(--iha-panel-radius) !important;
+    box-shadow: none !important;
+  }
+
+  :root :where(.profile-banner:nth-child(2), .editorial-choice:has(.editorial-tab[aria-selected="true"])) {
+    background: var(--iha-panel) !important;
+    border-color: #adc9b8 !important;
+  }
+
+  :root :where(.editorial-services .editorial-choice .editorial-tab) {
+    display: flex !important;
+    gap: 7px !important;
+  }
+
+  :root :where(.editorial-caption, .profile-title h3) {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: clamp(22px, 2.2vw, 32px) !important;
+    line-height: 1.17 !important;
+    color: var(--iha-panel-ink) !important;
+  }
+
+  :root :where(.editorial-description, .profile-detail p) {
+    display: block !important;
+    margin: 0 !important;
+    color: var(--iha-panel-text) !important;
+    font: 400 15px/1.5 "IHA Public Sans", Arial, sans-serif !important;
+    letter-spacing: normal !important;
+  }
+
+  :root :where(.editorial-services .editorial-orientation) {
+    position: static !important;
+    align-self: start !important;
+    max-width: 100% !important;
+    margin: auto 0 0 !important;
+    text-align: start !important;
+    white-space: normal !important;
+  }
+
+  :root :where(.profile-detail) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    flex: 1 1 auto !important;
+    gap: 17px !important;
+  }
+
+  :root :where(.profile-detail .store-link) {
+    margin-top: auto !important;
+  }
+
+  :root :where(.profile-label) {
+    margin-top: 9px !important;
+    padding: 4px 9px !important;
+    border: 1px solid var(--iha-panel-line) !important;
+    border-radius: 6px !important;
+    color: var(--iha-panel-accent) !important;
+    background: var(--iha-panel) !important;
+  }
+
+  :root :where(.profile-banners, .editorial-services, body > footer) {
+    scroll-margin-top: 88px;
+  }
+
+  @media (max-width: 760px) {
+    :root :where(.editorial-services .store-tabs, .profile-stack) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root .legal360-intro-title em {
+      color: CanvasText !important;
+    }
+  }
+}
