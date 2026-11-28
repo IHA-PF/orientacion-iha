@@ -25,6 +25,7 @@ on:
       - 'fr/**'
       - 'pt/**'
       - 'scripts/premium-smoke.mjs'
+      - 'scripts/home-first-screen.mjs'
       - 'iha-service-premium.css'
       - 'iha-service-premium.js'
       - 'iha-service-catalog-premium.css'
