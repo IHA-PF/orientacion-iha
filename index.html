@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Myk7H5JUMMBsAQfN5OLtWT5lfEwLKOL5WGA0AOBryAs=' 'sha256-ux032cc/Gy6kPZHClaWY8/+dqkV+VSCvS0y2rCafwv4=' 'sha256-LSRqf73op10G87MwQ+xYOHn3BLwHCfTxPFcEQzr/XBw=' 'sha256-EjZ+AIqDn4N2w4kSPgNpTYVD3+H6wveZlVNx6dQ+nVQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com https://iha-orientacion.goatcounter.com; font-src 'self'; connect-src https://iha-orientacion.goatcounter.com https://judbxagshsrgwkewvtkp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Myk7H5JUMMBsAQfN5OLtWT5lfEwLKOL5WGA0AOBryAs=' 'sha256-QGNWHB/kV9ABuOQw8ziAkAKaORblzfLhCSlkcZBpWTU=' 'sha256-LSRqf73op10G87MwQ+xYOHn3BLwHCfTxPFcEQzr/XBw=' 'sha256-EjZ+AIqDn4N2w4kSPgNpTYVD3+H6wveZlVNx6dQ+nVQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com https://iha-orientacion.goatcounter.com; font-src 'self'; connect-src https://iha-orientacion.goatcounter.com https://judbxagshsrgwkewvtkp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <script src="/iha-routes.js?v=20261127-arch"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,7 +31,7 @@ window.goatcounter = {no_onload: true};
   var view = function(){ var h = location.hash.slice(1).split("--")[0]; try { h = decodeURIComponent(h); } catch (e) {} h = h || "inicio"; if (!/^[a-z0-9-]{1,60}$/.test(h)) h = "otra-ruta"; return location.pathname + "#" + h; };
   var send = function(){ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: view()}); };
   window.addEventListener("hashchange", send);
-  var s = document.createElement("script"); s.async = true; s.src = "count.js";
+  var s = document.createElement("script"); s.async = true; s.src = "count.js?v=20261128-grid";
   s.setAttribute("data-goatcounter", "https://iha-orientacion.goatcounter.com/count");
   s.onload = function(){ send(); if (code) window.goatcounter.count({path: "origen/" + code, title: "origen/" + code, event: true}); };
   document.head.appendChild(s);
