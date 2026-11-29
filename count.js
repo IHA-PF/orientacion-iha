@@ -284,7 +284,7 @@
     link.href=new URL("iha-global-legacy.css?v=glass-v2-20261123",base).href;
     document.head.appendChild(link);
     var script=document.createElement("script");
-    script.src=new URL("iha-global-legacy.js?v=20261128-grid",base).href;
+    script.src=new URL("iha-global-legacy.js?v=20261129-public",base).href;
     script.defer=true;
     document.head.appendChild(script);
   }
@@ -294,4 +294,4 @@
 
 
 /* IHA global brand deployment: applies to all static multilingual legal pages. */
-;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261128-grid";s.defer=true;document.head.appendChild(s)})();
+;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261129-public";s.defer=true;document.head.appendChild(s)})();

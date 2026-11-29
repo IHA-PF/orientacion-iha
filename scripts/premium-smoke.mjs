@@ -48,18 +48,11 @@ try{
  for(const [lang,width] of [["es",1440],["fr",390],["en",820],["pt",1440]]){
    const page=await browser.newPage({viewport:{width,height:900}});
    await page.goto("http://127.0.0.1:8765/?lang="+lang,{waitUntil:"domcontentloaded"});
-   const image=page.locator(".home-preview img");
-   await image.waitFor({state:"visible",timeout:12000});
-   const photo=await image.evaluate(el=>({
-     src:new URL(el.currentSrc).pathname,
-     loaded:el.complete&&el.naturalWidth>=800&&el.naturalHeight>=800,
-     filter:getComputedStyle(el).filter,
-     opacity:getComputedStyle(el).opacity
-   }));
-   assert.equal(photo.src,"/assets/iha-case-review.jpg","LEGAL 360 must use the verified clear local image "+JSON.stringify(photo));
-   assert.equal(photo.loaded,true,"LEGAL 360 image must decode at full source resolution "+JSON.stringify(photo));
-   assert.equal(photo.filter,"none","LEGAL 360 image must not be visually blurred");
-   assert.equal(photo.opacity,"1","LEGAL 360 image must not be faded");
+   const diagram=page.locator(".legal360-unified .legal360-diagram");
+   await diagram.waitFor({state:"visible"});
+   assert.equal(await diagram.locator(".legal360-node-art").count(),4);
+   await diagram.locator("img").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+   assert.equal(await page.locator(".home-preview").count(),0);
    if(lang==="es")await page.screenshot({path:"test-artifacts/legal360-home-preview-fixed.png",fullPage:false});
    await page.close();
  }
@@ -99,7 +92,7 @@ try{
   assert.ok(style.headerHeight>40,path+" must have a substantial nav");
   const hero=await page.locator(heroSel).boundingBox();
   if(path.includes("?lang=es")){
-    const photo=await page.locator(".home-preview img").evaluate(el=>el.complete&&el.naturalWidth>0);
+    const photo=await page.locator(".legal360-node-art").first().evaluate(el=>el.complete&&el.naturalWidth>0);
     assert.ok(photo,path+" homepage photo loads");
     assert.ok(hero&&hero.y>=-3&&hero.y<50,path+" homepage begins beneath the header");
   }else{

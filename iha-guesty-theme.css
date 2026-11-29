@@ -780,3 +780,249 @@ html body #app > .hero button.btn{
     }
   }
 }
+
+/* IHA LEGAL 360: one introduction for the three roles. */
+
+#app .home-masthead .home-picker {
+  margin-top: 0;
+}
+
+#iha-experience .legal360-unified {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: clamp(20px, 3vw, 34px);
+  padding: clamp(30px, 5vw, 64px) 0;
+  scroll-margin-top: calc(var(--iha-glass-h, 78px) + 14px);
+}
+
+#iha-experience .legal360-unified .legal360-intro-title {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  line-height: 1.08;
+}
+
+#iha-experience .legal360-intro-summary {
+  max-width: 52ch;
+  margin: 14px 0 0;
+  color: var(--iha-panel-text);
+  line-height: 1.55;
+}
+
+#iha-experience .legal360-unified .legal360-intro-cta {
+  margin-top: 22px;
+}
+
+#iha-experience .legal360-diagram {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--iha-panel-line);
+  border-radius: var(--iha-panel-radius);
+  background: #f5faf7;
+}
+
+#iha-experience .legal360-sources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.25vw, 14px);
+}
+
+#iha-experience .legal360-node {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: clamp(8px, 1.15vw, 13px);
+  border: 1px solid #c3d9cd;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--iha-panel-ink);
+}
+
+#iha-experience .legal360-node-content {
+  min-width: 0;
+}
+
+#iha-experience .legal360-node strong,
+#iha-experience .legal360-node span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+#iha-experience .legal360-node strong {
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.2;
+}
+
+#iha-experience .legal360-node span {
+  margin-top: 3px;
+  color: var(--iha-panel-text);
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.35;
+}
+
+#iha-experience .legal360-node-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 23px;
+  height: 23px;
+  color: var(--iha-panel-accent);
+}
+
+#iha-experience .legal360-diagram svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#iha-experience .legal360-inputs {
+  display: block;
+  width: 100%;
+  height: 31px;
+  color: #397b60;
+}
+
+#iha-experience :is(.legal360-hub, .legal360-lawyer) {
+  justify-content: center;
+}
+
+#iha-experience .legal360-hub {
+  background: var(--iha-panel-accent);
+  border-color: var(--iha-panel-accent);
+  color: #fff;
+}
+
+#iha-experience .legal360-hub :is(span, .legal360-node-icon) {
+  color: #e5f5eb !important;
+}
+
+#iha-experience .legal360-exchange {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+  color: var(--iha-panel-text);
+  font-size: clamp(11px, 1vw, 13px);
+  line-height: 1.25;
+}
+
+#iha-experience .legal360-request-label {
+  text-align: right;
+}
+
+#iha-experience .legal360-exchange-arrows {
+  display: block;
+  width: 34px;
+  height: 32px;
+  color: #397b60;
+}
+
+#iha-experience .legal360-roles {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#iha-experience .legal360-role {
+  min-width: 0;
+  padding: clamp(15px, 2vw, 23px);
+  border: 1px solid var(--iha-panel-line);
+  border-radius: var(--iha-panel-radius);
+  background: var(--iha-panel);
+  overflow-wrap: anywhere;
+}
+
+#iha-experience .legal360-role h3 {
+  margin: 0 0 5px;
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  color: var(--iha-panel-ink);
+}
+
+#iha-experience .legal360-role p {
+  margin: 0;
+  color: var(--iha-panel-text);
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  #iha-experience .legal360-unified,
+  #iha-experience .legal360-roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Editorial drawings sit alongside live, translated labels and directional arrows. */
+#iha-experience .legal360-diagram {
+  background-color: #f6f4e9;
+  background-image: radial-gradient(#48694d29 .75px, transparent .9px);
+  background-size: 9px 9px;
+  border-color: #d1d6bf;
+  border-radius: 22px;
+  padding: clamp(14px, 2vw, 28px);
+}
+#iha-experience .legal360-node {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+#iha-experience .legal360-sources .legal360-node {
+  flex-direction: column;
+  text-align: center;
+  gap: 2px;
+}
+#iha-experience .legal360-node-art {
+  display: block;
+  width: clamp(78px, 8vw, 110px);
+  height: auto;
+  flex: none;
+}
+#iha-experience .legal360-hub {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 5px clamp(12px, 2vw, 24px);
+  background: #164e40;
+  border-radius: 15px;
+  box-shadow: 0 4px 0 #c2cfb6;
+}
+#iha-experience .legal360-hub strong {
+  color: #fff9e9;
+  letter-spacing: .02em;
+}
+#iha-experience .legal360-hub .legal360-node-art {width: clamp(70px, 7vw, 96px)}
+#iha-experience .legal360-exchange {padding: 7px 0 0}
+#iha-experience .legal360-lawyer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #f6f4e9;
+}
+#iha-experience .legal360-lawyer .legal360-node-art {width: clamp(72px, 7vw, 90px)}
+#iha-experience .editorial-choice,
+#iha-experience .profile-banner {
+  --photo-inset: clamp(18px, 2.4vw, 32px);
+  overflow: hidden;
+}
+#iha-experience .iha-card-photo {
+  display: block;
+  width: calc(100% + var(--photo-inset) * 2);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2.22;
+  object-fit: cover;
+  align-self: center;
+  flex: none;
+  margin: calc(-1 * var(--photo-inset)) 0 0;
+}

@@ -23,7 +23,7 @@ try {
      const banners=page.locator(".profile-banner");
      assert.equal(await banners.count(),3);
      for(const banner of await banners.all()){
-       assert.equal(await banner.locator("img").count(),0,url+" profile card uses text");
+       assert.equal(await banner.locator(".iha-card-photo").count(),1,url+" profile card photo");
        await access("."+new URL(await banner.locator("a").getAttribute("href"),base).pathname+"index.html");
      }
      if(lang==="es"&&[390,1440].includes(width)){

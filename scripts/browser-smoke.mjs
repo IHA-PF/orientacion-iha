@@ -25,17 +25,18 @@ try {
       assert.match(await page.locator("header .iha-nav-start").getAttribute("href") || "", /\/prepare/);
       // Cabecera organizada: tres menús; «Precios» lleva a la página única de servicios y precios.
       assert.equal(await page.locator("header .iha-nav-organised > details.iha-nav-menu").count(), 3);
-      assert.equal(await page.locator("header a.iha-nav-price").getAttribute("href"), catalogue);
+      assert.equal(await page.locator("header .iha-nav-foot-link[href='"+catalogue+"']").getAttribute("href"), catalogue);
       assert.equal(await page.locator("header .home-nav-agents").count(), 0);
       const pricing = await page.goto(base + catalogue);
       assert.equal(pricing?.status(), 200);
       const offers = page.locator("[aria-labelledby='iha-offer-title'] article");
       assert.equal(await offers.count(), 3);
-      await offers.nth(1).locator("summary").click();
-      assert.ok(await offers.nth(1).locator("a[href*='finca']").isVisible());
+      await offers.nth(2).locator("button").click();
+      assert.ok(await page.locator("#price-2").isVisible());
+      await offers.first().locator("button").click();
       assert.equal(await page.locator("main a[href*='online-course'], main a[href*='anfitrion-en-regla'], main a[href*='anfitriao-em-dia']").evaluateAll(links => links.filter(link => /curso|course|cours/.test(link.href)).length), 0);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), "Pricing fits viewport");
-      const startIntake = offers.first().locator("a[href*='situation=litige']");
+      const startIntake = page.locator("#price-0").locator("a[href*='situation=litige']");
       await startIntake.click();
       await page.locator("#iha-intake").waitFor({ state: "visible" });
       assert.equal(await page.locator("#intake-need").inputValue(), "litige");

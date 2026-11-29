@@ -498,31 +498,52 @@ const profileCopy={
  ]
 };
 const legal360Intro={
- "es": [
-  "IHA LEGAL 360",
-  "Su caso, sus pruebas y sus plazos en",
-  "un solo lugar",
-  "Ver cómo funciona"
- ],
- "en": [
-  "IHA LEGAL 360",
-  "Your case, evidence and deadlines in",
-  "one place",
-  "See how it works"
- ],
- "fr": [
-  "IHA LEGAL 360",
-  "Votre dossier, vos preuves et vos délais",
-  "au même endroit",
-  "Voir comment ça marche"
- ],
- "pt": [
-  "IHA LEGAL 360",
-  "Seu caso, suas provas e seus prazos em",
-  "um só lugar",
-  "Ver como funciona"
- ]
+ es:{
+  title:["Su caso, sus pruebas y sus plazos en","un solo lugar"],
+  action:"Ver cómo funciona",
+  diagram:["Cómo funciona IHA LEGAL 360","Hechos y pruebas","Documentos del alojamiento","Organización y seguimiento","Solicitud de revisión","Orientación para el solicitante","Examina el expediente a solicitud del interesado"],
+  summary:"Consumidores y anfitriones pueden organizar sus documentos y pedir a una abogada que revise su caso.",
+  roles:[
+   ["Consumidor","Describe lo ocurrido, reúne sus pruebas y sigue el avance de su reclamo."],
+   ["Anfitrión","Organiza los documentos de su alojamiento y consulta sus obligaciones."],
+   ["Abogada","Revisa el caso de quien solicita ayuda, identifica los plazos y explica el próximo paso."]
+  ]
+ },
+ en:{
+  title:["Your case, evidence and deadlines in","one place"],
+  action:"See how it works",
+  diagram:["How IHA LEGAL 360 works","Facts and evidence","Rental documents","Organisation and tracking","Review request","Guidance for the requester","Reviews the file when asked"],
+  summary:"Consumers and hosts can organise their documents and ask a lawyer to review their case.",
+  roles:[
+   ["Consumer","Describes what happened, gathers evidence and follows their claim."],
+   ["Host","Organises their rental documents and checks their obligations."],
+   ["Lawyer","Reviews the case for the person seeking help, identifies deadlines and explains the next step."]
+  ]
+ },
+ fr:{
+  title:["Votre dossier, vos preuves et vos délais","au même endroit"],
+  action:"Voir comment ça marche",
+  diagram:["Fonctionnement d’IHA LEGAL 360","Faits et justificatifs","Documents du logement","Organisation et suivi","Demande d’examen","Orientation au demandeur","Examine le dossier sur demande"],
+  summary:"Consommateurs et hôtes peuvent réunir leurs documents et demander à une avocate d’examiner leur dossier.",
+  roles:[
+   ["Consommateur","Décrit ce qui s'est passé, rassemble ses preuves et suit sa réclamation."],
+   ["Hôte","Organise les documents de son hébergement et consulte ses obligations."],
+   ["Avocate","Examine le dossier de la personne qui la sollicite, identifie les délais et explique la prochaine étape."]
+  ]
+ },
+ pt:{
+  title:["Seu caso, suas provas e seus prazos em","um só lugar"],
+  action:"Ver como funciona",
+  diagram:["Como funciona o IHA LEGAL 360","Fatos e comprovantes","Documentos da hospedagem","Organização e acompanhamento","Pedido de análise","Orientação ao solicitante","Analisa o processo quando solicitada"],
+  summary:"Consumidores e anfitriões podem organizar seus documentos e pedir que uma advogada analise seu caso.",
+  roles:[
+   ["Consumidor","Descreve o que aconteceu, reúne as provas e acompanha a reclamação."],
+   ["Anfitrião","Organiza os documentos da hospedagem e consulta suas obrigações."],
+   ["Advogada","Analisa o caso de quem solicita ajuda, identifica os prazos e explica o próximo passo."]
+  ]
+ }
 };
+
 
 function render(){
  const app=document.getElementById("app");
@@ -548,20 +569,7 @@ function render(){
    const resources=make("div","home-resources"),links=make("div","home-shortcuts");
    resources.append(make("p","",labels[2]),links);
    [base,base+d.evidence+"/",catalog].forEach((url,i)=>links.append(link(labels[i+8],url)));
-   const preview=make("a","home-preview");
-   preview.href="#como-trabajamos";preview.append(make("strong","","IHA LEGAL 360"));
-   const art=make("img","");
-   // The former consultation JPEG contained baked-in corruption (yellow/pink
-   // washout and mismatched image panels). Use a verified sharp local asset.
-   art.src="/assets/iha-case-review.jpg";
-   art.alt=({
-     es:"Profesional revisando documentación en su oficina junto a un computador portátil.",
-     fr:"Professionnelle examinant des documents dans son bureau avec un ordinateur portable.",
-     en:"Professional reviewing documents in an office alongside a laptop.",
-     pt:"Profissional analisando documentos em seu escritório com um computador portátil."
-   })[lang];
-   art.width=800;art.height=800;art.loading="eager";art.decoding="async";
-   preview.append(art);copy.append(resources,preview);
+   copy.append(resources);
    const panel=make("form","home-picker"),fieldset=make("fieldset","");
    const legend=make("legend","",labels[3]),options=make("div","home-options");
    const destinations=["litige","hebergement","consultation"];
@@ -575,8 +583,8 @@ function render(){
    destinations.forEach((topic,i)=>{
      const option=make("label","home-option"),radio=make("input","");
      radio.type="radio";radio.name="need";radio.value=topic;radio.required=true;
-     const icon=i===0?make("span","home-document-icon","≡"):make("img","");
-     if(i!==0){icon.src=i===1?"/assets/iha-stay.jpg":"/assets/iha-case-review.jpg";icon.alt="";icon.width=58;icon.height=58}
+     const icon=i===1?make("img",""):make("span","home-document-icon",i===0?"≡":"§");
+     if(i===1){icon.src="/assets/iha-stay.jpg";icon.alt="";icon.width=58;icon.height=58}
      icon.setAttribute("aria-hidden","true");
      const sub=make("small","home-option-sub",pickerSubs[i]);
      option.append(radio,icon,make("span","",offerNames[i]),sub);options.append(option);
@@ -596,19 +604,76 @@ function render(){
  const steps=grid(block(d.how));t.steps.forEach(([,title,copy])=>card(steps,title,copy));
  const services=block(d.services),tabs=make("div","store-tabs");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label",d.services);services.append(tabs);
  services.classList.add("editorial-services");wrap.prepend(services);
- const [introLabel,introLead,introEmphasis,introAction]=legal360Intro[lang]||legal360Intro.es;
- const legalIntro=make("section","legal360-intro");
+ const intro=legal360Intro[lang]||legal360Intro.es;
+ const [introLead,introEmphasis]=intro.title;
+ const legalIntro=make("section","legal360-intro legal360-unified");
  legalIntro.id="como-funciona";
  legalIntro.setAttribute("aria-labelledby","legal360-intro-title");
  const introCopy=make("div","legal360-intro-copy");
  const introHeading=make("h2","legal360-intro-title",introLead+" ");
  introHeading.id="legal360-intro-title";
  introHeading.append(make("em","",introEmphasis),".");
- introCopy.append(make("p","legal360-intro-label",introLabel),introHeading);
- const introLink=make("a","legal360-intro-cta",introAction);
+ const introLink=make("a","legal360-intro-cta",intro.action);
  introLink.href="#como-trabajamos";
- legalIntro.append(introCopy,introLink);
+ introCopy.append(make("p","legal360-intro-label","IHA LEGAL 360"),introHeading,make("p","legal360-intro-summary",intro.summary),introLink);
+ const [diagramLabel,evidence,rentalDocs,tracking,review,reply,counselTask]=intro.diagram;
+ const diagram=make("figure","legal360-diagram");
+ diagram.setAttribute("aria-label",diagramLabel);
+ const svgPath=(viewBox,path,cls)=>{
+   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   svg.setAttribute("viewBox",viewBox);
+   svg.setAttribute("aria-hidden","true");
+   if(cls)svg.setAttribute("class",cls);
+   const line=document.createElementNS(svg.namespaceURI,"path");
+   line.setAttribute("d",path);
+   svg.append(line);
+   return svg;
+ };
+ const diagramNode=(name,detail,art,kind="")=>{
+   const node=make("div","legal360-node "+kind);
+   const icon=make("img","legal360-node-art");
+   icon.src="/assets/legal360-"+art+".svg";
+   icon.alt="";
+   icon.width=140;
+   icon.height=94;
+   const content=make("div","legal360-node-content");
+   content.append(make("strong","",name),make("span","",detail));
+   node.append(icon,content);
+   return node;
+ };
+ const sources=make("div","legal360-sources");
+ sources.append(
+   diagramNode(intro.roles[0][0],evidence,"proof"),
+   diagramNode(intro.roles[1][0],rentalDocs,"house")
+ );
+ const inputs=svgPath("0 0 400 31","M98 1v10q0 4 4 4h62q4 0 4 4v10m-4-4 4 4 4-4 M302 1v10q0 4-4 4h-62q-4 0-4 4v10m-4-4 4 4 4-4","legal360-inputs");
+ inputs.setAttribute("preserveAspectRatio","none");
+ const hub=diagramNode("IHA LEGAL 360",tracking,"folder","legal360-hub");
+ const exchange=make("div","legal360-exchange");
+ const arrows=svgPath("0 0 34 32","M11 3v25m-4-4 4 4 4-4 M23 28V3m-4 4 4-4 4 4","legal360-exchange-arrows");
+ exchange.append(make("span","legal360-request-label",review),arrows,make("span","legal360-response-label",reply));
+ const lawyer=diagramNode(intro.roles[2][0],counselTask,"law","legal360-lawyer");
+ diagram.append(sources,inputs,hub,exchange,lawyer);
+ const roles=make("ul","legal360-roles");
+ intro.roles.forEach(([name,description])=>{
+   const role=make("li","legal360-role");
+   role.append(make("h3","",name),make("p","",description));
+   roles.append(role);
+ });
+ legalIntro.append(introCopy,diagram,roles);
  wrap.prepend(legalIntro);
+ const cardPhoto=asset=>{
+   const image=make("img","iha-card-photo");
+   image.src="/assets/"+asset+".webp";
+   image.alt="";
+   image.width=1000;
+   image.height=500;
+   image.loading="lazy";
+   image.decoding="async";
+   return image;
+ };
+ const servicePhotos=["service-hotes","service-plateformes","service-consommateurs"];
+ const casePhotos=["cas-reservation","cas-paiement","cas-location"];
  const buttons=[],panels=[];
  const select=i=>{buttons.forEach((b,j)=>{b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j})};
  [d.hosts,d.conflicts,d.consumers].forEach((name,i)=>{
@@ -621,7 +686,7 @@ function render(){
    const startLabels={"es":["Revisar mi alojamiento","Describir mi conflicto","Ver mis opciones"],"en":["Review my rental","Describe my dispute","See my options"],"fr":["Vérifier mon hébergement","Décrire mon litige","Voir mes options"],"pt":["Revisar minha hospedagem","Descrever meu conflito","Ver minhas opções"]};
    const startLabel=i<2?t.cta[i]:(startLabels[lang]||startLabels.es)[i];
    const start=link(startLabel,i<2?catalog+"#"+["hosts","platforms"][i]:base+d.prepare+"/?situation="+topics[i]);start.classList.add("editorial-orientation");start.setAttribute("aria-label",startLabel+" · "+name);
-   tile.append(tab,start);tabs.append(tile);
+   tile.append(cardPhoto(servicePhotos[i]),tab,start);tabs.append(tile);
    panel.append(copy);services.append(panel);buttons.push(tab);panels.push(panel);
    tab.addEventListener("click",()=>{select(i);if(matchMedia("(max-width:700px)").matches)panel.scrollIntoView({block:"center"})});tab.addEventListener("keydown",e=>{const next={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(next!==undefined){e.preventDefault();select(next);buttons[next].focus()}});
  });select(0);
@@ -632,7 +697,7 @@ function render(){
    const banner=make("article","profile-banner");
    const title=make("div","profile-title");title.append(make("h3","",stories[i][0]),make("span","profile-label",audience));
    const detail=make("div","profile-detail");detail.append(make("p","",stories[i][1]),link(action,url));
-   banner.append(title,detail);stack.append(banner);
+   banner.append(cardPhoto(casePhotos[i]),title,detail);stack.append(banner);
  });
  // «Lo nuevo» (27/11/2026): las dos novedades más recientes, con su fecha y su estado, y el enlace a la página completa.
  const news={
@@ -678,4 +743,4 @@ const app=document.getElementById("app");if(!app)return;new MutationObserver(ren
 
 
 /* IHA global brand deployment for the dynamic main homepage. */
-;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261128-grid";s.defer=true;document.head.appendChild(s)})();
+;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261129-public";s.defer=true;document.head.appendChild(s)})();

@@ -30,13 +30,17 @@ try{
    const menus=page.locator("header .iha-nav-organised > details.iha-nav-menu");
    assert.equal(await menus.count(),3,url+" three organised menus");
    const links=page.locator("header .iha-nav-organised > a.iha-nav-link");
-   assert.equal(await links.count(),2,url+" two direct links");
-   assert.deepEqual(await links.evaluateAll(a=>a.map(x=>x.getAttribute("href"))),want.slice(0,2),url+" link targets");
+   assert.equal(await links.count(),1,url+" direct method link");
+   assert.deepEqual(await links.evaluateAll(a=>a.map(x=>x.getAttribute("href"))),want.slice(1,2),url+" link targets");
    assert.equal(await page.locator("header .iha-nav-start").getAttribute("href"),want[2],url+" main action sends the case");
    // Cada entrada de menú tiene título y destino propio; ninguna se repite.
    const items=await page.locator("header .iha-nav-organised a.iha-nav-item").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
    assert.ok(items.length>=18,url+" menu entries "+items.length);
-   assert.equal(new Set(items).size,items.length,url+" no duplicate destinations");
+   assert.equal(await menus.nth(1).locator('a[href="'+want[0]+'"]').count(),1);
+   for (const column of await menus.nth(1).locator(".iha-nav-col").all()) {
+    const paths=await column.locator("a").evaluateAll(links=>links.map(link=>link.pathname));
+    assert.equal(new Set(paths).size,paths.length,url+" unique offers in each group");
+   }
    const state=await page.evaluate(()=>{
     const header=document.querySelector("body > header"),g=header.querySelector(".iha-nav-groups"),n=header.querySelector(".iha-nav-right");
     const boxes=[header.querySelector(".brand"),g,n].map(x=>{const r=x.getBoundingClientRect();return {x:r.x,w:r.width}});

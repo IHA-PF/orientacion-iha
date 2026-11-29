@@ -10,7 +10,7 @@
  const current=document.currentScript;
  const base=current&&current.src?new URL(".",current.src):new URL("/",location.href);
  const path=(f)=>new URL(f,base).href;
- const cssUrl=path("iha-guesty-theme.css?v=20261128-grid");
+ const cssUrl=path("iha-guesty-theme.css?v=20261129-public");
  const existing=document.getElementById("iha-brand-theme")||document.querySelector('link[href*="iha-guesty-theme.css"]');
  if(existing){existing.id="iha-brand-theme";if(existing.href!==cssUrl)existing.href=cssUrl;}
  else {const css=document.createElement("link");css.rel="stylesheet";css.id="iha-brand-theme";css.href=cssUrl;document.head.append(css);}
@@ -52,8 +52,8 @@
  else {
    const l=document.createElement("link");l.rel="stylesheet";l.href=navCss;document.head.append(l);
  }
- if(!document.querySelector('script[src*="iha-navigation.js?v=20261127-name"]')){
-   const scr=document.createElement("script");scr.src=path("iha-navigation.js?v=20261127-name");scr.defer=true;document.head.append(scr);
+ if(!document.querySelector('script[src*="iha-navigation.js"]')){
+   const scr=document.createElement("script");scr.src=path("iha-navigation.js?v=20261129-public");scr.defer=true;document.head.append(scr);
  }
 
 })();
