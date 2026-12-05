@@ -379,8 +379,8 @@ const tr={
 };
 const homeCopy={
  "es": [
-  "¿Problema con una reserva, una compra o una app? Sepa qué hacer.",
-  "Gratis y en 2 minutos: vea qué dice la ley en Colombia, qué pruebas guardar y dónde reclamar.",
+  "Protección jurídica en la era digital",
+  "¿Problemas con una plataforma digital, una reserva o una compra en línea? Conozca sus opciones en Colombia. Orientación inicial gratuita en 2 minutos y acompañamiento jurídico profesional según el servicio contratado.",
   "Más recursos",
   "¿Qué necesita?",
   "Una compra",
@@ -393,8 +393,8 @@ const homeCopy={
   "Precios"
  ],
  "fr": [
-  "Un problème avec une réservation, un achat ou une appli ? Sachez quoi faire.",
-  "Gratuit, en 2 minutes : ce que dit la loi colombienne, les preuves à garder et où réclamer.",
+  "Protection juridique à l’ère numérique",
+  "Un problème avec une plateforme numérique, une réservation ou un achat en ligne ? Découvrez vos options en Colombie. Orientation initiale gratuite en 2 minutes et accompagnement juridique professionnel selon la prestation choisie.",
   "Autres ressources",
   "De quoi avez-vous besoin ?",
   "Un achat",
@@ -407,8 +407,8 @@ const homeCopy={
   "Tarifs"
  ],
  "en": [
-  "Problem with a booking, a purchase or an app? Find out what to do.",
-  "Free, in 2 minutes: see what Colombian law says, what evidence to keep and where to complain.",
+  "Legal protection in the digital age",
+  "A problem with a digital platform, a booking or an online purchase? Explore your options in Colombia. Free initial guidance in 2 minutes, with professional legal support according to the service selected.",
   "More resources",
   "What do you need?",
   "A purchase",
@@ -421,8 +421,8 @@ const homeCopy={
   "Pricing"
  ],
  "pt": [
-  "Problema com uma reserva, uma compra ou um app? Saiba o que fazer.",
-  "Grátis, em 2 minutos: veja o que diz a lei colombiana, que provas guardar e onde reclamar.",
+  "Proteção jurídica na era digital",
+  "Problemas com uma plataforma digital, uma reserva ou uma compra online? Conheça suas opções na Colômbia. Orientação inicial gratuita em 2 minutos e acompanhamento jurídico profissional conforme o serviço contratado.",
   "Mais recursos",
   "Do que você precisa?",
   "Uma compra",
@@ -579,7 +579,7 @@ function render(){
    const pickerOther={"es": ["Ver el servicio y el precio", "¿Una plataforma bloqueó su cuenta o retiene sus pagos?"], "en": ["See the service and price", "Did a platform block your account or hold your payouts?"], "fr": ["Voir le service et le prix", "Une plateforme a bloqué votre compte ou retient vos paiements ?"], "pt": ["Ver o serviço e o preço", "Uma plataforma bloqueou sua conta ou retém seus pagamentos?"]}[lang]||["Ver el servicio y el precio", "¿Una plataforma bloqueó su cuenta o retiene sus pagos?"];
    const lawyerPage={"es": "/es/servicios/pregunta-escrita-a-una-abogada/", "en": "/en/services/written-question-to-a-lawyer/", "fr": "/fr/services/question-ecrite-a-une-avocate/", "pt": "/pt/servicos/pergunta-escrita-a-uma-advogada/"}[lang]||"/es/servicios/pregunta-escrita-a-una-abogada/";
    const pickerGo=["#consumidor","#anfitrion",lawyerPage];
-   const offerNames={"es":["Resolver un conflicto","Poner un alojamiento en regla","Consultar a una abogada"],"en":["Resolve a dispute","Bring a rental into compliance","Consult a lawyer"],"fr":["Résoudre un litige","Mettre un hébergement en règle","Consulter une avocate"],"pt":["Resolver um conflito","Regularizar uma hospedagem","Consultar uma advogada"]}[lang] || ["Resolver un conflicto","Poner un alojamiento en regla","Consultar a una abogada"];
+   const offerNames={"es":["Resolver un conflicto con una plataforma","Poner un alojamiento en regla","Consultar a una abogada"],"en":["Resolve a platform dispute","Bring a rental into compliance","Consult a lawyer"],"fr":["Résoudre un litige avec une plateforme","Mettre un hébergement en règle","Consulter une avocate"],"pt":["Resolver um conflito com uma plataforma","Regularizar uma hospedagem","Consultar uma advogada"]}[lang] || ["Resolver un conflicto con una plataforma","Poner un alojamiento en regla","Consultar a una abogada"];
    destinations.forEach((topic,i)=>{
      const option=make("label","home-option"),radio=make("input","");
      radio.type="radio";radio.name="need";radio.value=topic;radio.required=true;
