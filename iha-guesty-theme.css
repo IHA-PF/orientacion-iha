@@ -1071,3 +1071,116 @@ html body #app > .hero button.btn{
     :root body.iha-service-premium a.iha-request-action .iha-request-arrow { transition: none !important; translate: none !important; }
   }
 }
+
+
+/* IHA HOLOGRAPHIC EXPERIENCE v1 — isolated homepage visual layer.
+   Existing routes, translated text, form controls and legal logic remain unchanged. */
+@keyframes iha-holo-orbit{to{transform:rotate(360deg)}}
+@keyframes iha-holo-pulse{50%{opacity:.7;filter:brightness(1.16)}}
+@layer iha-coherence{
+html:has(#app .home-masthead){
+ --iha-panel-ink:#f4f8ff!important;--iha-panel-text:#c3d4e7!important;
+ --iha-panel-accent:#88e8ff!important;--iha-panel-line:#385878!important;
+ --iha-panel:#10283d!important;--iha-panel-radius:20px!important;
+}
+html body:has(#app .home-masthead){
+ color:#f4f8ff!important;background:#06101d!important;
+ background-image:radial-gradient(ellipse at 65% 12%,#123b62 0,transparent 42%),radial-gradient(ellipse at 96% 42%,#282047 0,transparent 36%)!important;
+}
+html body:has(#app .home-masthead) #app,
+html body:has(#app .home-masthead) .os-simple-home,
+html body:has(#app .home-masthead) #iha-experience{background:transparent!important;color:#f4f8ff!important}
+html body:has(#app .home-masthead)>header{
+ background:rgba(6,18,33,.84)!important;border-bottom:1px solid #436b8a!important;
+ backdrop-filter:blur(24px) saturate(140%)!important;
+}
+html body:has(#app .home-masthead)>header :is(.brand,.brand b,.iha-wordmark-text,.os-wordmark,.iha-nav-home,.iha-nav-start,.tab,.iha-nav-group-trigger,.iha-nav-mobile-button){color:#e8f7ff!important}
+html body:has(#app .home-masthead)>header .iha-nav-start{background:#153d57!important;border:1px solid #72d6f1!important}
+html body:has(#app .home-masthead)>header .iha-nav-organised{background:transparent!important}
+html body:has(#app .home-masthead)>header .iha-nav-layout.iha-nav-mobile-open>.iha-nav-organised{background:#102338!important}
+html body:has(#app .home-masthead)>header .iha-mobile-langs a{color:#c8edff!important}
+html body #app .os-premium-intro.home-masthead{
+ isolation:isolate!important;position:relative!important;overflow:hidden!important;
+ display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.86fr)!important;
+ gap:clamp(24px,5vw,80px)!important;align-items:center!important;
+ min-height:clamp(600px,77vh,900px)!important;width:min(1500px,100%)!important;
+ margin:0 auto!important;padding:clamp(36px,7vw,108px) clamp(22px,6vw,96px)!important;
+ background:radial-gradient(ellipse at 64% 47%,#12334d 0%,#071726 46%,#050c16 86%)!important;
+ border:1px solid #294c66!important;border-radius:0 0 30px 30px!important;
+ perspective:1400px!important;
+}
+html body #app .home-masthead::before{
+ content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;
+ background-image:url("/assets/iha-holographic-orb.svg");background-position:60% 48%;
+ background-size:min(82vw,1100px) auto;background-repeat:no-repeat;
+ opacity:.93;animation:iha-holo-pulse 9s ease-in-out infinite;
+}
+html body #app .home-masthead::after{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#060e1beb 0%,#06101b8c 34%,transparent 65%),linear-gradient(0deg,#06101d 0%,transparent 24%);
+}
+html body #app .home-masthead .home-copy{position:relative!important;z-index:1!important;min-width:0!important}
+html body #app .home-masthead h1{
+ color:#f5fbff!important;font-family:system-ui,sans-serif!important;font-weight:550!important;
+ font-size:clamp(2.5rem,5.4vw,5.5rem)!important;letter-spacing:-.055em!important;line-height:1.04!important;
+ text-shadow:0 3px 32px #040c17!important;
+}
+html body #app .home-masthead :is(.housing-eyebrow,.housing-trustline,.home-resources p,.home-picker-brand){
+ color:#94e8ff!important;letter-spacing:.07em!important;
+}
+html body #app .home-masthead .os-premium-lead{color:#d2e3f3!important;font-size:clamp(16px,1.5vw,21px)!important}
+html body #app .home-masthead .home-picker,
+html body #iha-experience :is(.editorial-choice,.profile-banner,.store-card,.legal360-diagram,.legal360-role){
+ background:linear-gradient(145deg,rgba(41,83,117,.45),rgba(9,23,43,.81))!important;
+ color:#edf7ff!important;border:1px solid rgba(129,214,255,.42)!important;
+ box-shadow:inset 0 1px 0 #b2edff56,0 16px 46px #0005,0 0 30px #42bce514!important;
+ border-radius:22px!important;backdrop-filter:blur(18px) saturate(125%)!important;
+}
+html body #app .home-masthead .home-picker{position:relative!important;padding:clamp(20px,3vw,36px)!important;min-width:0!important;transform:rotateY(-4deg);transition:transform .4s ease,box-shadow .4s ease!important}
+html body #app .home-masthead .home-picker:focus-within,
+html body #app .home-masthead .home-picker:hover{transform:rotateY(0);box-shadow:inset 0 1px 0 #d5f6ff8c,0 20px 54px #0006,0 0 42px #60daff30!important}
+html body #app .home-masthead .home-picker legend{color:#f4faff!important}
+html body #app .home-masthead .home-option{
+ background:rgba(19,43,65,.68)!important;color:#e9f5ff!important;border:1px solid #4b7795!important;
+ border-radius:14px!important;transition:background .2s ease,transform .2s ease,border-color .2s ease!important;
+}
+html body #app .home-masthead .home-option:has(input:checked),html body #app .home-masthead .home-option:hover{background:#1b4a68!important;border-color:#8de9ff!important;box-shadow:0 0 18px #65d9ff32!important}
+html body #app .home-masthead .home-option :is(span,small){color:#dceeff!important}
+html body #app .home-masthead :is(.home-picker-platform,.store-link){color:#b3edff!important}
+html body #app .home-masthead .home-picker button,
+html body #app .home-masthead .home-shortcuts a,
+html body #iha-experience :is(.editorial-orientation,.legal360-intro-cta,.store-closing .store-link,.store-links a){
+ color:#effaff!important;background:linear-gradient(135deg,#28546dce,#16334dce)!important;
+ border:1px solid #6bbcd7!important;border-radius:12px!important;
+ box-shadow:inset 0 1px 0 #a7edff54,0 0 18px #59dcff19!important;
+}
+html body #app .home-masthead .home-picker button:hover,html body #iha-experience a.store-link:hover{box-shadow:0 0 24px #62d7ff55!important;border-color:#b9f2ff!important}
+html body #iha-experience :is(h2,h3,.editorial-caption,.legal360-intro-title,.legal360-node strong,.profile-title h3){color:#f4f9ff!important}
+html body #iha-experience :is(p,.editorial-description,.profile-detail p,.legal360-node span,.legal360-exchange,.store-copy){color:#c3d4e7!important}
+html body #iha-experience :is(.store-link,.legal360-intro-title em,.legal360-intro-label,.profile-label,.store-news-status){color:#a1e7ff!important}
+html body #iha-experience :is(.store-panel,.housing-platform-strip,.legal360-unified,.store-section,.store-closing){background:transparent!important;color:#eff7ff!important;border-color:#365471!important}
+html body #iha-experience .housing-platform-names span{background:#10263c!important;color:#dcefff!important;border-color:#41657c!important}
+html body #iha-experience :is(.legal360-hub,.legal360-lawyer,.legal360-node){background:#102c43!important;border:1px solid #4e819d!important;color:#e4f4ff!important;box-shadow:none!important}
+html body #iha-experience :is(.legal360-inputs,.legal360-exchange-arrows){color:#8ce6ff!important}
+html body #iha-experience .iha-card-photo{filter:saturate(.83) contrast(1.07)!important}
+html body #iha-experience :is(.editorial-choice,.profile-banner,.store-card){transition:transform .25s ease,border-color .25s ease!important}
+html body #iha-experience :is(.editorial-choice,.profile-banner,.store-card):hover{transform:translateY(-3px);border-color:#9deaff!important}
+html body:has(#app .home-masthead) :focus-visible{outline-color:#9beaff!important}
+html body:has(#app .home-masthead)>footer{background:#081727!important;color:#d2e3f3!important;border-color:#385a70!important}
+html body:has(#app .home-masthead)>footer a{color:#a7e8ff!important}
+@media(max-width:760px){
+ html body #app .os-premium-intro.home-masthead{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;gap:28px!important;padding:42px 18px 36px!important}
+ html body #app .home-masthead::before{background-position:50% 8%;background-size:115% auto;opacity:.62}
+ html body #app .home-masthead::after{background:linear-gradient(180deg,#06101c40,#06101ce8 68%)}
+ html body #app .home-masthead .home-picker{transform:none!important}
+ html body #app .home-masthead h1{font-size:clamp(2.1rem,9vw,3.4rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #app .home-masthead::before{animation:none!important}
+ html body #app .home-masthead *,html body #iha-experience *{transition:none!important;animation:none!important;transform:none!important}
+}
+@media(forced-colors:active){
+ html body #app .home-masthead::before,html body #app .home-masthead::after{display:none!important}
+ html body #app .home-masthead .home-picker{backdrop-filter:none!important}
+}
+}
