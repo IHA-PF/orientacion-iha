@@ -18,6 +18,8 @@ try {
    assert.equal(await page.locator("#housing-rentals").count(),1);
    await page.goto(base+"/"+lang+"/"+slug+"/?situation=hebergement&profile=professional");
    await page.locator("#iha-intake").waitFor({state:"visible"});
+   const titles={es:"Solicitud de evaluación jurídica",en:"Request a legal assessment",fr:"Demande d’évaluation juridique",pt:"Solicitação de avaliação jurídica"};
+   assert.equal(await page.locator("main h1").innerText(),titles[lang]);
    const profile=page.locator("#intake-profile"),platform=page.locator("#intake-platform"),issue=page.locator("#intake-issue");
    assert.equal(await profile.inputValue(),"professional");
    assert.equal(await issue.locator("option").count(),6);

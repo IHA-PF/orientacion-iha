@@ -35,3 +35,10 @@ for(const [lang,path] of Object.entries(catalogues)){
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
 assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-housing-only"));
+
+const publicHome=read("index.html");
+assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
+assert.ok(publicHome.includes('"question":"Descripción de la situación"'));
+assert.ok(publicHome.includes('"question":"Description of the situation"')||publicHome.includes('"question":"Description of your situation"'));
+assert.ok(!publicHome.includes('[["Reservas","alojamiento"],["Viajes","transporte"],["Compras","otros"],["Otras apps","plataforma"]]'));
+console.log("Professional orientation wording and restricted housing shortcuts verified");
