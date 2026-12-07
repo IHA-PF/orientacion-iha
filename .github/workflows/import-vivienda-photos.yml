@@ -1,0 +1,44 @@
+name: Import approved housing photographs (one-shot)
+on:
+  push:
+    branches: [feature/vivienda-digital-positioning-20261207]
+    paths:
+      - '.github/workflows/import-vivienda-photos.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'IHA-PF/orientacion-iha' && github.ref == 'refs/heads/feature/vivienda-digital-positioning-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: feature/vivienda-digital-positioning-20261207
+          persist-credentials: true
+      - name: Download and validate three licensed images
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p assets
+          curl --fail --silent --show-error --location --proto '=https' --max-time 40 --retry 1 --max-filesize 1000000 'https://images.unsplash.com/photo-1778731660315-698ade8a0bd0?fit=crop&w=1200&h=650&fm=webp&q=80' -o 'assets/vivienda-huespedes.webp'
+          curl --fail --silent --show-error --location --proto '=https' --max-time 40 --retry 1 --max-filesize 1000000 'https://images.unsplash.com/photo-1774280960001-ce8169cfc38f?fit=crop&w=1200&h=650&fm=webp&q=80' -o 'assets/vivienda-anfitriones.webp'
+          curl --fail --silent --show-error --location --proto '=https' --max-time 40 --retry 1 --max-filesize 1000000 'https://images.unsplash.com/photo-1758691737212-3eebbc8f84ed?fit=crop&w=1200&h=650&fm=webp&q=80' -o 'assets/vivienda-profesionales.webp'
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ['huespedes','anfitriones','profesionales']:
+              p=Path('assets/vivienda-'+name+'.webp')
+              b=p.read_bytes()
+              assert 5000 < len(b) <= 1000000 and b[:4]==b'RIFF' and b[8:12]==b'WEBP', p
+              print(p, len(b))
+          PY
+      - name: Commit only the three image files to the isolated feature branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/vivienda-huespedes.webp assets/vivienda-anfitriones.webp assets/vivienda-profesionales.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Import three licensed housing photographs"
+          git push origin HEAD:refs/heads/feature/vivienda-digital-positioning-20261207
