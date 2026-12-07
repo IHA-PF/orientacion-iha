@@ -13,6 +13,9 @@ try{
   const title=await box(".home-copy h1"),panel=await box(".home-picker"),lead=await box(".home-copy .os-premium-lead");
   assert.equal(await page.locator(".legal360-unified").count(),1);
   assert.equal(await page.locator(".iha-card-photo").count(),6);
+  const photos=page.locator(".editorial-services .iha-card-photo");
+  assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp","/assets/vivienda-huespedes.webp"]);
+  await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<1000))throw new Error("Housing photo resolution");});
   console.log("First screen",width,JSON.stringify({title,panel,lead}));
   if(width===1887){
    const header=await box(".iha-nav-layout"), content=await box(".os-premium-inner"), footer=await box("footer > .foot-in");

@@ -7,3 +7,5 @@ Three stock photographs chosen as equivalents to the approved visual direction. 
 - assets/vivienda-profesionales.webp: Vitaly Gariev — https://unsplash.com/photos/pVyb2zYnl1c (source: https://images.unsplash.com/photo-1758691737212-3eebbc8f84ed)
 
 Local optimized 1200 × 650 WebP versions; no third-party image requests by visitors. Imported through a one-shot workflow restricted to the commercial feature branch. Remove this workflow after import before release. Existing assets are preserved.
+
+Import completed and the three local files inspected. Homepage and all four localized price catalogues now use these images. The one-shot import workflow has been removed. Existing photos remain in the repository for other contexts.

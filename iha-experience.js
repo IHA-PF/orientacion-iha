@@ -672,7 +672,7 @@ function render(){
    image.decoding="async";
    return image;
  };
- const servicePhotos=["service-hotes","service-plateformes","service-consommateurs"];
+ const servicePhotos=["vivienda-anfitriones","vivienda-profesionales","vivienda-huespedes"];
  const casePhotos=["cas-reservation","cas-paiement","cas-location"];
  const buttons=[],panels=[];
  const select=i=>{buttons.forEach((b,j)=>{b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j})};

@@ -75,6 +75,9 @@ try{
   await catalog.goto(base+"/"+dir+"/#hosts",{waitUntil:"domcontentloaded"});
   await catalog.waitForURL(u=>u.pathname==="/"+lang+"/"+prices+"/"&&u.hash==="#hosts",{timeout:10000});
   assert.equal(await catalog.locator("[aria-labelledby='iha-offer-title'] article").count(),3,lang+" three doors");
+  const photos=catalog.locator(".price-choices img");
+  assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-huespedes.webp","/assets/vivienda-profesionales.webp","/assets/vivienda-anfitriones.webp"]);
+  await photos.evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<1000))throw new Error("Housing photo resolution");});
   if(lang==="es")await catalog.screenshot({path:"test-artifacts/service-catalog-es-desktop.png",fullPage:false});
   await catalog.close();
  }

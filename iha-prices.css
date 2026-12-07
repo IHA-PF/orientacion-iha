@@ -12,3 +12,7 @@
 .iha-prices details {border:1px solid #cfdbd3;padding:12px 16px;border-radius:10px;margin:.5rem 0}
 .iha-prices summary {cursor:pointer;font-weight:700}
 @media(max-width:650px){.price-choices,.iha-prices .price-row{grid-template-columns:1fr}.price-choices button{display:flex;align-items:center}.price-choices img{width:72px;height:55px}.price-choices{gap:7px}}
+
+/* Larger editorial images, with unchanged tab behaviour. */
+.price-choices img{height:clamp(128px,13vw,188px);object-fit:cover;object-position:center}
+@media(max-width:650px){.price-choices img{width:105px;height:75px;flex:none}.price-choices span{padding:10px 12px}}
