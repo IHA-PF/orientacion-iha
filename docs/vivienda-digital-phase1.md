@@ -7,3 +7,9 @@ Branche de revue uniquement. Pas de fusion ni de publication autorisée à ce st
 - Fiches, anciens liens, outils et données conservés.
 - Restent à réaliser : centre de guides et menu, questionnaire complet par profil/plateforme/situation, validation du périmètre professionnel et des conflits d’intérêts avec Andrea, contrôle SEO et mobile, recette navigateur et prévisualisation isolée.
 - Le portail IHA LEGAL 360, INFORMATION DNA, les permissions, les paiements et les bases de données ne sont pas modifiés.
+
+## Phase 2
+- Menu spécialisé et bibliothèque secondaire conservant les liens antérieurs (ES/EN/FR/PT).
+- Classification facultative du dossier par profil, plateforme et situation, avec prévisualisation avant envoi volontaire. Aucun stockage ou envoi automatique.
+- Les accès au portail privé et les règles juridiques restent inchangés. Le branchement opérationnel et le contrôle d’accès doivent être validés séparément.
+- Tests statiques dédiés ajoutés à la CI. Recette navigateur et validation Andrea encore nécessaires.

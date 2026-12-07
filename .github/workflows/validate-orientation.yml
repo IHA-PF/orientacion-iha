@@ -12,6 +12,9 @@ on:
       - 'pt/**'
       - 'digital-justice-os/**'
       - 'scripts/check-simple-orientation.mjs'
+      - 'scripts/check-vivienda-positioning.mjs'
+      - 'iha-navigation.js'
+      - 'iha-intake.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,4 +28,8 @@ jobs:
         with:
           node-version: "22"
       - name: Check orientation, language links and JavaScript syntax
-        run: node scripts/check-simple-orientation.mjs
+        run: |
+          node scripts/check-simple-orientation.mjs
+          node scripts/check-vivienda-positioning.mjs
+          node --check iha-intake.js
+          node --check iha-navigation.js
