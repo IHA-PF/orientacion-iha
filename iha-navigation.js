@@ -23,7 +23,6 @@ const caseArchive=ARCHIVE_PATHS.includes(location.pathname.replace(/\/?$/,"/"));
 function enforceHousingScope(){
  const lang=languageFromPath(),words=HOUSING_SCOPE[lang]||HOUSING_SCOPE.es,main=document.querySelector("main.w");
  if(!main)return;
- const service=/\/(servicios|services|servicos)\/[^/]+\//.test(location.pathname);
  // Related links are navigation, not legal citations. Remove archived non-housing topics from the commercial pathway.
  if(!caseArchive){
    for(const section of main.querySelectorAll("section.rel")){
