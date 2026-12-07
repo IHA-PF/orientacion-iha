@@ -595,16 +595,14 @@ function render(){
      if(target.charAt(0)==="#"){if(location.hash===target)window.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash=target;}else location.assign(target)});
    // The approved visual reference is rebuilt as real HTML and SVG, not a flattened screenshot.
    const holoText={
-    es:{brand:"IHA LEGAL 360",title:"Inteligencia jurídica de la vivienda",line:"Cumplimiento · Pruebas · Cronología · Conflictos · Decisión",cta:"Explorar la plataforma",heads:["Análisis inteligente","Mapa del caso","Cronología del caso","Gestión de pruebas","Estrategia y escenarios"],items:["Documentos","Hechos","Contradicciones","Vínculos e influencias"],titles:["Trazabilidad de hechos y pruebas","Evolución de la información","Reconstrucción cronológica del caso","Estrategias de resolución inspiradas en la naturaleza"],modules:["Origen, estructura y fiabilidad","Transformación, propagación y versiones","Tiempo, secuencia y coherencia","Adaptación, cooperación y gestión de conflictos"],demo:"Visualización conceptual · tecnologías avanzadas en desarrollo",scenario:"Escenario"},
-    fr:{brand:"IHA LEGAL 360",title:"L’intelligence juridique du logement",line:"Conformité · Preuves · Chronologie · Litiges · Décision",cta:"Explorer la plateforme",heads:["Analyse intelligente","Cartographie du dossier","Chronologie du dossier","Gestion des preuves","Stratégie & scénarios"],items:["Documents","Faits","Contradictions","Liens & influences"],titles:["Traçabilité des faits et des preuves","Évolution des informations","Reconstitution chronologique du dossier","Stratégies de résolution inspirées de la nature"],modules:["Origine, structure et fiabilité","Transformation, propagation et versions","Temps, séquence et cohérence","Adaptation, coopération et gestion des conflits"],demo:"Visualisation conceptuelle · technologies avancées en développement",scenario:"Scénario"},
-    en:{brand:"IHA LEGAL 360",title:"Legal intelligence for housing",line:"Compliance · Evidence · Timeline · Disputes · Decision",cta:"Explore the platform",heads:["Intelligent analysis","Case mapping","Case timeline","Evidence management","Strategy & scenarios"],items:["Documents","Facts","Contradictions","Links & influence"],titles:["Traceability of facts and evidence","Evolution of information","Case timeline reconstruction","Nature-inspired resolution strategies"],modules:["Origin, structure and reliability","Transformation, propagation and versions","Time, sequence and consistency","Adaptation, cooperation and conflict management"],demo:"Concept visualization · advanced technologies in development",scenario:"Scenario"},
-    pt:{brand:"IHA LEGAL 360",title:"Inteligência jurídica da moradia",line:"Conformidade · Provas · Cronologia · Conflitos · Decisão",cta:"Explorar a plataforma",heads:["Análise inteligente","Mapa do caso","Cronologia do caso","Gestão de provas","Estratégia e cenários"],items:["Documentos","Fatos","Contradições","Vínculos e influências"],titles:["Rastreabilidade de fatos e provas","Evolução das informações","Reconstrução cronológica do caso","Estratégias de resolução inspiradas na natureza"],modules:["Origem, estrutura e confiabilidade","Transformação, propagação e versões","Tempo, sequência e coerência","Adaptação, cooperação e gestão de conflitos"],demo:"Visualização conceitual · tecnologias avançadas em desenvolvimento",scenario:"Cenário"}
+    es:{brand:"IHA LEGAL 360",title:"Inteligencia jurídica de la vivienda",line:"Cumplimiento · Pruebas · Cronología · Conflictos · Decisión",cta:"Explorar la plataforma",heads:["Análisis inteligente","Mapa del caso","Cronología del caso","Gestión de pruebas","Estrategia y escenarios"],items:["Documentos","Hechos","Contradicciones","Vínculos e influencias"],titles:["Trazabilidad de hechos y pruebas","Evolución de la información","Reconstrucción cronológica del caso","Estrategias de resolución"],modules:["Origen, estructura y fiabilidad","Transformación, propagación y versiones","Tiempo, secuencia y coherencia","Adaptación, cooperación y gestión de conflictos"],demo:"Visualización conceptual · tecnologías avanzadas en desarrollo",scenario:"Escenario"},
+    fr:{brand:"IHA LEGAL 360",title:"L’intelligence juridique du logement",line:"Conformité · Preuves · Chronologie · Litiges · Décision",cta:"Explorer la plateforme",heads:["Analyse intelligente","Cartographie du dossier","Chronologie du dossier","Gestion des preuves","Stratégie & scénarios"],items:["Documents","Faits","Contradictions","Liens & influences"],titles:["Traçabilité des faits & preuves","Évolution des informations","Reconstitution chronologique","Stratégies de résolution"],modules:["Origine, structure et fiabilité","Transformation, propagation et versions","Temps, séquence et cohérence","Adaptation, coopération et gestion des conflits"],demo:"Visualisation conceptuelle · technologies avancées en développement",scenario:"Scénario"},
+    en:{brand:"IHA LEGAL 360",title:"Legal intelligence for housing",line:"Compliance · Evidence · Timeline · Disputes · Decision",cta:"Explore the platform",heads:["Intelligent analysis","Case mapping","Case timeline","Evidence management","Strategy & scenarios"],items:["Documents","Facts","Contradictions","Links & influence"],titles:["Traceability of facts and evidence","Evolution of information","Case timeline reconstruction","Resolution strategies"],modules:["Origin, structure and reliability","Transformation, propagation and versions","Time, sequence and consistency","Adaptation, cooperation and conflict management"],demo:"Concept visualization · advanced technologies in development",scenario:"Scenario"},
+    pt:{brand:"IHA LEGAL 360",title:"Inteligência jurídica da moradia",line:"Conformidade · Provas · Cronologia · Conflitos · Decisão",cta:"Explorar a plataforma",heads:["Análise inteligente","Mapa do caso","Cronologia do caso","Gestão de provas","Estratégia e cenários"],items:["Documentos","Fatos","Contradições","Vínculos e influências"],titles:["Rastreabilidade de fatos e provas","Evolução das informações","Reconstrução cronológica do caso","Estratégias de resolução"],modules:["Origem, estrutura e confiabilidade","Transformação, propagação e versões","Tempo, sequência e coerência","Adaptação, cooperação e gestão de conflitos"],demo:"Visualização conceitual · tecnologias avançadas em desenvolvimento",scenario:"Cenário"}
    }[lang]||null;
    const ht=holoText||{brand:"IHA LEGAL 360",title:labels[0],line:sector.lead,cta:sector.go,heads:t.features.concat(t.stepsTitle),items:t.details,modules:t.details,demo:t.alert,scenario:"Scenario"};
    const scene=make("section","holo-scene");scene.setAttribute("aria-label",ht.brand);
    const space=make("div","holo-space");space.setAttribute("aria-hidden","true");scene.append(space);
-   const house=make("div","holo-smart-house");house.setAttribute("aria-hidden","true");scene.append(house);
-   const woman=make("div","holo-woman");woman.setAttribute("aria-hidden","true");scene.append(woman);
    const central=make("div","holo-center");
    const originalHeading=heading.textContent;
    heading.textContent=ht.title;
@@ -643,11 +641,20 @@ function render(){
    points.forEach(([x,y],i)=>graph+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===4?15:7)+'" fill="'+(i===4?'#ae73ff':'#4fd9ff')+'" opacity=".19"/><circle cx="'+x+'" cy="'+y+'" r="'+(i===4?6:3)+'" fill="'+(i===4?'#e3c9ff':'#a0f3ff')+'"/>');
    cards[1].append(svg(graph));
    let timeline='<path d="M14 84H246" stroke="#65b9ed" stroke-width="2"/>';
-   [2015,2018,2021,2024,2026].forEach((year,i)=>{let x=24+i*53;timeline+='<g><rect x="'+(x-17)+'" y="'+(26-i*3)+'" width="35" height="'+(41+i*3)+'" rx="3" fill="#78bdeb" fill-opacity=".16" stroke="#8cddff" stroke-opacity=".55"/><path d="M'+(x-10)+' 39h20m-20 7h16m-16 7h18" stroke="#b4dffa" stroke-opacity=".45"/><circle cx="'+x+'" cy="84" r="'+(i===3?7:4)+'" fill="'+(i===3?'#e5b5ff':'#8dcaff')+'"/><text x="'+x+'" y="106" text-anchor="middle" fill="#d3e7ff" font-size="10">'+year+'</text></g>'});
-   cards[2].append(svg(timeline));
+   const years=[2015,2018,2021,2024,2026];
+   years.forEach((year,i)=>{let x=24+i*53;timeline+='<g><rect x="'+(x-17)+'" y="'+(26-i*3)+'" width="35" height="'+(41+i*3)+'" rx="3" fill="#78bdeb" fill-opacity=".16" stroke="#8cddff" stroke-opacity=".55"/><path d="M'+(x-10)+' 39h20m-20 7h16m-16 7h18" stroke="#b4dffa" stroke-opacity=".45"/><circle cx="'+x+'" cy="84" r="'+(i===3?7:4)+'" fill="'+(i===3?'#e5b5ff':'#8dcaff')+'"/><text x="'+x+'" y="106" text-anchor="middle" fill="#d3e7ff" font-size="10">'+year+'</text></g>'});
+   const yearLabels=make("div","holo-years");
+   years.forEach(year=>yearLabels.append(make("span","",String(year))));
+   cards[2].append(svg(timeline),yearLabels);
    cards[3].append(svg('<g fill="#5cace0" fill-opacity=".16" stroke="#7bd4ff" stroke-opacity=".65"><rect x="5" y="15" width="57" height="78" rx="5"/><rect x="69" y="15" width="57" height="78" rx="5"/><rect x="133" y="15" width="57" height="78" rx="5"/><rect x="197" y="15" width="57" height="78" rx="5"/></g><g stroke="#b1e9ff" fill="none"><path d="M16 28h35m-35 9h35m-35 9h29m-29 9h34m-34 9h23m-23 9h29"/><circle cx="98" cy="54" r="17"/><path d="m94 44 13 10-13 10Z" fill="#9fe5ff"/><path d="M140 55h6l4-13 6 27 6-34 7 39 6-23 5 4h4"/><path d="M208 65V46a17 17 0 0 1 34 0v18m-29 10V47a12 12 0 0 1 24 0v22m-19 10V48a7 7 0 0 1 14 0v23m-9 11V49a2 2 0 0 1 4 0v27" stroke-width="1.6"/></g>'));
-   const strategy=make("div","holo-scenario-list");["A","B","C"].forEach((letter,i)=>{const line=make("div","holo-scenario");line.append(make("i",""),make("span","",ht.scenario+" "+letter));strategy.append(line)});cards[4].append(strategy);
-   const research=make("div","holo-research");(ht.titles||["Trazabilidad de hechos y pruebas","Evolución de la información","Reconstrucción cronológica del caso","Estrategias de resolución inspiradas en la naturaleza"]).forEach((title,i)=>{const item=make("div","holo-research-item");const label=make("div","");label.append(make("strong","",title),make("small","",ht.modules[i]));item.append(iconSvg(["network","layers","clock","strategy"][i]),label);research.append(item)});
+   const strategy=make("div","holo-scenario-list");
+   ["A","B","C"].forEach((letter,i)=>{
+     const line=make("div","holo-scenario");
+     line.append(make("i",""),make("span","",ht.scenario+" "+letter),make("small","",[78,56,32][i]+"%"));
+     strategy.append(line);
+   });
+   cards[4].append(strategy);
+   const research=make("div","holo-research");(ht.titles||["Trazabilidad de hechos y pruebas","Evolución de la información","Reconstrucción cronológica del caso","Estrategias de resolución"]).forEach((title,i)=>{const item=make("div","holo-research-item");const label=make("div","");label.append(make("strong","",title),make("small","",ht.modules[i]));item.append(iconSvg(["network","layers","clock","strategy"][i]),label);research.append(item)});
    scene.append(research,make("p","holo-demo",ht.demo));
    const orientation=make("div","holo-orientation");orientation.id="holo-orientation";orientation.append(copy,panel);
    hero.replaceChildren(scene,orientation);hero.classList.add("home-masthead","holo-reference-layout");
@@ -748,7 +755,7 @@ function render(){
  services.after(platformStrip);
  platformStrip.after(legalIntro);
  const [profileTitle,...stories]=profileCopy[lang]||profileCopy.es;
- const profiles=block(profileTitle);profiles.classList.add("profile-banners");
+ const profiles=block(profileTitle);profiles.id="holo-use-cases";profiles.classList.add("profile-banners");
  const stack=make("div","profile-stack");profiles.append(stack);
  [[d.travel,d.proof,base+d.evidence+"/"],[d.consumers,d.case,svcBase+d.analysis+"/"],[d.hosts,d.protect,base+d.host+"/"]].forEach(([audience,action,url],i)=>{
    const banner=make("article","profile-banner");
@@ -770,7 +777,7 @@ function render(){
   news.items.forEach(([status,title,copy])=>{const el=make("article","store-card store-news-card");el.append(make("p","store-news-status",status),make("h3","",title),make("p","",copy));list.append(el)});
   box.append(link(news.more,news.url));
  }
- const trust=block("IHA GROUP S.A.S.");trust.append(make("p","","NIT 900.365.039-8 · Medellín, Colombia"),make("p","store-copy",t.alert),link("contacto@ihasolucioneslegales.com.co","mailto:contacto@ihasolucioneslegales.com.co"));
+ const trust=block("IHA GROUP S.A.S.");trust.id="holo-about";trust.append(make("p","","NIT 900.365.039-8 · Medellín, Colombia"),make("p","store-copy",t.alert),link("contacto@ihasolucioneslegales.com.co","mailto:contacto@ihasolucioneslegales.com.co"));
  const close=block(sector.final);close.classList.add("store-closing");close.append(link(t.button,base+d.prepare+"/"));
  app.append(section);
 }
@@ -800,4 +807,4 @@ const app=document.getElementById("app");if(!app)return;new MutationObserver(ren
 
 
 /* IHA global brand deployment for the dynamic main homepage. */
-;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261207-final-editorial";s.defer=true;document.head.appendChild(s)})();
+;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261207-glass-scene";s.defer=true;document.head.appendChild(s)})();

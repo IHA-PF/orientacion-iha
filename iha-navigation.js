@@ -158,6 +158,73 @@ function init(){
  menuBtn.addEventListener("click",()=>{const open=inner.classList.toggle("iha-nav-mobile-open");menuBtn.setAttribute("aria-expanded",String(open));if(!open)closeAll()});
  nav.addEventListener("click",e=>{if(e.target.closest("a")){inner.classList.remove("iha-nav-mobile-open");menuBtn.setAttribute("aria-expanded","false");closeAll()}});
  right.addEventListener("click",e=>{if(e.target.closest("a"))closeAll()});
+ // On the cinematic home the original navigation opens below Solutions.
+ // Keep its native controls, including intake, emergency guidance and language choice.
+ const sceneLabels={
+   es:["Inicio","Soluciones","Tecnologías","Especialidades","Casos de uso","Nosotros","Buscar orientación","Novedades","Área de clientes","Inteligencia jurídica de la vivienda"],
+   en:["Home","Solutions","Technologies","Expertise","Use cases","About","Search guidance","News","Client area","Legal intelligence for housing"],
+   fr:["Accueil","Solutions","Technologies","Expertises","Cas d’usage","À propos","Rechercher une orientation","Actualités","Espace Client","Intelligence juridique du logement"],
+   pt:["Início","Soluções","Tecnologias","Especialidades","Casos de uso","Sobre","Pesquisar orientação","Novidades","Área do cliente","Inteligência jurídica da moradia"]
+ };
+ const sceneMenu=create("nav","holo-navigation");
+ const sceneTools=create("div","holo-utilities");
+ const wordmark=create("span","holo-wordmark");
+ wordmark.append(create("strong","","IHA LEGAL 360"),create("small",""));
+ wordmark.setAttribute("aria-hidden","true");
+
+ const sceneStart=start.cloneNode(true);
+ sceneStart.className="holo-nav-intake";
+ if(location.pathname==="/"){
+   brand.append(wordmark); nav.append(sceneStart); inner.insertBefore(sceneMenu,nav); right.prepend(sceneTools);
+ }
+ const closeSolutions=()=>{
+   inner.classList.remove("holo-solutions-open");
+   sceneMenu.querySelector("button")?.setAttribute("aria-expanded","false");
+ };
+ function syncSceneMenu(code){
+   const w=sceneLabels[code]||sceneLabels.es;
+   wordmark.lastChild.textContent=w[9];
+   sceneMenu.replaceChildren(); sceneTools.replaceChildren();
+   sceneMenu.setAttribute("aria-label",(messages[code]||messages.es).nav);
+   const startPage=lnk(w[0],"/?lang="+code,"holo-nav-current");
+   startPage.setAttribute("aria-current","page");
+   const solutions=create("button","holo-nav-solutions",w[1]);
+   solutions.type="button"; solutions.setAttribute("aria-controls",menuId);
+   solutions.setAttribute("aria-expanded","false");
+   solutions.addEventListener("click",()=>{
+     const opened=inner.classList.toggle("holo-solutions-open");
+     solutions.setAttribute("aria-expanded",String(opened));
+     if(!opened)closeAll();
+   });
+   sceneMenu.append(startPage,solutions);
+   const sectionLink=(title,id)=>{
+     const a=lnk(title,"#"+id,"");
+     a.addEventListener("click",e=>{
+       const target=document.getElementById(id);
+       if(!target)return;
+       e.preventDefault();closeSolutions();
+       target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+       if(!target.hasAttribute("tabindex")&&!target.matches("input"))target.tabIndex=-1;
+       target.focus({preventScroll:true});
+     });return a;
+   };
+   sceneMenu.append(sectionLink(w[2],"como-funciona"),sectionLink(w[3],"iha-experience"),sectionLink(w[4],"holo-use-cases"),sectionLink(w[5],"holo-about"));
+   const symbols=['<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/>','<path d="M4 18c3-3 2-5 3-9a5 5 0 0 1 10 0c1 4 0 6 3 9H4Zm6 3a2.5 2.5 0 0 0 4 0"/>'];
+   [sectionLink(w[6],"os-situation"),sectionLink(w[7],"lo-nuevo")].forEach((a,i)=>{
+     a.setAttribute("aria-label",a.textContent);a.title=a.textContent;
+     a.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">'+symbols[i]+'</svg>';
+     sceneTools.append(a);
+   });
+   sceneStart.href="/"+code+"/"+prepSlug[code]+"/";
+   sceneStart.textContent=(messages[code]||messages.es).start;
+   accessTrigger.dataset.sceneLabel=w[8];
+   closeSolutions();
+ }
+ syncSceneMenu(lang);
+ document.addEventListener("click",event=>{if(!sceneMenu.contains(event.target)&&!nav.contains(event.target))closeSolutions()});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&inner.classList.contains("holo-solutions-open")){closeSolutions();sceneMenu.querySelector("button").focus()}});
+ nav.addEventListener("click",event=>{if(event.target.closest("a"))closeSolutions()});
+ window.addEventListener("hashchange",closeSolutions);
  // The public app switches languages without a full page reload. Keep this nav localized.
  const syncLanguage=()=>{
    const code=languageFromPath(),nt=messages[code]||messages.es;
@@ -175,6 +242,7 @@ function init(){
    wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(nt.waText);wa.setAttribute("aria-label",nt.waLabel);
    fillHours(nt);
    fillMLangs(code);
+   syncSceneMenu(code);
    const urgent=nav.querySelector(".iha-nav-urgent span");if(urgent)urgent.textContent=nt.emergency;
  };
  const langWatcher=new MutationObserver(()=>syncLanguage());

@@ -34,7 +34,7 @@ for(const [lang,path] of Object.entries(catalogues)){
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
-assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-final-editorial"));
+assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-glass-scene"));
 
 const publicHome=read("index.html");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
