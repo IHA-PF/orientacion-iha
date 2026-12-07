@@ -477,3 +477,7 @@ html body:has(.os-simple-home) .os-audience-card a.os-host-cta,html body:has(.os
 .store-news .store-news-status{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;background:#fff4cc;color:#5c4400;font-size:14px;font-weight:600}
 .store-news .store-news-card h3{margin-top:0}
 .store-news>.store-link{margin-top:18px}
+
+/* Housing commercial position: calm, clear, first screen. */
+.housing-eyebrow{font-size:13px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;color:#0b654f;margin:0 0 15px;line-height:1.45}.housing-trustline{margin-top:18px!important;color:#246252;font-size:15px;font-weight:650;line-height:1.6}.housing-platform-strip{margin:20px 0 36px;padding:22px clamp(16px,3vw,36px);border:1px solid #d4e5dc;border-radius:18px;background:#f4f9f6;text-align:center}.housing-platform-strip h2{font-size:clamp(16px,1.5vw,21px)!important}.housing-platform-names{display:flex;justify-content:center;gap:12px 26px;flex-wrap:wrap;margin:18px 0 10px}.housing-platform-names span{font-size:clamp(18px,2vw,26px);font-weight:750;color:#183d34}.housing-platform-strip p{font-size:13px;color:#536b62}.home-option-sub{overflow-wrap:anywhere}.home-picker .home-picker-platform{font-weight:650}
+@media(max-width:600px){.housing-platform-strip{padding:18px 12px}.housing-platform-names{gap:9px 18px}}

@@ -89,8 +89,10 @@ try{
   assert.equal(await catalog.locator('#price-1 a[href*="profile=professional"]').count(),1);
   assert.ok(await catalog.locator('#price-0 a[href*="fraud"]').count());
   await catalog.goto(base+"/"+lang+"/"+prices+"/#hosts");
+  await catalog.locator("#price-2:visible").waitFor();
   assert.equal(await catalog.locator('[data-price-panel]:visible').getAttribute("data-price-panel"),"2");
   await catalog.goto(base+"/"+lang+"/"+prices+"/#professionals");
+  await catalog.locator("#price-1:visible").waitFor();
   assert.equal(await catalog.locator('[data-price-panel]:visible').getAttribute("data-price-panel"),"1");
   if(lang==="es")await catalog.screenshot({path:"test-artifacts/service-catalog-es-desktop.png",fullPage:false});
   await catalog.close();

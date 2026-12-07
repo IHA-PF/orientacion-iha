@@ -14,7 +14,7 @@ try{
   assert.equal(await page.locator(".legal360-unified").count(),1);
   assert.equal(await page.locator(".iha-card-photo").count(),6);
   const photos=page.locator(".editorial-services .iha-card-photo");
-  assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp","/assets/vivienda-huespedes.webp"]);
+  assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-huespedes.webp","/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp"]);
   await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<1000))throw new Error("Housing photo resolution");});
   console.log("First screen",width,JSON.stringify({title,panel,lead}));
   if(width===1887){
@@ -27,14 +27,16 @@ try{
    console.log("HOME_REVIEW="+preview.toString("base64"));
   }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
-  // Cada opción lleva a su servicio (27/11/2026): conflicto y alojamiento abren la orientación gratuita;
-  // «Consultar a una abogada» abre la ficha del servicio con su precio.
+  // Each profile has its own entry; written legal consultation remains a separate link.
   await page.locator(".home-option").nth(1).click();await page.locator(".home-picker button[type=submit]").click();
   await page.waitForFunction(()=>location.hash==="#anfitrion"&&document.querySelector("#app .opt"));
   await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .home-picker").waitFor();
   await page.locator(".home-option").nth(2).click();
-  assert.match(await page.locator(".home-picker button[type=submit]").innerText(),/servicio/);
   await page.locator(".home-picker button[type=submit]").click();
+  await page.waitForURL("**/es/servicios-y-precios/#professionals");
+  await page.locator("#price-1:visible").waitFor();
+  await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .home-picker").waitFor();
+  await page.locator(".home-picker-platform").click();
   await page.waitForURL("**/es/servicios/pregunta-escrita-a-una-abogada/");
   await page.close();
  }

@@ -40,11 +40,11 @@ try {
      assert.equal(await orientation.count(),3);
      assert.equal(new Set(await orientation.allTextContents()).size,3);
      const destinations=(await orientation.evaluateAll(links=>links.map(link=>link.href))).map(href=>new URL(href));
-     assert.deepEqual(destinations.slice(0,2).map(url=>[url.pathname,url.hash]),[
-       ["/"+lang+"/"+price+"/","#hosts"],["/"+lang+"/"+price+"/","#professionals"]
+     assert.deepEqual(destinations.map(url=>[url.pathname,url.hash]),[
+       ["/"+lang+"/"+price+"/","#guests"],["/"+lang+"/"+price+"/","#hosts"],["/"+lang+"/"+price+"/","#professionals"]
      ]);
-     assert.equal(destinations[2].searchParams.get("situation"),"litige");
-     assert.equal(destinations[2].searchParams.get("profile"),"guest");
+     assert.equal(await page.locator(".housing-platform-names span").count(),4);
+     assert.equal(await page.locator(".housing-platform-strip").count(),1);
      const visuals=page.locator(".editorial-services .store-tabs");
      await visuals.scrollIntoViewIfNeeded();
      const bounds=await page.evaluate(()=>{
