@@ -74,6 +74,14 @@
     for (const field of [facts, goal, date]) {
       if (field.value.trim()) sections.push(field.labels[0].textContent + "\n" + field.value.trim());
     }
+    // Versioned classification only; no personal data or free text in this marker.
+    const platforms = {"Airbnb":"airbnb","Booking.com":"booking","Vrbo":"vrbo","Expedia":"expedia","Finca Raíz":"finca-raiz","Metrocuadrado":"metrocuadrado","other":"other","none":"none"};
+    const codes = {guest:["booking-cancelled","not-as-advertised","eviction-safety","refund-deposit","housing-fraud","rental-contract"],host:["account-listing","withheld-payouts","guest-damage","compliance","sanction"],professional:["multi-property","compliance","platform-dispute","risk-assessment"],unsure:["guidance"]};
+    const role = Object.hasOwn(codes,profile.value) ? profile.value : "unsure";
+    const p = Object.hasOwn(platforms,platform.value) ? platforms[platform.value] : "none";
+    const i = issue.value === "other" ? "other" : (issue.value === "" ? "unspecified" : (codes[role][Number(issue.value)] || "unspecified"));
+    const n = ["litige","hebergement","consultation","incertain"].includes(need.value) ? need.value : "incertain";
+    sections.push(["IHA-INTAKE-V1",["es","en","fr","pt"].includes(lang)?lang:"es",role,p,i,n].join("|"));
     const message = sections.join("\n\n");
     preview.textContent = message;
     whatsapp.href = "https://wa.me/573013832196?text=" + encodeURIComponent(message);
