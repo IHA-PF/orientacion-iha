@@ -20,3 +20,16 @@ for(const f of ["intake-profile","intake-platform","intake-issue"])assert.ok(int
 assert.match(intake,/for \(const field of fields\)/);
 assert.ok(!/\bfetch\s*\(|localStorage|sessionStorage/.test(intake));
 console.log("Housing navigation, retained guide library and explicit-send intake: static checks passed");
+
+const catalogues={es:"servicios-y-precios",en:"services-and-prices",fr:"services-et-prix",pt:"servicos-e-precos"};
+for(const [lang,path] of Object.entries(catalogues)){
+ const s=read(lang+"/"+path+"/index.html");
+ const guest=s.match(/<section id="price-0"[^>]*>([\s\S]*?)<\/section>/)[1];
+ const pro=s.match(/<section id="price-1"[^>]*>([\s\S]*?)<\/section>/)[1];
+ assert.match(guest,/<summary>[^<]*(?:1\.280\.000|1,280,000|1\s280\s000)[^<]*<\/summary>/,lang+" fraud price preserved");
+ assert.match(guest,/profile=guest/);
+ assert.match(pro,/728[.,\s]000/);
+ assert.match(pro,/profile=professional/);
+ assert.ok(!/<summary>[^<]*<p>/.test(guest));
+}
+console.log("Sector catalogue prices, profile links and professional plans verified");
