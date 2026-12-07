@@ -84,6 +84,7 @@ try{
    await catalog.locator('[data-price-choice="'+i+'"]').click();
    assert.equal(await catalog.locator('[data-price-panel]:visible').count(),1);
    assert.equal(await catalog.locator('[data-price-panel]:visible').getAttribute("data-price-panel"),i);
+   assert.equal(new URL(catalog.url()).hash,({"0":"#guests","1":"#professionals","2":"#hosts"})[i]);
   }
   assert.equal(await catalog.locator("#price-1 .housing-professional-plan").count(),1);
   assert.equal(await catalog.locator('#price-1 a[href*="profile=professional"]').count(),1);

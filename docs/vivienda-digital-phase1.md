@@ -22,3 +22,5 @@ The three primary segments now appear as guests/tenants, hosts/owners, professio
 
 ## Homepage and SEO
 Explicit guest/host/professional selector, preserved separate written-lawyer link, housing imagery and service cards ordered consistently; independent accommodation-platform names and commercial services before portal explanation. Metadata on root and localized catalogs updated, with canonical URLs, hreflang, inline scripts/CSP, legal terms and original guide destinations preserved. No paid acquisition, ranking claim or production publication. The earlier hash navigation test failed before the asynchronous hashchange; wait for expected panel and retain assertions. Updated historical browser checks to select by stable profile IDs.
+
+Release correction: the premium test exposed a genuine stale-hash edge case when a visitor changed profile while #hosts remained in the URL. Profile buttons now replace the hash with the corresponding canonical profile; direct links remain compatible. Tests assert both the visible panel and URL after each selection. No weakening of the previous checks.
