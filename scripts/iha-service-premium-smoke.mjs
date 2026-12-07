@@ -40,6 +40,18 @@ try{
    await hero.waitFor({state:"visible",timeout:10000});
    assert.equal(await page.locator("main.w h1").count(),1,path+" needs a single original h1");
    assert.equal(await hero.locator("a.iha-service-hero-action").count(),1,path+" first CTA missing");
+   const cta=hero.locator("a.iha-service-hero-action"), original=page.locator(".iha-service-aside .cta a.go");
+   assert.equal(await cta.getAttribute("href"),await original.getAttribute("href"),path+" original service link");
+   if(await cta.evaluate(el=>el.classList.contains("iha-request-action"))){
+    await page.locator("link#iha-brand-theme").waitFor({state:"attached"});
+    await page.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector(".iha-request-emphasis")).minHeight)>=62);
+    assert.ok(await cta.evaluate(el=>el.getBoundingClientRect().height>=61),path+" prominent request target");
+    assert.equal(await cta.evaluate(el=>getComputedStyle(el).animationName),"iha-request-nudge",path+" finite animation");
+    assert.equal(await cta.evaluate(el=>getComputedStyle(el).animationIterationCount),"3");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    assert.equal(await cta.evaluate(el=>getComputedStyle(el).animationName),"none",path+" reduced motion");
+    await page.emulateMedia({reducedMotion:"no-preference"});
+   }
    assert.equal(await page.locator(".iha-service-layout").count(),1,path+" structure missing");
    assert.equal(await page.locator(".iha-service-steps .iha-service-step").count(),3,path+" must show 3 process steps");
    assert.ok(await page.locator("main details.iha-service-question").count()>=2,path+" FAQ derived from existing terms");
@@ -74,6 +86,14 @@ try{
   const metrics=await page.evaluate(()=>({vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth,columns:getComputedStyle(document.querySelector(".iha-service-layout")).gridTemplateColumns}));
   assert.ok(metrics.sw<=metrics.vw+10,lang+" mobile overflow "+JSON.stringify(metrics));
   assert.equal(await page.locator(".iha-service-steps .iha-service-step").count(),3);
+  const cta=page.locator(".iha-request-emphasis");
+  await cta.waitFor({state:"visible"});
+  await page.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector(".iha-request-emphasis")).minHeight)>=62);
+  const rect=await cta.boundingBox();
+  assert.ok(rect.height>=61&&rect.width>=250,lang+" large mobile action");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  assert.equal(await cta.evaluate(el=>getComputedStyle(el).animationName),"none");
+
   if(lang==="es")await page.screenshot({path:"test-artifacts/service-mobile-es.png",fullPage:false});
   await page.close();
  }

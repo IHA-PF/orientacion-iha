@@ -13,3 +13,6 @@ Branche de revue uniquement. Pas de fusion ni de publication autorisée à ce st
 - Classification facultative du dossier par profil, plateforme et situation, avec prévisualisation avant envoi volontaire. Aucun stockage ou envoi automatique.
 - Les accès au portail privé et les règles juridiques restent inchangés. Le branchement opérationnel et le contrôle d’accès doivent être validés séparément.
 - Tests statiques dédiés ajoutés à la CI. Recette navigateur et validation Andrea encore nécessaires.
+
+## Conversion design — requested 7 Dec 2026
+Active service detail CTA is larger (62px minimum) with a finite entrance nudge and arrow hover. Existing language, URL and price preserved; wait-list actions unchanged. Reduced-motion preference disables animation; mobile CTA uses available width. Original concept photos were not available as exact source assets; no replacement photographs were imported in this commit.

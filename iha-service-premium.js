@@ -51,6 +51,15 @@
    intro.append(heading,lead);
    const primary=link.cloneNode(true);
    primary.className="iha-service-hero-action";
+   // Keep the exact service destination and localized label. Never animate a waiting-list offer.
+   if(!planned){
+     primary.classList.add("iha-request-action","iha-request-emphasis");
+     link.classList.add("iha-request-action");
+     for(const action of [primary,link]){
+       const arrow=node("span","iha-request-arrow","→");arrow.setAttribute("aria-hidden","true");
+       action.append(arrow);
+     }
+   }
    intro.append(primary);
    const artwork=node("div","iha-service-hero-art");
    artwork.setAttribute("aria-hidden","true");
