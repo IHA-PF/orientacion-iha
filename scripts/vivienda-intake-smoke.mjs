@@ -19,7 +19,8 @@ try {
    await page.goto(base+"/"+lang+"/"+slug+"/?situation=hebergement&profile=professional");
    await page.locator("#iha-intake").waitFor({state:"visible"});
    const titles={es:"Solicitud de evaluación jurídica",en:"Request a legal assessment",fr:"Demande d’évaluation juridique",pt:"Solicitação de avaliação jurídica"};
-   assert.equal(await page.locator("main h1").innerText(),titles[lang]);
+   assert.equal(await page.getByRole("heading",{level:1,name:titles[lang],exact:true}).count(),1,lang+" professional title");
+   await page.getByRole("heading",{level:1,name:titles[lang],exact:true}).waitFor({state:"visible"});
    const profile=page.locator("#intake-profile"),platform=page.locator("#intake-platform"),issue=page.locator("#intake-issue");
    assert.equal(await profile.inputValue(),"professional");
    assert.equal(await issue.locator("option").count(),6);
