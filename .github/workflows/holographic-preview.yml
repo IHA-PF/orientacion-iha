@@ -1,0 +1,30 @@
+name: Holographic housing preview
+on:
+  push:
+    branches: [design/holographic-experience-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - name: Check housing routes and interactive journeys
+        run: |
+          node scripts/check-vivienda-positioning.mjs
+          node scripts/check-simple-orientation.mjs
+          node scripts/iha-brand-coverage.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/iha-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          node scripts/holographic-home-smoke.mjs
+          node scripts/vivienda-intake-smoke.mjs
+          node scripts/housing-express-smoke.mjs
