@@ -34,7 +34,7 @@ for(const [lang,path] of Object.entries(catalogues)){
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
-assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-housing-only"));
+assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-refined"));
 
 const publicHome=read("index.html");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
@@ -52,3 +52,5 @@ const guideKeys=["a-cancelacion","a-anuncio","a-desalojo","a-cobros","a-dano","a
 const headings={es:"Marco jurídico aplicable",en:"Applicable legal framework",fr:"Cadre juridique applicable",pt:"Marco jurídico aplicável"};
 for(const lang of langs)for(const key of guideKeys){const s=read(routeMap.caso[lang][key].slice(1)+"index.html");assert.ok(s.includes("<h2>"+headings[lang]+"</h2>"),lang+" "+key+" professional heading");const rel=s.match(/<section class="rel">[\s\S]*?<\/section>/)?.[0]||"";for(const [other,path] of Object.entries(routeMap.caso[lang]))if(/^t-/.test(other)||(/^o-/.test(other)&&other!=="o-arriendo")||["a-paquete","p-marketplace"].includes(other))assert.ok(!rel.includes('href="../'+path.slice(4)+'"'),lang+" "+key+" outside commercial scope");}
 console.log("48 priority housing guide headings and related links checked");
+
+for(const lang of langs){const cat=read(lang+"/"+catalogues[lang]+"/index.html"),after=read(routeMap.servicio[lang].viaje.slice(1)+"index.html");for(const html of [cat,after])assert.ok(!/(alojamiento, vuelo, agencia o compra|accommodation, flight, agency or purchase|hébergement, vol, agence ou achat|hospedagem, voo, agência ou compra)/.test(html),lang+" current accommodation-only scope");}

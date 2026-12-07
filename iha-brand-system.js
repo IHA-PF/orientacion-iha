@@ -53,7 +53,7 @@
    const l=document.createElement("link");l.rel="stylesheet";l.href=navCss;document.head.append(l);
  }
  if(!document.querySelector('script[src*="iha-navigation.js"]')){
-   const scr=document.createElement("script");scr.src=path("iha-navigation.js?v=20261207-housing-only");scr.defer=true;document.head.append(scr);
+   const scr=document.createElement("script");scr.src=path("iha-navigation.js?v=20261207-refined");scr.defer=true;document.head.append(scr);
  }
 
 })();
