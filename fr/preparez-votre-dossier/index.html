@@ -62,24 +62,24 @@ footer b{color:var(--ink)}
 footer .org{display:flex;align-items:flex-start;gap:12px}footer .seal{flex:none;width:45px;height:48px}
 </style>
 <link rel="stylesheet" href="/iha-intake.css">
-<script src="/iha-intake.js?v=20261127-b" defer></script>
+<script src="/iha-intake.js?v=20261207-editorial" defer></script>
 </head>
 <body><header><div class="w hb"><a class="brand" href="/?lang=fr"><img class="mono" src="/monograma-iha-144.webp" width="52" height="38" alt=""><span><b>Soluciones Legales</b><small>Conseil juridique en location touristique et plateformes · Medellín</small></span></a><a class="go" href="../../?lang=fr#guia">Voir mes options</a></div></header>
 <main class="w">
 <p class="crumb"><a href="../">Vos droits et obligations en Colombie</a> › Demande à une avocate</p>
-<h1>Envoyez votre dossier à une avocate</h1>
-<p class="lead">Dites-nous l’essentiel et envoyez-le par WhatsApp ou par e-mail. Une avocate le lit et vous répond sous 2 jours ouvrables avec le service adapté et son prix. L’envoi ne coûte rien.</p>
+<h1>Demande d’évaluation juridique</h1>
+<p class="lead">Décrivez votre situation et préparez votre demande pour la transmettre par WhatsApp ou par courrier électronique. Une avocate examinera votre demande et vous répondra sous 2 jours ouvrables avec une proposition de prestation et les honoraires correspondants. L’envoi de la demande est gratuit.</p>
 <p class="upd">En quelques lignes. N’indiquez ni numéros de pièce d’identité, ni numéros de compte, ni mots de passe.</p>
 <noscript><p><a href="mailto:contacto@ihasolucioneslegales.com.co">Ouvrir l’e-mail</a></p></noscript>
 <form id="iha-intake" class="iha-intake" method="post" hidden data-subject="Demande d’orientation juridique · IHA">
-<label for="intake-need">Sur quoi souhaitez-vous être aidé ?</label><select id="intake-need" required><option value="">Choisissez une option</option><option value="litige">Résoudre un litige</option><option value="hebergement">Mettre un hébergement en règle</option><option value="consultation">Consulter une avocate</option><option value="incertain">Je ne sais pas encore</option></select>
-<label for="intake-facts">Que s’est-il passé ?</label><textarea id="intake-facts" rows="5" maxlength="1000" required></textarea>
-<label for="intake-goal">Quel résultat souhaitez-vous obtenir ?</label><textarea id="intake-goal" rows="2" maxlength="350" required></textarea>
-<label for="intake-date">Date approximative (facultative)</label><input id="intake-date" type="text" maxlength="60">
-<button type="submit" class="go">Préparer mon message</button>
+<label for="intake-need">Motif de la demande</label><select id="intake-need" required><option value="">Choisissez une option</option><option value="litige">Résoudre un litige</option><option value="hebergement">Mettre un hébergement en règle</option><option value="consultation">Consulter une avocate</option><option value="incertain">Je ne sais pas encore</option></select>
+<label for="intake-facts">Description des faits</label><textarea id="intake-facts" rows="5" maxlength="1000" required></textarea>
+<label for="intake-goal">Résultat recherché</label><textarea id="intake-goal" rows="2" maxlength="350" required></textarea>
+<label for="intake-date">Date approximative des faits (facultative)</label><input id="intake-date" type="text" maxlength="60">
+<button type="submit" class="go">Préparer ma demande</button>
 </form>
 <section class="iha-intake-draft" id="iha-intake-draft" hidden aria-labelledby="intake-draft-heading">
-<h2 id="intake-draft-heading" tabindex="-1">Relisez le brouillon et choisissez comment l’envoyer. Le message n’a pas encore été envoyé.</h2>
+<h2 id="intake-draft-heading" tabindex="-1">Vérifiez votre demande et sélectionnez le canal de transmission. Elle n’a pas encore été envoyée.</h2>
 <pre id="intake-preview"></pre>
 <div class="iha-intake-links"><a class="go" id="intake-whatsapp">Ouvrir WhatsApp</a><a class="go" id="intake-mail">Ouvrir l’e-mail</a></div>
 </section>
