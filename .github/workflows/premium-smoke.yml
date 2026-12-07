@@ -63,6 +63,7 @@ jobs:
           node scripts/premium-smoke.mjs
           node scripts/iha-brand-smoke.mjs
           node scripts/iha-navigation-smoke.mjs
+          node scripts/vivienda-intake-smoke.mjs
           node scripts/iha-brand-coverage.mjs
       - name: Record reference geometry and review contact sheet
         if: github.event_name == 'pull_request' && github.head_ref == 'design/iha-platform-catalog'

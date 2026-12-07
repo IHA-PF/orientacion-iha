@@ -31,7 +31,7 @@ try {
       assert.equal(pricing?.status(), 200);
       const offers = page.locator("[aria-labelledby='iha-offer-title'] article");
       assert.equal(await offers.count(), 3);
-      await offers.nth(2).locator("button").click();
+      await offers.locator('button[data-price-choice="2"]').click();
       assert.ok(await page.locator("#price-2").isVisible());
       await offers.first().locator("button").click();
       assert.equal(await page.locator("main a[href*='online-course'], main a[href*='anfitrion-en-regla'], main a[href*='anfitriao-em-dia']").evaluateAll(links => links.filter(link => /curso|course|cours/.test(link.href)).length), 0);

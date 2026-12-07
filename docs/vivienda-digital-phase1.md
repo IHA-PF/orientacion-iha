@@ -1,0 +1,26 @@
+# Refonte commerciale — vivienda digital (phase 1)
+
+Branche de revue uniquement. Pas de fusion ni de publication autorisée à ce stade.
+
+- Accueil dynamique : positionnement logement et hébergement numérique, quatre langues.
+- Catalogues : trois catégories sectorielles; tarifs et fiches existants conservés. Évaluation professionnelle sur devis, sans promesse de prestations nouvelles.
+- Fiches, anciens liens, outils et données conservés.
+- Restent à réaliser : centre de guides et menu, questionnaire complet par profil/plateforme/situation, validation du périmètre professionnel et des conflits d’intérêts avec Andrea, contrôle SEO et mobile, recette navigateur et prévisualisation isolée.
+- Le portail IHA LEGAL 360, INFORMATION DNA, les permissions, les paiements et les bases de données ne sont pas modifiés.
+
+## Phase 2
+- Menu spécialisé et bibliothèque secondaire conservant les liens antérieurs (ES/EN/FR/PT).
+- Classification facultative du dossier par profil, plateforme et situation, avec prévisualisation avant envoi volontaire. Aucun stockage ou envoi automatique.
+- Les accès au portail privé et les règles juridiques restent inchangés. Le branchement opérationnel et le contrôle d’accès doivent être validés séparément.
+- Tests statiques dédiés ajoutés à la CI. Recette navigateur et validation Andrea encore nécessaires.
+
+## Conversion design — requested 7 Dec 2026
+Active service detail CTA is larger (62px minimum) with a finite entrance nudge and arrow hover. Existing language, URL and price preserved; wait-list actions unchanged. Reduced-motion preference disables animation; mobile CTA uses available width. Original concept photos were not available as exact source assets; no replacement photographs were imported in this commit.
+
+## Sector catalogue organization (7 Dec 2026)
+The three primary segments now appear as guests/tenants, hosts/owners, professionals. Housing fraud is listed under guests; hosts retain platform disputes, compliance and alert/annual plans. Professionals emphasize the existing 2–5 property plan and platform disputes, plus a written individual assessment (no invented fee). Existing detailed terms and links are retained in the reference catalogue. Historical #platforms points to hosts, #professionals to professional panel, #travel and #consumers to guests. Profile parameters are passed to the existing explicit-send form. POT remains a waiting-list offer. This is a commercial focus change, not a revision of legal contracts or the portal.
+
+## Homepage and SEO
+Explicit guest/host/professional selector, preserved separate written-lawyer link, housing imagery and service cards ordered consistently; independent accommodation-platform names and commercial services before portal explanation. Metadata on root and localized catalogs updated, with canonical URLs, hreflang, inline scripts/CSP, legal terms and original guide destinations preserved. No paid acquisition, ranking claim or production publication. The earlier hash navigation test failed before the asynchronous hashchange; wait for expected panel and retain assertions. Updated historical browser checks to select by stable profile IDs.
+
+Release correction: the premium test exposed a genuine stale-hash edge case when a visitor changed profile while #hosts remained in the URL. Profile buttons now replace the hash with the corresponding canonical profile; direct links remain compatible. Tests assert both the visible panel and URL after each selection. No weakening of the previous checks.

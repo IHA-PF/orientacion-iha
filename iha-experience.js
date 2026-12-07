@@ -10,11 +10,11 @@ const directory={
   "services": "Servicios jurídicos",
   "intro": "Elija su caso. Cada ficha dice qué recibe, cuánto cuesta y qué no incluye.",
   "how": "Cómo funciona",
-  "consumers": "Consumidores",
-  "travel": "Viajeros",
-  "hosts": "Anfitriones",
+  "consumers": "Huéspedes y arrendatarios",
+  "travel": "Huéspedes",
+  "hosts": "Anfitriones y propietarios",
   "business": "Empresas",
-  "conflicts": "Conflictos con plataformas",
+  "conflicts": "Profesionales del alojamiento",
   "case": "Análisis de su caso",
   "proof": "Preparar pruebas",
   "free": "Orientación gratuita",
@@ -45,11 +45,11 @@ const directory={
   "services": "Legal services",
   "intro": "Pick your case. Each page says what you get, what it costs and what it doesn’t cover.",
   "how": "How it works",
-  "consumers": "Consumers",
-  "travel": "Travellers",
-  "hosts": "Hosts",
+  "consumers": "Guests and tenants",
+  "travel": "Guests",
+  "hosts": "Hosts and property owners",
   "business": "Businesses",
-  "conflicts": "Platform disputes",
+  "conflicts": "Accommodation professionals",
   "case": "Case analysis",
   "proof": "Prepare evidence",
   "free": "Free guidance",
@@ -80,11 +80,11 @@ const directory={
   "services": "Services juridiques",
   "intro": "Choisissez votre cas. Chaque fiche indique ce que vous recevez, le prix et ce qui n’est pas inclus.",
   "how": "Comment ça marche",
-  "consumers": "Consommateurs",
+  "consumers": "Voyageurs et locataires",
   "travel": "Voyageurs",
-  "hosts": "Hôtes",
+  "hosts": "Hôtes et propriétaires",
   "business": "Entreprises",
-  "conflicts": "Litiges avec les plateformes",
+  "conflicts": "Professionnels de l’hébergement",
   "case": "Analyse de votre dossier",
   "proof": "Préparer les preuves",
   "free": "Orientation gratuite",
@@ -115,11 +115,11 @@ const directory={
   "services": "Serviços jurídicos",
   "intro": "Escolha seu caso. Cada ficha diz o que você recebe, quanto custa e o que não inclui.",
   "how": "Como funciona",
-  "consumers": "Consumidores",
-  "travel": "Viajantes",
-  "hosts": "Anfitriões",
+  "consumers": "Hóspedes e locatários",
+  "travel": "Hóspedes",
+  "hosts": "Anfitriões e proprietários",
   "business": "Empresas",
-  "conflicts": "Conflitos com plataformas",
+  "conflicts": "Profissionais de hospedagem",
   "case": "Análise do caso",
   "proof": "Preparar provas",
   "free": "Orientação gratuita",
@@ -162,12 +162,12 @@ const tr={
   ],
   "heads": [
    "Anfitriones: ponga su vivienda en regla",
-   "Conflictos con plataformas",
-   "Sus derechos como consumidor"
+   "Profesionales del alojamiento",
+   "Huéspedes y arrendatarios: protección jurídica"
   ],
   "copy": [
    "Registros, obligaciones y buenas prácticas para alquilar por días.",
-   "Ordene mensajes y documentos. Vea cómo reclamar.",
+   "Evaluación jurídica de su actividad, cumplimiento y conflictos con plataformas de alojamiento.",
    "Cancelaciones, cobros, reembolsos o publicidad engañosa: vea qué puede hacer."
   ],
   "tags": [
@@ -177,8 +177,8 @@ const tr={
   ],
   "cta": [
    "Servicios para anfitriones",
-   "Servicios para conflictos",
-   "Servicios para consumidores"
+   "Ver opciones profesionales",
+   "Servicios para huéspedes y arrendatarios"
   ],
   "stepsTitle": "Del problema al siguiente paso.",
   "steps": [
@@ -220,12 +220,12 @@ const tr={
   ],
   "heads": [
    "Hosts: get your rental compliant",
-   "Platform disputes",
-   "Your consumer rights"
+   "Accommodation professionals",
+   "Guests and tenants: legal protection"
   ],
   "copy": [
    "Registration, obligations and good practice for short-term rentals.",
-   "Organise messages and documents. See how to complain.",
+   "Legal assessment of your operations, compliance and disputes with accommodation platforms.",
    "Cancellations, charges, refunds or misleading ads: see what you can do."
   ],
   "tags": [
@@ -235,8 +235,8 @@ const tr={
   ],
   "cta": [
    "Host services",
-   "Dispute services",
-   "Consumer services"
+   "See professional options",
+   "Guest and tenant services"
   ],
   "stepsTitle": "From problem to next step.",
   "steps": [
@@ -278,12 +278,12 @@ const tr={
   ],
   "heads": [
    "Hôtes : mettez votre logement en règle",
-   "Litiges avec les plateformes",
-   "Vos droits de consommateur"
+   "Professionnels de l’hébergement",
+   "Voyageurs et locataires : protection juridique"
   ],
   "copy": [
    "Enregistrements, obligations et bonnes pratiques pour la location courte durée.",
-   "Rassemblez messages et documents. Voyez comment réclamer.",
+   "Évaluation juridique de votre activité, conformité et litiges avec les plateformes d’hébergement.",
    "Annulations, frais, remboursements ou publicité trompeuse : voyez ce que vous pouvez faire."
   ],
   "tags": [
@@ -293,8 +293,8 @@ const tr={
   ],
   "cta": [
    "Services aux hôtes",
-   "Services en cas de litige",
-   "Services aux consommateurs"
+   "Voir les options professionnelles",
+   "Services aux voyageurs et locataires"
   ],
   "stepsTitle": "Du problème à la prochaine étape.",
   "steps": [
@@ -336,12 +336,12 @@ const tr={
   ],
   "heads": [
    "Anfitriões: regularize seu imóvel",
-   "Conflitos com plataformas",
-   "Seus direitos de consumidor"
+   "Profissionais de hospedagem",
+   "Hóspedes e locatários: proteção jurídica"
   ],
   "copy": [
    "Registros, obrigações e boas práticas para aluguel por temporada.",
-   "Organize mensagens e documentos. Veja como reclamar.",
+   "Avaliação jurídica da atividade, conformidade e conflitos com plataformas de hospedagem.",
    "Cancelamentos, cobranças, reembolsos ou publicidade enganosa: veja o que fazer."
   ],
   "tags": [
@@ -351,8 +351,8 @@ const tr={
   ],
   "cta": [
    "Serviços para anfitriões",
-   "Serviços para conflitos",
-   "Serviços para consumidores"
+   "Ver opções profissionais",
+   "Serviços para hóspedes e locatários"
   ],
   "stepsTitle": "Do problema ao próximo passo.",
   "steps": [
@@ -379,8 +379,8 @@ const tr={
 };
 const homeCopy={
  "es": [
-  "¿Problema con una reserva, una compra o una app? Sepa qué hacer.",
-  "Gratis y en 2 minutos: vea qué dice la ley en Colombia, qué pruebas guardar y dónde reclamar.",
+  "Tus derechos en el mundo digital de la vivienda.",
+  "Orientación jurídica en Colombia para huéspedes, arrendatarios, anfitriones y profesionales que utilizan plataformas digitales de alojamiento.",
   "Más recursos",
   "¿Qué necesita?",
   "Una compra",
@@ -393,8 +393,8 @@ const homeCopy={
   "Precios"
  ],
  "fr": [
-  "Un problème avec une réservation, un achat ou une appli ? Sachez quoi faire.",
-  "Gratuit, en 2 minutes : ce que dit la loi colombienne, les preuves à garder et où réclamer.",
+  "Vos droits dans le monde numérique du logement.",
+  "Orientation juridique en Colombie pour voyageurs, locataires, hôtes et professionnels utilisant les plateformes numériques d’hébergement.",
   "Autres ressources",
   "De quoi avez-vous besoin ?",
   "Un achat",
@@ -407,8 +407,8 @@ const homeCopy={
   "Tarifs"
  ],
  "en": [
-  "Problem with a booking, a purchase or an app? Find out what to do.",
-  "Free, in 2 minutes: see what Colombian law says, what evidence to keep and where to complain.",
+  "Your rights in the digital housing world.",
+  "Legal guidance in Colombia for guests, tenants, hosts and professionals using digital accommodation platforms.",
   "More resources",
   "What do you need?",
   "A purchase",
@@ -421,8 +421,8 @@ const homeCopy={
   "Pricing"
  ],
  "pt": [
-  "Problema com uma reserva, uma compra ou um app? Saiba o que fazer.",
-  "Grátis, em 2 minutos: veja o que diz a lei colombiana, que provas guardar e onde reclamar.",
+  "Seus direitos no mundo digital da moradia.",
+  "Orientação jurídica na Colômbia para hóspedes, locatários, anfitriões e profissionais que utilizam plataformas digitais de hospedagem.",
   "Mais recursos",
   "Do que você precisa?",
   "Uma compra",
@@ -443,8 +443,8 @@ const profileCopy={
    "Guarde la confirmación, los mensajes y las fotos del lugar. Prueban lo que le ofrecieron."
   ],
   [
-   "El pedido no llegó o le cobraron de más",
-   "Guarde el pedido, la factura y el comprobante de pago. Con ellos podrá reclamar."
+   "Le cobraron de más o no le devolvieron el depósito del alojamiento",
+   "Guarde la reserva, el contrato, los mensajes y los comprobantes de pago."
   ],
   [
    "Alquila su vivienda por días",
@@ -458,8 +458,8 @@ const profileCopy={
    "Gardez la confirmation, les messages et les photos du logement. Ils prouvent ce qui vous a été proposé."
   ],
   [
-   "Commande non livrée ou paiement contesté",
-   "Gardez la commande, la facture et le justificatif de paiement. Ils vous permettront de réclamer."
+   "Frais excessifs ou caution du logement non rendue",
+   "Conservez la réservation, le contrat, les messages et les justificatifs de paiement."
   ],
   [
    "Vous louez un logement à la nuitée",
@@ -473,8 +473,8 @@ const profileCopy={
    "Keep the confirmation, messages and photos of the place. They prove what you were offered."
   ],
   [
-   "Your order didn’t arrive or you were overcharged",
-   "Keep the order, invoice and payment receipt. You’ll need them to complain."
+   "You were overcharged or your accommodation deposit was not returned",
+   "Keep the booking, agreement, messages and payment receipts."
   ],
   [
    "You rent out a property short-term",
@@ -488,8 +488,8 @@ const profileCopy={
    "Guarde a confirmação, as mensagens e as fotos do lugar. Elas provam o que foi oferecido."
   ],
   [
-   "Pedido não entregue ou cobrança indevida",
-   "Guarde o pedido, a fatura e o comprovante de pagamento. Com eles, você poderá reclamar."
+   "Cobrança indevida ou caução da hospedagem não devolvida",
+   "Guarde a reserva, o contrato, as mensagens e os comprovantes de pagamento."
   ],
   [
    "Você aluga seu imóvel por temporada",
@@ -545,11 +545,12 @@ const legal360Intro={
 };
 
 
+const sectorHome={"es":{"eyebrow":"Vivienda y alojamiento digital · Colombia","lead":"Protección jurídica para huéspedes, arrendatarios, anfitriones y profesionales del alojamiento. Resuelva conflictos con plataformas, proteja sus reservas y mantenga su actividad en regla.","choose":"¿Cuál es su perfil?","names":["Huésped o arrendatario","Anfitrión o propietario","Profesional del alojamiento"],"subs":["Reservas, reembolsos y depósitos","Registros, obligaciones y defensa","Gestión de varios alojamientos"],"go":"Ver mis opciones","lawyer":"Consulta escrita a una abogada · $62.800 COP","platforms":"Conflictos relacionados con plataformas de alojamiento","independent":"Servicio jurídico independiente. IHA no está afiliada a estas plataformas.","proof":"Orientación gratuita · Honorarios transparentes · Atención en cuatro idiomas","final":"Encuentre la orientación adecuada para su alojamiento."},"en":{"eyebrow":"Digital housing and accommodation · Colombia","lead":"Legal protection for guests, tenants, hosts and accommodation professionals. Address platform disputes, protect your bookings and keep your rental business compliant.","choose":"Which profile fits you?","names":["Guest or tenant","Host or property owner","Accommodation professional"],"subs":["Bookings, refunds and deposits","Registrations, obligations and defence","Managing multiple properties"],"go":"See my options","lawyer":"Written legal consultation · COP 62,800","platforms":"Disputes involving accommodation platforms","independent":"Independent legal service. IHA is not affiliated with these platforms.","proof":"Free guidance · Transparent fees · Support in four languages","final":"Find the right guidance for your accommodation."},"fr":{"eyebrow":"Logement et hébergement numériques · Colombie","lead":"Protection juridique des voyageurs, locataires, hôtes et professionnels de l’hébergement. Réglez vos litiges avec les plateformes, protégez vos réservations et mettez votre activité en règle.","choose":"Quel est votre profil ?","names":["Voyageur ou locataire","Hôte ou propriétaire","Professionnel de l’hébergement"],"subs":["Réservations, remboursements et cautions","Registres, obligations et défense","Gestion de plusieurs logements"],"go":"Voir mes options","lawyer":"Consultation juridique écrite · 62 800 COP","platforms":"Litiges liés aux plateformes d’hébergement","independent":"Service juridique indépendant. IHA n’est pas affiliée à ces plateformes.","proof":"Orientation gratuite · Tarifs transparents · Assistance en quatre langues","final":"Trouvez l’orientation adaptée à votre hébergement."},"pt":{"eyebrow":"Moradia e hospedagem digital · Colômbia","lead":"Proteção jurídica para hóspedes, locatários, anfitriões e profissionais de hospedagem. Resolva conflitos com plataformas, proteja suas reservas e mantenha sua atividade em dia.","choose":"Qual é o seu perfil?","names":["Hóspede ou locatário","Anfitrião ou proprietário","Profissional de hospedagem"],"subs":["Reservas, reembolsos e cauções","Registros, obrigações e defesa","Gestão de vários imóveis"],"go":"Ver minhas opções","lawyer":"Consulta jurídica escrita · $62.800 COP","platforms":"Conflitos relacionados a plataformas de hospedagem","independent":"Serviço jurídico independente. A IHA não é afiliada a essas plataformas.","proof":"Orientação gratuita · Honorários transparentes · Atendimento em quatro idiomas","final":"Encontre a orientação adequada para sua hospedagem."}};
 function render(){
  const app=document.getElementById("app");
  if(!app?.querySelector(".os-simple-home")||document.getElementById("iha-experience"))return;
  const lang=document.documentElement.lang.slice(0,2);
- const d=directory[lang]||directory.es, t=tr[lang]||tr.es;
+ const d=directory[lang]||directory.es, t=tr[lang]||tr.es, sector=sectorHome[lang]||sectorHome.es;
  const base="/"+lang+"/",svcBase=base+d.catalog+"/",catalog=base+({es:"servicios-y-precios",en:"services-and-prices",fr:"services-et-prix",pt:"servicos-e-precos"}[lang]||"servicios-y-precios")+"/";
  const section=document.createElement("div");
  section.className="iha-store";section.id="iha-experience";
@@ -563,23 +564,19 @@ function render(){
  if(hero){
    const labels=homeCopy[lang]||homeCopy.es;
    const heading=hero.querySelector("h1"),lead=hero.querySelector(".os-premium-lead");
-   heading.textContent=labels[0];lead.textContent=labels[1];
+   heading.textContent=labels[0];lead.textContent=sector.lead;
    const copy=make("div","home-copy");
-   copy.append(heading,lead);
+   copy.append(make("p","housing-eyebrow",sector.eyebrow),heading,lead,make("p","housing-trustline",sector.proof));
    const resources=make("div","home-resources"),links=make("div","home-shortcuts");
    resources.append(make("p","",labels[2]),links);
    [base,base+d.evidence+"/",catalog].forEach((url,i)=>links.append(link(labels[i+8],url)));
    copy.append(resources);
    const panel=make("form","home-picker"),fieldset=make("fieldset","");
-   const legend=make("legend","",labels[3]),options=make("div","home-options");
-   const destinations=["litige","hebergement","consultation"];
-   // Cada opción lleva a su servicio (revisión del 27/11/2026): orientación gratuita del conflicto,
-   // orientación gratuita del anfitrión, o la ficha del servicio «Pregunta escrita a una abogada» con su precio.
-   const pickerSubs={"es": ["Gratis · plazos y carta de reclamo", "Gratis · lo que le falta", "$62.800 · respuesta en 2 días hábiles"], "en": ["Free · deadlines and complaint letter", "Free · what you’re missing", "$62,800 COP · reply in 2 business days"], "fr": ["Gratuit · délais et lettre de réclamation", "Gratuit · ce qui vous manque", "62 800 COP · réponse en 2 jours ouvrables"], "pt": ["Grátis · prazos e carta de reclamação", "Grátis · o que falta", "$62.800 COP · resposta em 2 dias úteis"]}[lang]||["Gratis · plazos y carta de reclamo", "Gratis · lo que le falta", "$62.800 · respuesta en 2 días hábiles"];
-   const pickerOther={"es": ["Ver el servicio y el precio", "¿Una plataforma bloqueó su cuenta o retiene sus pagos?"], "en": ["See the service and price", "Did a platform block your account or hold your payouts?"], "fr": ["Voir le service et le prix", "Une plateforme a bloqué votre compte ou retient vos paiements ?"], "pt": ["Ver o serviço e o preço", "Uma plataforma bloqueou sua conta ou retém seus pagamentos?"]}[lang]||["Ver el servicio y el precio", "¿Una plataforma bloqueó su cuenta o retiene sus pagos?"];
+   const legend=make("legend","",sector.choose),options=make("div","home-options");
+   const destinations=["guest","host","professional"];
    const lawyerPage={"es": "/es/servicios/pregunta-escrita-a-una-abogada/", "en": "/en/services/written-question-to-a-lawyer/", "fr": "/fr/services/question-ecrite-a-une-avocate/", "pt": "/pt/servicos/pergunta-escrita-a-uma-advogada/"}[lang]||"/es/servicios/pregunta-escrita-a-una-abogada/";
-   const pickerGo=["#consumidor","#anfitrion",lawyerPage];
-   const offerNames={"es":["Resolver un conflicto","Poner un alojamiento en regla","Consultar a una abogada"],"en":["Resolve a dispute","Bring a rental into compliance","Consult a lawyer"],"fr":["Résoudre un litige","Mettre un hébergement en règle","Consulter une avocate"],"pt":["Resolver um conflito","Regularizar uma hospedagem","Consultar uma advogada"]}[lang] || ["Resolver un conflicto","Poner un alojamiento en regla","Consultar a una abogada"];
+   const pickerGo=["#alojamiento","#anfitrion",catalog+"#professionals"];
+   const offerNames=sector.names, pickerSubs=sector.subs;
    destinations.forEach((topic,i)=>{
      const option=make("label","home-option"),radio=make("input","");
      radio.type="radio";radio.name="need";radio.value=topic;radio.required=true;
@@ -590,17 +587,16 @@ function render(){
      option.append(radio,icon,make("span","",offerNames[i]),sub);options.append(option);
    });
    fieldset.append(legend,options);
-   const submit=make("button","",labels[7]);submit.type="submit";
-   const platformLink=make("a","home-picker-platform",pickerOther[1]);platformLink.href="#plataforma";
+   const submit=make("button","",sector.go);submit.type="submit";
+   const platformLink=make("a","home-picker-platform",sector.lawyer);platformLink.href=lawyerPage;
    panel.append(make("p","home-picker-brand","IHA GROUP S.A.S. · Colombia"),fieldset,submit,platformLink);
-   panel.addEventListener("change",()=>{const selected=panel.querySelector("input:checked");submit.textContent=selected&&selected.value==="consultation"?pickerOther[0]:labels[7]});
    panel.addEventListener("submit",event=>{event.preventDefault();const selected=panel.querySelector("input:checked");if(!selected)return;
      const target=pickerGo[destinations.indexOf(selected.value)];
      if(target.charAt(0)==="#"){if(location.hash===target)window.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash=target;}else location.assign(target)});
    hero.replaceChildren(copy,panel);hero.classList.add("home-masthead");
  }
  const needs=block(d.catalogue), shortcuts=make("nav","store-links");needs.append(shortcuts);
- [[d.problem,catalog+"#platforms"],[d.consumers,catalog+"#consumers"],[d.hosts,catalog+"#hosts"],[d.protect,base+d.host+"/"]].forEach(([label,url])=>shortcuts.append(link(label,url)));
+ [[d.consumers,catalog+"#guests"],[d.hosts,catalog+"#hosts"],[d.conflicts,catalog+"#professionals"],[d.protect,base+d.host+"/"]].forEach(([label,url])=>shortcuts.append(link(label,url)));
  const steps=grid(block(d.how));t.steps.forEach(([,title,copy])=>card(steps,title,copy));
  const services=block(d.services),tabs=make("div","store-tabs");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label",d.services);services.append(tabs);
  services.classList.add("editorial-services");wrap.prepend(services);
@@ -672,24 +668,28 @@ function render(){
    image.decoding="async";
    return image;
  };
- const servicePhotos=["service-hotes","service-plateformes","service-consommateurs"];
+ const servicePhotos=["vivienda-huespedes","vivienda-anfitriones","vivienda-profesionales"];
  const casePhotos=["cas-reservation","cas-paiement","cas-location"];
  const buttons=[],panels=[];
  const select=i=>{buttons.forEach((b,j)=>{b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j})};
- [d.hosts,d.conflicts,d.consumers].forEach((name,i)=>{
-   const tab=make("button","editorial-tab");tab.append(make("span","editorial-caption",name),make("span","editorial-description",t.tags[i]));tab.type="button";tab.id="family-tab-"+i;tab.setAttribute("role","tab");
+ [d.consumers,d.hosts,d.conflicts].forEach((name,i)=>{
+   const source=[2,0,1][i];
+   const tab=make("button","editorial-tab");tab.append(make("span","editorial-caption",name),make("span","editorial-description",t.tags[source]));tab.type="button";tab.id="family-tab-"+i;tab.setAttribute("role","tab");
    const panel=make("div","store-panel");panel.id="family-panel-"+i;panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);tab.setAttribute("aria-controls",panel.id);
-   const copy=make("div");copy.append(make("h3","",t.heads[i]),make("p","store-copy",t.copy[i]));
-   if(i===2)copy.append(link(t.cta[i],catalog+"#consumers"));
+   const copy=make("div");copy.append(make("h3","",t.heads[source]),make("p","store-copy",t.copy[source]));
    const tile=make("div","editorial-choice");tile.setAttribute("role","presentation");
-   const topics=["hebergement","litige","litige"];
-   const startLabels={"es":["Revisar mi alojamiento","Describir mi conflicto","Ver mis opciones"],"en":["Review my rental","Describe my dispute","See my options"],"fr":["Vérifier mon hébergement","Décrire mon litige","Voir mes options"],"pt":["Revisar minha hospedagem","Descrever meu conflito","Ver minhas opções"]};
-   const startLabel=i<2?t.cta[i]:(startLabels[lang]||startLabels.es)[i];
-   const start=link(startLabel,i<2?catalog+"#"+["hosts","platforms"][i]:base+d.prepare+"/?situation="+topics[i]);start.classList.add("editorial-orientation");start.setAttribute("aria-label",startLabel+" · "+name);
+   const startLabel=t.cta[source];
+   const start=link(startLabel,catalog+"#"+["guests","hosts","professionals"][i]);start.classList.add("editorial-orientation");start.setAttribute("aria-label",startLabel+" · "+name);
    tile.append(cardPhoto(servicePhotos[i]),tab,start);tabs.append(tile);
    panel.append(copy);services.append(panel);buttons.push(tab);panels.push(panel);
    tab.addEventListener("click",()=>{select(i);if(matchMedia("(max-width:700px)").matches)panel.scrollIntoView({block:"center"})});tab.addEventListener("keydown",e=>{const next={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(next!==undefined){e.preventDefault();select(next);buttons[next].focus()}});
  });select(0);
+ const platformStrip=make("section","housing-platform-strip");
+ platformStrip.append(make("h2","",sector.platforms));
+ const names=make("div","housing-platform-names");["Airbnb","Booking.com","Vrbo","Expedia"].forEach(name=>names.append(make("span","",name)));
+ platformStrip.append(names,make("p","",sector.independent));
+ services.after(platformStrip);
+ platformStrip.after(legalIntro);
  const [profileTitle,...stories]=profileCopy[lang]||profileCopy.es;
  const profiles=block(profileTitle);profiles.classList.add("profile-banners");
  const stack=make("div","profile-stack");profiles.append(stack);
@@ -714,7 +714,7 @@ function render(){
   box.append(link(news.more,news.url));
  }
  const trust=block("IHA GROUP S.A.S.");trust.append(make("p","","NIT 900.365.039-8 · Medellín, Colombia"),make("p","store-copy",t.alert),link("contacto@ihasolucioneslegales.com.co","mailto:contacto@ihasolucioneslegales.com.co"));
- const close=block(d.final);close.classList.add("store-closing");close.append(link(t.button,base+d.prepare+"/"));
+ const close=block(sector.final);close.classList.add("store-closing");close.append(link(t.button,base+d.prepare+"/"));
  app.append(section);
 }
 const app=document.getElementById("app");if(!app)return;new MutationObserver(render).observe(app,{childList:true});render();

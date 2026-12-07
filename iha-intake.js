@@ -26,6 +26,32 @@
     if (need.value) { need.hidden = true; need.labels[0].hidden = true; }
   }
   const lang = document.documentElement.lang.slice(0, 2);
+  // Housing-specific classification. All values stay in the page until the visitor chooses to send the draft.
+  const housing = {"es":{"labels":["Su perfil","Plataforma de alojamiento","Situación principal","Seleccione una opción","Otra plataforma","Sin plataforma / no lo sé","Otra situación","Huésped o arrendatario","Anfitrión o propietario","Profesional del alojamiento","No estoy seguro"],"issues":[["Reserva cancelada","Alojamiento no conforme","Expulsión o seguridad","Reembolso o depósito","Fraude relacionado con alojamiento","Arriendo o contrato"],["Cuenta o anuncio suspendido","Pagos retenidos","Daños o conflicto con huésped","RNT, POT o copropiedad","Sanción o requerimiento"],["Gestión de varios alojamientos","Cumplimiento normativo","Conflicto con plataforma","Prevención y evaluación de riesgos"],["Necesito orientación"]]},"en":{"labels":["Your profile","Accommodation platform","Main issue","Select an option","Other platform","No platform / not sure","Other issue","Guest or tenant","Host or property owner","Accommodation professional","Not sure"],"issues":[["Cancelled booking","Accommodation not as advertised","Eviction or safety","Refund or deposit","Accommodation-related fraud","Rental or agreement"],["Suspended account or listing","Withheld payouts","Damage or guest dispute","RNT, zoning or building rules","Sanction or official notice"],["Managing multiple properties","Regulatory compliance","Platform dispute","Prevention and risk assessment"],["I need guidance"]]},"fr":{"labels":["Votre profil","Plateforme d’hébergement","Situation principale","Choisissez une option","Autre plateforme","Sans plateforme / je ne sais pas","Autre situation","Voyageur ou locataire","Hôte ou propriétaire","Professionnel de l’hébergement","Je ne sais pas"],"issues":[["Réservation annulée","Logement non conforme","Expulsion ou sécurité","Remboursement ou caution","Fraude liée au logement","Location ou contrat"],["Compte ou annonce suspendus","Paiements bloqués","Dommages ou litige avec un voyageur","RNT, POT ou copropriété","Sanction ou mise en demeure"],["Gestion de plusieurs logements","Conformité réglementaire","Litige avec une plateforme","Prévention et évaluation des risques"],["J’ai besoin d’une orientation"]]},"pt":{"labels":["Seu perfil","Plataforma de hospedagem","Situação principal","Selecione uma opção","Outra plataforma","Sem plataforma / não sei","Outra situação","Hóspede ou locatário","Anfitrião ou proprietário","Profissional de hospedagem","Não tenho certeza"],"issues":[["Reserva cancelada","Hospedagem diferente do anúncio","Despejo ou segurança","Reembolso ou caução","Fraude relacionada à hospedagem","Aluguel ou contrato"],["Conta ou anúncio suspenso","Pagamentos retidos","Danos ou conflito com hóspede","RNT, POT ou condomínio","Sanção ou notificação"],["Gestão de vários imóveis","Conformidade regulatória","Conflito com plataforma","Prevenção e avaliação de riscos"],["Preciso de orientação"]]}};
+  const h = housing[lang] || housing.es;
+  const [profileLabel, platformLabel, issueLabel, choose, otherPlatform, noPlatform, otherIssue, ...profiles] = h.labels;
+  const fields = [];
+  function addSelect(id, labelText, values) {
+    const label = document.createElement("label"); label.htmlFor=id; label.textContent=labelText;
+    const select = document.createElement("select"); select.id=id;
+    for(const [value,text] of [["",choose],...values]) {
+      const option=document.createElement("option"); option.value=value; option.textContent=text; select.append(option);
+    }
+    facts.labels[0].before(label,select); fields.push(select); return select;
+  }
+  const profile=addSelect("intake-profile",profileLabel,["guest","host","professional","unsure"].map((v,i)=>[v,profiles[i]]));
+  const platform=addSelect("intake-platform",platformLabel,[...["Airbnb","Booking.com","Vrbo","Expedia","Finca Raíz","Metrocuadrado"].map(v=>[v,v]),["other",otherPlatform],["none",noPlatform]]);
+  const issue=addSelect("intake-issue",issueLabel,[]);
+  function refreshIssues() {
+    issue.replaceChildren(new Option(choose,""));
+    const index=["guest","host","professional","unsure"].indexOf(profile.value);
+    if(index>=0)h.issues[index].forEach((v,i)=>issue.add(new Option(v,String(i))));
+    issue.add(new Option(otherIssue,"other"));
+  }
+  const profileParam=params.get("profile");
+  if(["guest","host","professional","unsure"].includes(profileParam))profile.value=profileParam;
+  refreshIssues();
+  profile.addEventListener("change",refreshIssues);
   const factsLabel = {
     consultation: { es: "¿Cuál es su pregunta?", en: "What is your question?", fr: "Quelle est votre question\u202f?", pt: "Qual é a sua pergunta?" },
     hebergement: { es: "¿Qué necesita revisar?", en: "What do you need to check?", fr: "Que faut-il vérifier\u202f?", pt: "O que precisa verificar?" },
@@ -44,9 +70,18 @@
     if (!form.reportValidity()) return;
     const subject = form.dataset.subject;
     const sections = [subject, ...(asunto ? [subjectLabel + " " + asunto] : []), need.labels[0].textContent + " " + need.selectedOptions[0].text];
+    for (const field of fields) { if(field.value) sections.push(field.labels[0].textContent + " " + field.selectedOptions[0].text); }
     for (const field of [facts, goal, date]) {
       if (field.value.trim()) sections.push(field.labels[0].textContent + "\n" + field.value.trim());
     }
+    // Versioned classification only; no personal data or free text in this marker.
+    const platforms = {"Airbnb":"airbnb","Booking.com":"booking","Vrbo":"vrbo","Expedia":"expedia","Finca Raíz":"finca-raiz","Metrocuadrado":"metrocuadrado","other":"other","none":"none"};
+    const codes = {guest:["booking-cancelled","not-as-advertised","eviction-safety","refund-deposit","housing-fraud","rental-contract"],host:["account-listing","withheld-payouts","guest-damage","compliance","sanction"],professional:["multi-property","compliance","platform-dispute","risk-assessment"],unsure:["guidance"]};
+    const role = Object.hasOwn(codes,profile.value) ? profile.value : "unsure";
+    const p = Object.hasOwn(platforms,platform.value) ? platforms[platform.value] : "none";
+    const i = issue.value === "other" ? "other" : (issue.value === "" ? "unspecified" : (codes[role][Number(issue.value)] || "unspecified"));
+    const n = ["litige","hebergement","consultation","incertain"].includes(need.value) ? need.value : "incertain";
+    sections.push(["IHA-INTAKE-V1",["es","en","fr","pt"].includes(lang)?lang:"es",role,p,i,n].join("|"));
     const message = sections.join("\n\n");
     preview.textContent = message;
     whatsapp.href = "https://wa.me/573013832196?text=" + encodeURIComponent(message);
