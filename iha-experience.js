@@ -593,7 +593,62 @@ function render(){
    panel.addEventListener("submit",event=>{event.preventDefault();const selected=panel.querySelector("input:checked");if(!selected)return;
      const target=pickerGo[destinations.indexOf(selected.value)];
      if(target.charAt(0)==="#"){if(location.hash===target)window.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash=target;}else location.assign(target)});
-   hero.replaceChildren(copy,panel);hero.classList.add("home-masthead");
+   // The approved visual reference is rebuilt as real HTML and SVG, not a flattened screenshot.
+   const holoText={
+    es:{brand:"IHA LEGAL 360",title:"La inteligencia jurídica de nueva generación",line:"Análisis · Pruebas · Cronología · Estrategia · Decisión",cta:"Explorar la plataforma",heads:["Análisis inteligente","Mapa de actores","Information Time Machine","Gestión de pruebas","Estrategia y escenarios"],items:["Documentos","Hechos","Contradicciones","Vínculos e influencias"],modules:["Origen, estructura y trazabilidad","Transformación y propagación","Reconstrucción y cronología","Estrategias naturales y adaptativas"],demo:"Visualización conceptual · tecnologías avanzadas en desarrollo",scenario:"Escenario"},
+    fr:{brand:"IHA LEGAL 360",title:"L’intelligence juridique de nouvelle génération",line:"Analyse · Preuves · Chronologie · Stratégie · Décision",cta:"Explorer la plateforme",heads:["Analyse intelligente","Cartographie des acteurs","Information Time Machine","Gestion des preuves","Stratégie & scénarios"],items:["Documents","Faits","Contradictions","Liens & influences"],modules:["Origine, structure, traçabilité","Transformation et propagation","Reconstitution et chronologie","Stratégies naturelles et adaptatives"],demo:"Visualisation conceptuelle · technologies avancées en développement",scenario:"Scénario"},
+    en:{brand:"IHA LEGAL 360",title:"Next-generation legal intelligence",line:"Analysis · Evidence · Timeline · Strategy · Decision",cta:"Explore the platform",heads:["Intelligent analysis","Actor mapping","Information Time Machine","Evidence management","Strategy & scenarios"],items:["Documents","Facts","Contradictions","Links & influence"],modules:["Origin, structure, traceability","Transformation and propagation","Reconstruction and timeline","Natural and adaptive strategies"],demo:"Concept visualization · advanced technologies in development",scenario:"Scenario"},
+    pt:{brand:"IHA LEGAL 360",title:"Inteligência jurídica de nova geração",line:"Análise · Provas · Cronologia · Estratégia · Decisão",cta:"Explorar a plataforma",heads:["Análise inteligente","Mapa de atores","Information Time Machine","Gestão de provas","Estratégia e cenários"],items:["Documentos","Fatos","Contradições","Vínculos e influências"],modules:["Origem, estrutura, rastreabilidade","Transformação e propagação","Reconstrução e cronologia","Estratégias naturais e adaptativas"],demo:"Visualização conceitual · tecnologias avançadas em desenvolvimento",scenario:"Cenário"}
+   }[lang]||null;
+   const ht=holoText||{brand:"IHA LEGAL 360",title:labels[0],line:sector.lead,cta:sector.go,heads:t.features.concat(t.stepsTitle),items:t.details,modules:t.details,demo:t.alert,scenario:"Scenario"};
+   const scene=make("section","holo-scene");scene.setAttribute("aria-label",ht.brand);
+   const space=make("div","holo-space");space.setAttribute("aria-hidden","true");scene.append(space);
+   const central=make("div","holo-center");
+   const originalHeading=heading.textContent;
+   heading.textContent=ht.title;
+   const preserved=make("h2","holo-original-heading",originalHeading);
+   heading.replaceWith(preserved);
+   const explore=make("a","holo-explore",ht.cta+"  →");explore.href="#holo-orientation";
+   explore.addEventListener("click",event=>{const target=document.getElementById("holo-orientation");if(target){event.preventDefault();target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});target.querySelector("input")?.focus({preventScroll:true})}});
+   central.append(make("p","holo-brand",ht.brand),heading,make("p","holo-line",ht.line),make("span","holo-divider"),explore);
+   scene.append(central);
+   const svg=(markup)=>{const el=document.createElementNS("http://www.w3.org/2000/svg","svg");el.setAttribute("viewBox","0 0 260 115");el.setAttribute("aria-hidden","true");el.setAttribute("class","holo-chart");el.innerHTML=markup;return el};
+   const cardIcons=["layers","network","clock","folder","strategy"];
+   const icons={
+    layers:'<path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/>',
+    network:'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-4 7m8-7 4 7M8 18h8"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 5v7l5 3"/>',
+    folder:'<path d="M3 7V4h7l2 3h9v13H3V7Zm0 4h18"/>',
+    strategy:'<circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="m8 11 8-5m-8 7 8 5"/>'
+   };
+   const iconSvg=name=>{const el=document.createElementNS("http://www.w3.org/2000/svg","svg");el.setAttribute("viewBox","0 0 24 24");el.setAttribute("aria-hidden","true");el.setAttribute("class","holo-icon");el.innerHTML=icons[name]||icons.layers;return el};
+   const panels=[
+     [svcBase+d.analysis+"/","holo-analysis"],
+     ["#como-funciona","holo-network"],
+     ["#como-funciona","holo-time"],
+     [base+d.evidence+"/","holo-evidence"],
+     [base+d.prepare+"/","holo-strategy"]
+   ];
+   const cards=panels.map(([url,cls],i)=>{const a=make("a","holo-window "+cls);a.href=url;
+    if(url==="#como-funciona")a.addEventListener("click",ev=>{const el=document.getElementById("como-funciona");if(el){ev.preventDefault();el.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}});
+    const title=make("div","holo-window-title");title.append(iconSvg(cardIcons[i]),make("strong","",ht.heads[i]));a.append(title);scene.append(a);return a});
+   const list=make("ul","holo-checks");ht.items.forEach(x=>list.append(make("li","",x)));cards[0].append(list);
+   let bars="";for(let i=0;i<66;i++){let h=8+((i*37+i*i*3)%47);bars+='<rect x="'+(i*3.85+2)+'" y="'+(66-h)+'" width="2" height="'+h+'" rx="1" fill="#59dfff" opacity="'+(.33+(i%5)*.13)+'"/>'}
+   cards[0].append(svg('<g transform="translate(0 25)">'+bars+'</g>'));
+   const points=[[23,77],[53,33],[84,62],[105,18],[128,68],[149,38],[171,89],[206,25],[231,76],[71,99],[197,59]];
+   let graph="";const edges=[[0,1],[0,2],[0,9],[1,2],[1,3],[2,3],[2,4],[2,9],[3,5],[4,5],[4,6],[4,9],[5,7],[5,10],[6,8],[6,10],[7,8],[7,10],[8,10]];
+   edges.forEach(([i,j])=>graph+='<path d="M'+points[i].join(' ')+'L'+points[j].join(' ')+'" stroke="#76d7ff" stroke-opacity=".52"/>');
+   points.forEach(([x,y],i)=>graph+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===4?15:7)+'" fill="'+(i===4?'#ae73ff':'#4fd9ff')+'" opacity=".19"/><circle cx="'+x+'" cy="'+y+'" r="'+(i===4?6:3)+'" fill="'+(i===4?'#e3c9ff':'#a0f3ff')+'"/>');
+   cards[1].append(svg(graph));
+   let timeline='<path d="M14 84H246" stroke="#65b9ed" stroke-width="2"/>';
+   [2015,2018,2021,2024,2026].forEach((year,i)=>{let x=24+i*53;timeline+='<g><rect x="'+(x-17)+'" y="'+(26-i*3)+'" width="35" height="'+(41+i*3)+'" rx="3" fill="#78bdeb" fill-opacity=".16" stroke="#8cddff" stroke-opacity=".55"/><path d="M'+(x-10)+' 39h20m-20 7h16m-16 7h18" stroke="#b4dffa" stroke-opacity=".45"/><circle cx="'+x+'" cy="84" r="'+(i===3?7:4)+'" fill="'+(i===3?'#e5b5ff':'#8dcaff')+'"/><text x="'+x+'" y="106" text-anchor="middle" fill="#d3e7ff" font-size="10">'+year+'</text></g>'});
+   cards[2].append(svg(timeline));
+   cards[3].append(svg('<g fill="#5cace0" fill-opacity=".16" stroke="#7bd4ff" stroke-opacity=".65"><rect x="5" y="15" width="57" height="78" rx="5"/><rect x="69" y="15" width="57" height="78" rx="5"/><rect x="133" y="15" width="57" height="78" rx="5"/><rect x="197" y="15" width="57" height="78" rx="5"/></g><g stroke="#b1e9ff" fill="none"><path d="M16 28h35m-35 9h35m-35 9h29m-29 9h34m-34 9h23m-23 9h29"/><circle cx="98" cy="54" r="17"/><path d="m94 44 13 10-13 10Z" fill="#9fe5ff"/><path d="M140 55h6l4-13 6 27 6-34 7 39 6-23 5 4h4"/><path d="M208 65V46a17 17 0 0 1 34 0v18m-29 10V47a12 12 0 0 1 24 0v22m-19 10V48a7 7 0 0 1 14 0v23m-9 11V49a2 2 0 0 1 4 0v27" stroke-width="1.6"/></g>'));
+   const strategy=make("div","holo-scenario-list");["A","B","C"].forEach((letter,i)=>{const line=make("div","holo-scenario");line.append(make("i",""),make("span","",ht.scenario+" "+letter));strategy.append(line)});cards[4].append(strategy);
+   const research=make("div","holo-research");["INFORMATION DNA","INFORMATION EVOLUTION","INFORMATION TIME MACHINE",lang==="es"?"INTELIGENCIA BIOINSPIRADA":lang==="fr"?"INTELLIGENCE BIOINSPIRÉE":lang==="pt"?"INTELIGÊNCIA BIOINSPIRADA":"BIOINSPIRED INTELLIGENCE"].forEach((title,i)=>{const item=make("div","holo-research-item");const label=make("div","");label.append(make("strong","",title),make("small","",ht.modules[i]));item.append(iconSvg(["network","layers","clock","strategy"][i]),label);research.append(item)});
+   scene.append(research,make("p","holo-demo",ht.demo));
+   const orientation=make("div","holo-orientation");orientation.id="holo-orientation";orientation.append(copy,panel);
+   hero.replaceChildren(scene,orientation);hero.classList.add("home-masthead","holo-reference-layout");
  }
  const needs=block(d.catalogue), shortcuts=make("nav","store-links");needs.append(shortcuts);
  [[d.consumers,catalog+"#guests"],[d.hosts,catalog+"#hosts"],[d.conflicts,catalog+"#professionals"],[d.protect,base+d.host+"/"]].forEach(([label,url])=>shortcuts.append(link(label,url)));
