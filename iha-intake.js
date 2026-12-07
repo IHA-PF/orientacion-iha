@@ -54,11 +54,10 @@
   if(["guest","host","professional","unsure"].includes(profileParam))profile.value=profileParam;
   refreshIssues();
   profile.addEventListener("change",refreshIssues);
-  const factsLabel = {
-    consultation: { es: "Consulta jurídica", en: "What is your question?", fr: "Quelle est votre question\u202f?", pt: "Qual é a sua pergunta?" },
-    hebergement: { es: "Descripción de la situación", en: "What do you need to check?", fr: "Que faut-il vérifier\u202f?", pt: "O que precisa verificar?" },
-  }[need.value];
-  if (factsLabel && factsLabel[lang]) facts.labels[0].textContent = factsLabel[lang];
+  const factsLabels={"es":{"default":"Descripción de la situación","consultation":"Consulta jurídica"},"en":{"default":"Description of your situation","consultation":"Legal enquiry"},"fr":{"default":"Description de la situation","consultation":"Consultation juridique"},"pt":{"default":"Descrição da situação","consultation":"Consulta jurídica"}};
+  const syncFactsLabel=()=>{const labels=factsLabels[lang]||factsLabels.es;facts.labels[0].textContent=need.value==="consultation"?labels.consultation:labels.default;};
+  need.addEventListener("change",syncFactsLabel);
+  syncFactsLabel();
 
   form.addEventListener("input", () => {
     draft.hidden = true;

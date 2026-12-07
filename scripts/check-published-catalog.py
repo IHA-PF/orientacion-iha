@@ -41,3 +41,34 @@ assert 'home-masthead' in fetch("/iha-experience.js?release=" + digest).decode()
 
 for asset in ["iha-stay.jpg", "iha-case-review.jpg", "iha-legal-360-consultation.jpg", "profile-buyer.jpg", "profile-traveller.jpg", "profile-host.jpg"]:
     assert fetch("/assets/"+asset).startswith(b"\xff\xd8"), asset
+
+# Confirm the actual editorial release, rather than merely matching an unchanged CSS file.
+# Cache-bust with a digest of each expected file; compare complete response bytes.
+from concurrent.futures import ThreadPoolExecutor
+import json
+import re
+route_map = json.loads(re.search(r"var M=(\{[^\n]+\});", Path("iha-routes.js").read_text()).group(1))
+published = {"/": "index.html", "/iha-navigation.js": "iha-navigation.js",
+             "/iha-intake.js": "iha-intake.js", "/iha-routes.js": "iha-routes.js",
+             "/iha-experience.js": "iha-experience.js"}
+for lang, (_, prices, _) in routes.items():
+    for url in ["/" + lang + "/", "/" + lang + "/" + prices + "/",
+                route_map["servicio"][lang]["viaje"], route_map["servicio"][lang]["fraude"],
+                route_map["pruebas"][lang], route_map["caso"][lang]["a-cancelacion"]]:
+        published[url] = url.lstrip("/") + "index.html"
+def verify(item):
+    url, name = item
+    expected = Path(name).read_bytes()
+    token = hashlib.sha256(expected).hexdigest()[:16]
+    for attempt in range(20):
+        try:
+            if fetch(url + "?release=" + token) == expected:
+                return url
+        except (URLError, TimeoutError):
+            pass
+        time.sleep(8)
+    raise RuntimeError("Public release bytes differ: " + url)
+with ThreadPoolExecutor(max_workers=8) as workers:
+    for url in workers.map(verify, published.items()):
+        print("EXACT PUBLIC RELEASE", ORIGIN + url)
+print("Editorial release verified on", len(published), "public resources.")
