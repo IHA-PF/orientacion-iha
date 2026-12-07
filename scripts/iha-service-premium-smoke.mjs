@@ -47,6 +47,9 @@ try{
     await page.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector(".iha-request-emphasis")).minHeight)>=62);
     assert.ok(await cta.evaluate(el=>el.getBoundingClientRect().height>=61),path+" prominent request target");
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).animationName),"iha-request-nudge",path+" finite animation");
+    const labels={es:"Solicitar este servicio",en:"Request this service",fr:"Demander cette prestation",pt:"Solicitar este serviço"};
+    const lang=path.split("/").filter(Boolean)[0];
+    assert.ok((await cta.innerText()).includes(labels[lang]),path+" professional CTA label");
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).animationIterationCount),"3");
     await page.emulateMedia({reducedMotion:"reduce"});
     assert.equal(await cta.evaluate(el=>getComputedStyle(el).animationName),"none",path+" reduced motion");

@@ -29,7 +29,7 @@ const directory={
   "scopeQ": "¿Cómo sé qué incluye?",
   "scope": "Antes de contratar, solicite el alcance, el precio y las condiciones por escrito.",
   "view": "Ver ficha",
-  "final": "Sepa qué hacer en 2 minutos",
+  "final": "Consulte las vías de actuación disponibles",
   "problem": "Problemas con plataformas",
   "protect": "Plan para anfitriones",
   "catalogue": "¿Qué necesita?",
@@ -64,7 +64,7 @@ const directory={
   "scopeQ": "How do I know what’s included?",
   "scope": "Before engaging a service, ask for the scope, price and terms in writing.",
   "view": "View service",
-  "final": "Find out what to do in 2 minutes",
+  "final": "Explore the available legal options",
   "problem": "Platform problems",
   "protect": "Host plan",
   "catalogue": "What do you need?",
@@ -79,7 +79,7 @@ const directory={
   "prepare": "preparez-votre-dossier",
   "services": "Services juridiques",
   "intro": "Choisissez votre cas. Chaque fiche indique ce que vous recevez, le prix et ce qui n’est pas inclus.",
-  "how": "Comment ça marche",
+  "how": "Notre méthode",
   "consumers": "Voyageurs et locataires",
   "travel": "Voyageurs",
   "hosts": "Hôtes et propriétaires",
@@ -99,7 +99,7 @@ const directory={
   "scopeQ": "Comment savoir ce qui est inclus ?",
   "scope": "Avant de vous engager, demandez le périmètre, le prix et les conditions par écrit.",
   "view": "Voir la fiche",
-  "final": "Sachez quoi faire en 2 minutes",
+  "final": "Consultez les voies de recours disponibles",
   "problem": "Problèmes avec une plateforme",
   "protect": "Abonnement hôte",
   "catalogue": "De quoi avez-vous besoin ?",
@@ -134,7 +134,7 @@ const directory={
   "scopeQ": "Como sei o que está incluído?",
   "scope": "Antes de contratar, solicite o escopo, o preço e as condições por escrito.",
   "view": "Ver serviço",
-  "final": "Saiba o que fazer em 2 minutos",
+  "final": "Consulte as vias de atuação disponíveis",
   "problem": "Problemas com plataformas",
   "protect": "Plano para anfitriões",
   "catalogue": "Do que você precisa?",
@@ -184,23 +184,23 @@ const tr={
   "steps": [
    [
     "01",
-    "Cuente qué pasó",
+    "Describa su situación",
     "Fechas, partes y documentos."
    ],
    [
     "02",
-    "Vea sus opciones",
+    "Consulte sus opciones jurídicas",
     "Qué dice la ley y dónde reclamar."
    ],
    [
     "03",
-    "Elija qué hacer",
+    "Defina los próximos pasos",
     "Use la guía o pida que una abogada revise su caso."
    ]
   ],
   "alert": "Orientación informativa. Cada caso exige revisar hechos, pruebas y normas. La automatización avanzada está en desarrollo.",
   "final": "Su situación merece una respuesta clara.",
-  "button": "Ver mis opciones"
+  "button": "Consultar opciones jurídicas"
  },
  "en": {
   "eyebrow": "Two paths, one standard of protection.",
@@ -242,23 +242,23 @@ const tr={
   "steps": [
    [
     "01",
-    "Tell us what happened",
+    "Describe your situation",
     "Dates, parties and documents."
    ],
    [
     "02",
-    "See your options",
+    "Explore your legal options",
     "What the law says and where to complain."
    ],
    [
     "03",
-    "Choose what to do",
+    "Identify the next steps",
     "Use the guide or ask a lawyer to review your case."
    ]
   ],
   "alert": "General information only. Each case needs a review of the facts, evidence and law. Advanced automation is in development.",
   "final": "Your situation deserves a clear answer.",
-  "button": "See my options"
+  "button": "Explore legal options"
  },
  "fr": {
   "eyebrow": "Deux parcours, une même protection.",
@@ -300,23 +300,23 @@ const tr={
   "steps": [
    [
     "01",
-    "Racontez ce qui s’est passé",
+    "Décrivez votre situation",
     "Dates, parties et documents."
    ],
    [
     "02",
-    "Voyez vos options",
+    "Consultez les voies de recours",
     "Ce que dit la loi et où réclamer."
    ],
    [
     "03",
-    "Choisissez la suite",
+    "Définissez les prochaines étapes",
     "Utilisez le guide ou demandez l’avis d’une avocate."
    ]
   ],
   "alert": "Information générale uniquement. Chaque dossier exige l’examen des faits, des preuves et du droit. L’automatisation avancée est en développement.",
   "final": "Votre situation mérite une réponse claire.",
-  "button": "Voir mes options"
+  "button": "Consulter les options juridiques"
  },
  "pt": {
   "eyebrow": "Dois caminhos, uma mesma proteção.",
@@ -358,35 +358,35 @@ const tr={
   "steps": [
    [
     "01",
-    "Conte o que aconteceu",
+    "Descreva sua situação",
     "Datas, partes e documentos."
    ],
    [
     "02",
-    "Veja suas opções",
+    "Consulte suas opções jurídicas",
     "O que diz a lei e onde reclamar."
    ],
    [
     "03",
-    "Escolha o que fazer",
+    "Defina os próximos passos",
     "Use o guia ou peça a análise de uma advogada."
    ]
   ],
   "alert": "Informação geral. Cada caso exige análise dos fatos, provas e leis. A automação avançada está em desenvolvimento.",
   "final": "Sua situação merece uma resposta clara.",
-  "button": "Ver minhas opções"
+  "button": "Consultar opções jurídicas"
  }
 };
 const homeCopy={
  "es": [
-  "Tus derechos en el mundo digital de la vivienda.",
+  "Sus derechos en el entorno digital de la vivienda.",
   "Orientación jurídica en Colombia para huéspedes, arrendatarios, anfitriones y profesionales que utilizan plataformas digitales de alojamiento.",
   "Más recursos",
   "¿Qué necesita?",
   "Una compra",
   "Una reserva",
   "Soy anfitrión",
-  "Ver mis opciones",
+  "Consultar opciones jurídicas",
   "Guía jurídica",
   "Pruebas",
   "Servicios y precios",
@@ -400,7 +400,7 @@ const homeCopy={
   "Un achat",
   "Une réservation",
   "Je suis hôte",
-  "Voir mes options",
+  "Consulter les options juridiques",
   "Guide juridique",
   "Preuves",
   "Services et prix",
@@ -414,7 +414,7 @@ const homeCopy={
   "A purchase",
   "A booking",
   "I'm a host",
-  "See my options",
+  "Explore legal options",
   "Legal guide",
   "Evidence",
   "Services and prices",
@@ -428,7 +428,7 @@ const homeCopy={
   "Uma compra",
   "Uma reserva",
   "Sou anfitrião",
-  "Ver minhas opções",
+  "Consultar opções jurídicas",
   "Guia jurídico",
   "Provas",
   "Serviços e preços",
@@ -437,7 +437,7 @@ const homeCopy={
 };
 const profileCopy={
  "es": [
-  "Qué hacer según su caso",
+  "Orientación jurídica según su situación",
   [
    "Le cancelaron la reserva o el lugar no era como en el anuncio",
    "Guarde la confirmación, los mensajes y las fotos del lugar. Prueban lo que le ofrecieron."
@@ -545,7 +545,7 @@ const legal360Intro={
 };
 
 
-const sectorHome={"es":{"eyebrow":"Vivienda y alojamiento digital · Colombia","lead":"Protección jurídica para huéspedes, arrendatarios, anfitriones y profesionales del alojamiento. Resuelva conflictos con plataformas, proteja sus reservas y mantenga su actividad en regla.","choose":"¿Cuál es su perfil?","names":["Huésped o arrendatario","Anfitrión o propietario","Profesional del alojamiento"],"subs":["Reservas, reembolsos y depósitos","Registros, obligaciones y defensa","Gestión de varios alojamientos"],"go":"Ver mis opciones","lawyer":"Consulta escrita a una abogada · $62.800 COP","platforms":"Conflictos relacionados con plataformas de alojamiento","independent":"Servicio jurídico independiente. IHA no está afiliada a estas plataformas.","proof":"Orientación gratuita · Honorarios transparentes · Atención en cuatro idiomas","final":"Encuentre la orientación adecuada para su alojamiento."},"en":{"eyebrow":"Digital housing and accommodation · Colombia","lead":"Legal protection for guests, tenants, hosts and accommodation professionals. Address platform disputes, protect your bookings and keep your rental business compliant.","choose":"Which profile fits you?","names":["Guest or tenant","Host or property owner","Accommodation professional"],"subs":["Bookings, refunds and deposits","Registrations, obligations and defence","Managing multiple properties"],"go":"See my options","lawyer":"Written legal consultation · COP 62,800","platforms":"Disputes involving accommodation platforms","independent":"Independent legal service. IHA is not affiliated with these platforms.","proof":"Free guidance · Transparent fees · Support in four languages","final":"Find the right guidance for your accommodation."},"fr":{"eyebrow":"Logement et hébergement numériques · Colombie","lead":"Protection juridique des voyageurs, locataires, hôtes et professionnels de l’hébergement. Réglez vos litiges avec les plateformes, protégez vos réservations et mettez votre activité en règle.","choose":"Quel est votre profil ?","names":["Voyageur ou locataire","Hôte ou propriétaire","Professionnel de l’hébergement"],"subs":["Réservations, remboursements et cautions","Registres, obligations et défense","Gestion de plusieurs logements"],"go":"Voir mes options","lawyer":"Consultation juridique écrite · 62 800 COP","platforms":"Litiges liés aux plateformes d’hébergement","independent":"Service juridique indépendant. IHA n’est pas affiliée à ces plateformes.","proof":"Orientation gratuite · Tarifs transparents · Assistance en quatre langues","final":"Trouvez l’orientation adaptée à votre hébergement."},"pt":{"eyebrow":"Moradia e hospedagem digital · Colômbia","lead":"Proteção jurídica para hóspedes, locatários, anfitriões e profissionais de hospedagem. Resolva conflitos com plataformas, proteja suas reservas e mantenha sua atividade em dia.","choose":"Qual é o seu perfil?","names":["Hóspede ou locatário","Anfitrião ou proprietário","Profissional de hospedagem"],"subs":["Reservas, reembolsos e cauções","Registros, obrigações e defesa","Gestão de vários imóveis"],"go":"Ver minhas opções","lawyer":"Consulta jurídica escrita · $62.800 COP","platforms":"Conflitos relacionados a plataformas de hospedagem","independent":"Serviço jurídico independente. A IHA não é afiliada a essas plataformas.","proof":"Orientação gratuita · Honorários transparentes · Atendimento em quatro idiomas","final":"Encontre a orientação adequada para sua hospedagem."}};
+const sectorHome={"es":{"eyebrow":"Vivienda y alojamiento digital · Colombia","lead":"Protección jurídica para huéspedes, arrendatarios, anfitriones y profesionales del alojamiento. Resuelva conflictos con plataformas, proteja sus reservas y mantenga su actividad en regla.","choose":"¿Cuál es su perfil?","names":["Huésped o arrendatario","Anfitrión o propietario","Profesional del alojamiento"],"subs":["Reservas, reembolsos y depósitos","Registros, obligaciones y defensa","Gestión de varios alojamientos"],"go":"Consultar opciones jurídicas","lawyer":"Consulta escrita a una abogada · $62.800 COP","platforms":"Conflictos relacionados con plataformas de alojamiento","independent":"Servicio jurídico independiente. IHA no está afiliada a estas plataformas.","proof":"Orientación gratuita · Honorarios transparentes · Atención en cuatro idiomas","final":"Encuentre la orientación adecuada para su alojamiento."},"en":{"eyebrow":"Digital housing and accommodation · Colombia","lead":"Legal protection for guests, tenants, hosts and accommodation professionals. Address platform disputes, protect your bookings and keep your rental business compliant.","choose":"Which profile fits you?","names":["Guest or tenant","Host or property owner","Accommodation professional"],"subs":["Bookings, refunds and deposits","Registrations, obligations and defence","Managing multiple properties"],"go":"Explore legal options","lawyer":"Written legal consultation · COP 62,800","platforms":"Disputes involving accommodation platforms","independent":"Independent legal service. IHA is not affiliated with these platforms.","proof":"Free guidance · Transparent fees · Support in four languages","final":"Find the right guidance for your accommodation."},"fr":{"eyebrow":"Logement et hébergement numériques · Colombie","lead":"Protection juridique des voyageurs, locataires, hôtes et professionnels de l’hébergement. Réglez vos litiges avec les plateformes, protégez vos réservations et mettez votre activité en règle.","choose":"Quel est votre profil ?","names":["Voyageur ou locataire","Hôte ou propriétaire","Professionnel de l’hébergement"],"subs":["Réservations, remboursements et cautions","Registres, obligations et défense","Gestion de plusieurs logements"],"go":"Consulter les options juridiques","lawyer":"Consultation juridique écrite · 62 800 COP","platforms":"Litiges liés aux plateformes d’hébergement","independent":"Service juridique indépendant. IHA n’est pas affiliée à ces plateformes.","proof":"Orientation gratuite · Tarifs transparents · Assistance en quatre langues","final":"Trouvez l’orientation adaptée à votre hébergement."},"pt":{"eyebrow":"Moradia e hospedagem digital · Colômbia","lead":"Proteção jurídica para hóspedes, locatários, anfitriões e profissionais de hospedagem. Resolva conflitos com plataformas, proteja suas reservas e mantenha sua atividade em dia.","choose":"Qual é o seu perfil?","names":["Hóspede ou locatário","Anfitrião ou proprietário","Profissional de hospedagem"],"subs":["Reservas, reembolsos e cauções","Registros, obrigações e defesa","Gestão de vários imóveis"],"go":"Consultar opções jurídicas","lawyer":"Consulta jurídica escrita · $62.800 COP","platforms":"Conflitos relacionados a plataformas de hospedagem","independent":"Serviço jurídico independente. A IHA não é afiliada a essas plataformas.","proof":"Orientação gratuita · Honorários transparentes · Atendimento em quatro idiomas","final":"Encontre a orientação adequada para sua hospedagem."}};
 function render(){
  const app=document.getElementById("app");
  if(!app?.querySelector(".os-simple-home")||document.getElementById("iha-experience"))return;
