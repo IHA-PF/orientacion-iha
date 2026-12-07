@@ -34,7 +34,7 @@ for(const [lang,path] of Object.entries(catalogues)){
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
-assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-refined"));
+assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-final-editorial"));
 
 const publicHome=read("index.html");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
@@ -76,3 +76,6 @@ for(const lang of langs){
  assert.ok(!/<details class="evidence-reference"[^>]*open/.test(ev));
 }
 console.log("92 housing guide titles synchronized; four evidence guides retain archival information");
+
+const finalNav=JSON.parse(read("iha-navigation.js").match(/const MENUS=(\{[^\n]+\});/)[1]);
+for(const lang of langs){for(const key of ["viaje","fraude"]){const path=routeMap.servicio[lang][key],title=read(path.slice(1)+"index.html").match(/<h1>([^<]+)<\/h1>/)[1];assert.ok(finalNav[lang].menus[1].groups[0].items.some(([label,,href])=>href===path&&label===title),lang+" matching service title");}}
