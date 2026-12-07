@@ -1495,3 +1495,161 @@ html body #app .home-masthead .home-option:has(input:checked){background:rgba(54
  html body #app .holo-window,html body #app .holo-research{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important;backdrop-filter:none!important}
 }
 }
+
+
+/* V5: continuous spatial environment, optical glass, compact housing-focused composition. */
+@layer iha-coherence {
+:root{
+ --holo-glass:linear-gradient(135deg,rgba(113,197,246,.055),rgba(23,56,95,.075) 55%,rgba(157,112,239,.035));
+ --holo-popup:linear-gradient(135deg,rgba(10,26,45,.65),rgba(19,29,53,.57));
+ --holo-control:rgba(28,73,110,.075);
+ --holo-edge:rgba(156,224,255,.48);
+ --holo-shadow:inset 0 1px 0 rgba(219,251,255,.36),0 8px 26px rgba(0,0,0,.19),0 0 18px rgba(77,200,255,.10);
+ --iha-panel:rgba(35,68,99,.075)!important;
+ --iha-panel-line:var(--holo-edge)!important;
+}
+html{background:#040a16!important}
+html body:is(body),html body:has(#app .home-masthead){
+ background-color:#040a16!important;
+ background-image:url("/assets/iha-deep-space.svg")!important;
+ background-size:cover!important;background-position:center center!important;
+ background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+html body:is(body) :is(#app,main.w,main.page,main.store-wrap,.os-simple-home.os-premium,.iha-store,.iha-subpage-experience,.iha-experience,.wrap,.store-wrap,.iha-sub-inner,.iha-global-related,.store-family,.store-section,.store-panel,.housing-platform-strip){
+ background:transparent!important;
+}
+html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.iha-intake,.iha-intake-draft,.price-row,.price-choices,.housing-segment-intro,.housing-professional-plan,.housing-wait,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel),
+html body #app .os-premium-intro.home-masthead .home-picker,
+html body #iha-experience :is(.editorial-choice,.profile-banner,.store-card,.legal360-diagram,.legal360-role){
+ background:var(--holo-glass)!important;backdrop-filter:blur(1.8px) saturate(124%)!important;
+ border-color:var(--holo-edge)!important;box-shadow:var(--holo-shadow)!important;
+}
+html body #app .home-masthead .home-picker .home-option,
+html body #iha-experience :is(.legal360-hub,.legal360-lawyer,.legal360-node,.housing-platform-names span,.profile-label){
+ background:rgba(60,134,190,.055)!important;border-color:var(--holo-edge)!important;
+}
+html body #app .home-masthead .home-option:has(input:checked){
+ background:rgba(85,179,228,.15)!important;border-color:#b9f4ff!important;
+}
+html body:is(body)>header,html body.iha-nav-ready.iha-glass-scrolled>header,
+html body:has(#app .home-masthead)>header,html body.iha-nav-ready.iha-glass-scrolled:has(#app .home-masthead)>header{
+ background:rgba(5,14,28,.29)!important;backdrop-filter:blur(4px) saturate(130%)!important;
+ border-bottom-color:#8edfff38!important;
+}
+html body:is(body)>footer{background:rgba(6,14,29,.18)!important;backdrop-filter:blur(2px)!important}
+html body:is(body) :is(a.go,a.btn,.iha-nav-start,.iha-global-primary,.iha-global-secondary,.iha-service-hero-action,.iha-main-cta,.legal360-intro-cta,.os-primary-cta,.os-host-cta,.store-link,.iha-intake button[type=submit],.iha-intake-draft button,.iha-sub-cta a,.price-choices button,.iha-nav-home,.lbtn,.tab,.chip,button.btn,button.cta){
+ background:linear-gradient(135deg,rgba(111,203,246,.095),rgba(28,68,109,.06))!important;
+ border-color:#a3e3ff88!important;box-shadow:inset 0 1px 0 #d0f7ff35,0 0 14px #61cfff20!important;
+}
+html body:is(body) :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=submit]):not([type=button]),textarea,select){
+ background:var(--holo-control)!important;border-color:#a3e3ff77!important;
+}
+/* Headings and ordinary copy use compact, stable type: no shifting text while reading. */
+html body :is(main,#app) h1{font-size:clamp(25px,2.65vw,40px)!important;line-height:1.16!important;font-weight:550!important;letter-spacing:-.025em!important}
+html body :is(main,#app) h2{font-size:clamp(21px,2vw,31px)!important;line-height:1.2!important;font-weight:550!important}
+html body :is(main,#app) h3{font-size:clamp(16px,1.4vw,22px)!important;line-height:1.3!important}
+html body #app .holo-orientation .holo-original-heading{
+ font-size:clamp(23px,2.35vw,36px)!important;line-height:1.18!important;font-weight:550!important;
+}
+html body #app .home-masthead .os-premium-lead{font-size:clamp(14px,1.05vw,17px)!important;line-height:1.55!important}
+html body #app .home-masthead .home-picker legend{font-size:clamp(17px,1.45vw,23px)!important}
+html body #app .home-masthead .home-picker{padding:clamp(14px,2vw,25px)!important}
+html body #app .home-masthead .home-option :is(span,small){font-size:clamp(11px,.9vw,15px)!important}
+html body #app .holo-orientation{
+ width:min(1260px,calc(100% - 44px));gap:clamp(20px,4vw,55px);
+ padding:clamp(28px,4vw,52px) 0;align-items:center;
+}
+html body #app .holo-scene{
+ background:transparent!important;aspect-ratio:16/8.2;min-height:clamp(590px,51vw,850px);
+}
+html body #app .holo-space{
+ background-image:radial-gradient(ellipse at 50% 59%,#1975c72e,transparent 42%),radial-gradient(ellipse at 84% 75%,#8751e233,transparent 43%),url("/assets/iha-deep-space.svg")!important;
+ background-size:100% 100%,100% 100%,cover!important;background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+html body #app .holo-space::before{opacity:.6}
+html body #app .holo-space::after{height:25%;bottom:-7%;opacity:.65}
+html body #app .holo-center{
+ left:29%;right:29%;top:4.5%;height:77%;gap:clamp(6px,.7vw,12px);
+ pointer-events:none;
+}
+html body #app .holo-center .holo-brand{font-size:clamp(12px,1.12vw,19px)!important}
+html body #app .holo-reference-layout .holo-center h1{
+ font-size:clamp(18px,1.62vw,28px)!important;line-height:1.24!important;letter-spacing:.015em!important;font-weight:450!important;
+}
+html body #app .holo-center .holo-line{font-size:clamp(11px,.93vw,16px)!important}
+html body #app .holo-center .holo-explore{
+ position:absolute;bottom:0;pointer-events:auto;min-height:43px;
+ font-size:clamp(13px,1vw,17px)!important;
+ padding:9px clamp(19px,2.6vw,42px);
+ background:linear-gradient(100deg,#0d273f33,#244d7030,#392c6040)!important;
+ border-color:#b2f3ff!important;
+ box-shadow:inset 0 0 15px #a2e7ff33,0 0 22px #48ccff66,5px 0 21px #9c79ff55!important;
+ backdrop-filter:blur(2px)!important;
+}
+html body #app .holo-smart-house{
+ position:absolute;pointer-events:none;z-index:1;left:29.5%;width:41%;top:23%;height:48%;
+ background:url("/assets/iha-reference-house.svg") center/contain no-repeat;
+ filter:drop-shadow(0 0 22px #51baff40);transform-origin:center;
+ animation:iha-house-hover 9s ease-in-out infinite;
+}
+html body #app .holo-woman{
+ position:absolute;pointer-events:none;z-index:4;left:-1%;bottom:5.5%;width:27%;height:76%;
+ background:url("/assets/iha-reference-woman.svg") left bottom/contain no-repeat;
+ filter:drop-shadow(0 0 12px #57b8f331);
+}
+html body #app .holo-window{
+ background:linear-gradient(135deg,#98d7ff10,#1c436c18 50%,#9768ff0b)!important;
+ backdrop-filter:blur(1px) saturate(132%)!important;
+ border-color:#a4e1ff9c!important;border-top-color:#e2fbff!important;
+ box-shadow:inset 0 1px 8px #d2f8ff26,inset 0 -1px 8px #8edcff33,0 0 18px #43d6ff22,0 10px 28px #0003!important;
+}
+html body #app .holo-analysis{left:14%;width:15.5%;top:9%}
+html body #app .holo-network{left:15%;width:19%;top:46%}
+html body #app .holo-time{right:4.5%;top:8%;width:23%}
+html body #app .holo-evidence{right:6.5%;top:37%;width:22.5%}
+html body #app .holo-strategy{right:6%;top:59%;width:23%}
+html body #app .holo-window-title strong{font-size:clamp(10px,.94vw,16px)!important;line-height:1.25}
+html body #app .holo-checks li{font-size:clamp(10px,.82vw,15px)!important}
+html body #app .holo-research{
+ z-index:5;bottom:6%;padding:clamp(10px,1.3vw,22px) 12px;
+ background:linear-gradient(100deg,#23376b21,#16263f26,#7343a629)!important;
+ border-radius:999px!important;backdrop-filter:blur(2px)!important;
+}
+html body #app .holo-research-item strong{font-size:clamp(10px,.85vw,15px)!important}
+html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!important}
+@keyframes iha-house-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (min-width:1001px){
+ html body #app .holo-window{padding:clamp(10px,1.2vw,20px)}
+}
+@media(max-width:1000px){
+ html body #app .holo-scene{aspect-ratio:auto;min-height:0}
+ html body #app .holo-center{height:auto;min-height:350px;position:relative;inset:auto;justify-content:flex-start;padding-top:10px;gap:8px}
+ html body #app .holo-reference-layout .holo-center h1{font-size:clamp(19px,3vw,28px)!important;max-width:30ch!important}
+ html body #app .holo-center .holo-explore{bottom:8px}
+ html body #app .holo-smart-house{left:22%;width:56%;top:112px;height:225px}
+ html body #app .holo-woman{left:0;top:125px;bottom:auto;width:27%;height:245px}
+ html body #app .holo-window{position:relative;inset:auto;width:auto;transform:none}
+ html body #app .holo-research{border-radius:20px!important}
+}
+@media(max-width:600px){
+ html body #app .holo-center{min-height:320px}
+ html body #app .holo-smart-house{left:14%;width:72%;top:108px;height:190px}
+ html body #app .holo-woman{left:-3%;top:130px;width:28%;height:170px}
+ html body #app .holo-orientation{grid-template-columns:minmax(0,1fr);width:calc(100% - 32px)}
+ html body #app .holo-window-title strong{font-size:11px!important}
+ html body #app .holo-research-item strong{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #app .holo-smart-house{animation:none!important}}
+@media(prefers-reduced-transparency:reduce){
+ :root{--holo-glass:#142b43;--holo-popup:#102337;--holo-control:#0e2238}
+ html body #app .holo-window,html body #app .holo-research{background:#142c46!important;backdrop-filter:none!important}
+}
+@media(forced-colors:active){
+ html body #app .holo-window,html body #app .holo-research{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important;backdrop-filter:none!important}
+}
+@media print{
+ html body:is(body){background:white!important;color:#111!important}
+ html body #app .holo-scene{display:none!important}
+}
+}
