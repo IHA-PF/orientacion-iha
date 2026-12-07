@@ -115,7 +115,7 @@ const directory={
   "services": "Serviços jurídicos",
   "intro": "Escolha seu caso. Cada ficha diz o que você recebe, quanto custa e o que não inclui.",
   "how": "Como funciona",
-  "consumers": "Huéspedes y arrendatarios",
+  "consumers": "Hóspedes e locatários",
   "travel": "Hóspedes",
   "hosts": "Anfitriões e proprietários",
   "business": "Empresas",
