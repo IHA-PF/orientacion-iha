@@ -1184,3 +1184,109 @@ html body:has(#app .home-masthead)>footer a{color:#a7e8ff!important}
  html body #app .home-masthead .home-picker{backdrop-filter:none!important}
 }
 }
+
+
+/* IHA Holographic V2 — the shared glass material extends to all public views.
+   Opacity is on the surface only, never on text or interactive controls. */
+@layer iha-coherence {
+:root {
+ --holo-ink:#edf7ff;--holo-muted:#c5d7e9;--holo-accent:#9ceaff;
+ --holo-edge:rgba(155,223,255,.52);
+ --holo-glass:linear-gradient(135deg,rgba(96,166,207,.18),rgba(24,53,88,.28) 55%,rgba(99,85,180,.12));
+ --holo-popup:linear-gradient(135deg,rgba(12,34,57,.92),rgba(22,38,67,.87));
+ --holo-control:rgba(10,32,54,.48);
+ --holo-shadow:inset 0 1px 0 rgba(215,250,255,.28),0 12px 35px rgba(0,0,0,.24),0 0 20px rgba(96,206,255,.10);
+ --iha-ink:var(--holo-ink)!important;--iha-copy:var(--holo-muted)!important;
+ --iha-paper:#101f31!important;--iha-line:#3b617e!important;--iha-accent:var(--holo-accent)!important;
+ --iha-panel:rgba(35,68,99,.27)!important;--iha-panel-line:var(--holo-edge)!important;
+ --iha-panel-ink:var(--holo-ink)!important;--iha-panel-text:var(--holo-muted)!important;--iha-panel-accent:var(--holo-accent)!important;
+ --iha-action-green:#224965!important;--iha-action-dark:#315d7b!important;--iha-action-border:#9ceaff!important;
+ --bg:#071323!important;--surface:#122b42!important;--surface-2:#10273d!important;
+ --ink:var(--holo-ink)!important;--muted:var(--holo-muted)!important;--line:#476886!important;
+ --link:var(--holo-accent)!important;--teal:#8fdef7!important;--focus:#b2f1ff!important;
+ --iha-coherence-font-heading:"IHA Public Sans", "Public Sans", system-ui,sans-serif!important;
+}
+html body:is(body){color:var(--holo-ink)!important;background-color:#06101d!important;
+ background-image:radial-gradient(ellipse at 70% 25%,#153a5e 0,transparent 50%),radial-gradient(ellipse at 12% 80%,#292247 0,transparent 50%),url("/assets/iha-holographic-orb.svg")!important;
+ background-size:cover,cover,min(90vw,1150px) auto!important;background-position:center,center,center 10vh!important;
+ background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+html body:is(body) :is(main.w,main.store-wrap,main.page,#app,.os-simple-home.os-premium,.iha-subpage-experience,.iha-experience,.iha-store,.wrap,.store-wrap,.iha-sub-inner,.iha-global-related,.store-family,.store-section,.store-panel,.housing-platform-strip){
+ background:transparent!important;color:var(--holo-ink)!important;
+}
+html body:is(body) :is(.os-simple-home.os-premium){background-image:none!important}
+html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.sheet,.sheet-head,.sheet-body,.modal,.modal-content,.dialog,.drawer,.chat,.chat-panel,.chat-gate,.iha-intake,.iha-intake-draft,.price-row,.price-choices,.housing-segment-intro,.housing-professional-plan,.housing-wait,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel){
+ background:var(--holo-glass)!important;color:var(--holo-ink)!important;
+ border-color:var(--holo-edge)!important;box-shadow:var(--holo-shadow)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(125%)!important;backdrop-filter:blur(14px) saturate(125%)!important;
+}
+html body #app .os-premium-intro.home-masthead .home-picker,
+html body #iha-experience :is(.editorial-choice,.profile-banner,.store-card,.legal360-diagram,.legal360-role){
+ background:var(--holo-glass)!important;border-color:var(--holo-edge)!important;
+ box-shadow:var(--holo-shadow)!important;backdrop-filter:blur(10px) saturate(125%)!important;
+}
+html body #app .home-masthead .home-picker .home-option,
+html body #iha-experience :is(.legal360-hub,.legal360-lawyer,.legal360-node,.housing-platform-names span,.profile-label){
+ background:rgba(49,92,134,.20)!important;border-color:var(--holo-edge)!important;color:var(--holo-ink)!important;
+}
+html body #app .home-masthead .home-option:has(input:checked),
+html body #iha-experience .editorial-choice:has(.editorial-tab[aria-selected=true]){
+ background:rgba(61,142,185,.30)!important;border-color:#a8f0ff!important;
+ box-shadow:inset 0 0 0 1px #a5efff80,0 0 24px #75dfff33!important;
+}
+html body:is(body) :is(h1,h2,h3,h4,h5,h6,legend,.editorial-caption,.iha-service-art-price,.iha-nav-access-title){color:var(--holo-ink)!important}
+html body:is(body) :is(p,li,dt,dd,label,small,.lead,.muted,.crumb,.upd,.iha-nav-access-note,.iha-nav-urgent,.iha-mobile-langs-label,.housing-scope-note,.iha-scope-notice){color:var(--holo-muted)!important}
+html body:is(body) :is(a,.eyebrow,.iha-global-eyebrow,.iha-sub-eye,.module-name,.num){color:var(--holo-accent)!important}
+html body:is(body) :is(.housing-scope-note,.iha-scope-notice,.os-symbol,.os-host-perk,.os-card-feature,.chip,.pill,.tag,.badge,.store-news-status,.intake-scope,.iha-global-trust-icon,.iha-global-steps){
+ background:rgba(64,118,155,.16)!important;border-color:var(--holo-edge)!important;
+}
+html body:is(body) :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=submit]):not([type=button]),textarea,select){
+ background:var(--holo-control)!important;color:var(--holo-ink)!important;border-color:var(--holo-edge)!important;
+ caret-color:#a5edff!important;color-scheme:dark;
+}
+html body:is(body) :is(input,textarea)::placeholder{color:#acc3db!important;opacity:1!important}
+html body:is(body) select option{background:#102337;color:#edf7ff}
+html body:is(body) :is(input[type=radio],input[type=checkbox]){accent-color:#8de6ff!important}
+html body:is(body) :is(a.go,a.btn,.iha-nav-start,.iha-global-primary,.iha-global-secondary,.iha-service-hero-action,.iha-main-cta,.legal360-intro-cta,.os-primary-cta,.os-host-cta,.store-link,.iha-intake button[type=submit],.iha-intake-draft button,.iha-sub-cta a,.price-choices button,.iha-nav-home,.lbtn,.tab,.chip,button.btn,button.cta){
+ background:linear-gradient(135deg,rgba(81,164,205,.26),rgba(32,73,112,.26))!important;
+ color:var(--holo-ink)!important;border:1px solid var(--holo-edge)!important;
+ box-shadow:inset 0 1px 0 #b7ecff40,0 0 15px #75dfff15!important;
+}
+html body:is(body) :is(a.go,a.btn,.iha-nav-start,.iha-service-hero-action,.store-link,.iha-intake button[type=submit],.price-choices button):hover{
+ background:rgba(91,169,218,.30)!important;border-color:#adf2ff!important;color:#fff!important;
+}
+html body:is(body) :is(button[aria-pressed=true],button[aria-selected=true],.price-choices button[aria-current=true]){
+ background:rgba(75,159,207,.34)!important;color:#fff!important;border-color:#a9efff!important;
+}
+html body:is(body)>header,html body.iha-nav-ready.iha-glass-scrolled>header,
+html body.iha-nav-ready>header{
+ background:rgba(10,26,45,.60)!important;border-bottom:1px solid var(--holo-edge)!important;
+ box-shadow:0 5px 24px #0004!important;backdrop-filter:blur(18px) saturate(125%)!important;
+}
+html body:is(body)>header :is(.brand,.brand span,.brand b,.brand small,.iha-nav-trigger,.iha-nav-price,.iha-nav-entry,.iha-nav-login,.iha-nav-request,.iha-nav-mobile-button,.iha-nav-home,.iha-mobile-langs a,.lbtn,.lpop a,.tab){
+ color:var(--holo-ink)!important;
+}
+html body:is(body)>header :is(.iha-nav-panel,.lpop,.iha-nav-layout.iha-nav-mobile-open>.iha-nav-organised,.iha-nav-layout.iha-nav-mobile-open>.iha-nav-groups){
+ background:var(--holo-popup)!important;border-color:var(--holo-edge)!important;
+ box-shadow:var(--holo-shadow)!important;backdrop-filter:blur(18px)!important;
+}
+html body:is(body)>header :is(.iha-nav-entry,.iha-nav-trigger,.iha-nav-price,.iha-nav-request,.iha-mobile-langs a){
+ background:transparent!important;
+}
+html body:is(body)>header :is(.iha-nav-entry,.iha-nav-trigger,.iha-nav-price,.iha-mobile-langs a):hover{
+ background:rgba(114,194,234,.20)!important;color:#fff!important;
+}
+html body:is(body)>header .iha-nav-mobile-bars,html body:is(body)>header .iha-nav-mobile-bars::after{border-color:var(--holo-ink)!important}
+html body:is(body) :is(dialog,[role=dialog],.sheet,.chat,.chat-panel,.modal-content,.drawer){background:var(--holo-popup)!important;backdrop-filter:blur(20px)!important}
+html body:is(body) :is(table,th,td,pre,blockquote){background:rgba(21,47,75,.22)!important;color:var(--holo-ink)!important;border-color:#476886!important}
+html body:is(body)>footer{background:rgba(9,23,40,.48)!important;color:var(--holo-muted)!important;border-color:var(--holo-edge)!important}
+html body:is(body) :is(.sos,.sosbtn,.iha-nav-urgent .sosbtn){background:#48242d!important;color:#ffe3e2!important;border-color:#f39797!important}
+html body:is(body) :is(.sos,.sosbtn,.iha-nav-urgent .sosbtn) a{color:#ffe3e2!important}
+html body:is(body) :focus-visible{outline-color:#b0f0ff!important}
+@media(max-width:760px){html body:is(body){background-attachment:scroll!important;background-position:center top,center top,center 12vh!important;background-size:cover,cover,140vw auto!important}}
+@media(prefers-reduced-transparency:reduce){:root{--holo-glass:#142b43;--holo-popup:#102337;--holo-control:#0e2238}}
+@media print{
+ html body:is(body){background:white!important;color:#111!important}
+ html body:is(body) :is(main,section,article,p,li,h1,h2,h3,h4,a,small,table,td,th,label){background:transparent!important;color:#111!important;box-shadow:none!important;backdrop-filter:none!important}
+}
+}
