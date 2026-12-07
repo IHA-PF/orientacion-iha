@@ -32,6 +32,8 @@ try {
    await page.locator("#iha-intake-draft").waitFor({state:"visible"});
    const preview=await page.locator("#intake-preview").textContent();
    assert.ok(preview.includes("Airbnb")&&preview.includes("TEST ONLY"));
+   assert.ok(preview.split("\n").includes("IHA-INTAKE-V1|"+lang+"|guest|airbnb|booking-cancelled|hebergement"));
+   assert.ok(!preview.split("\n").find(s=>s.startsWith("IHA-INTAKE-V1|")).includes("TEST ONLY"));
    assert.ok(preview.includes(await profile.locator("option:checked").textContent()));
    assert.ok(preview.includes(await issue.locator("option:checked").textContent()));
    assert.ok((await page.locator("#intake-whatsapp").getAttribute("href")).startsWith("https://wa.me/"));
