@@ -23,9 +23,19 @@ const caseArchive=ARCHIVE_PATHS.includes(location.pathname.replace(/\/?$/,"/"));
 function enforceHousingScope(){
  const lang=languageFromPath(),words=HOUSING_SCOPE[lang]||HOUSING_SCOPE.es,main=document.querySelector("main.w");
  if(!main)return;
+ // Related links are navigation, not legal citations. Remove archived non-housing topics from the commercial pathway.
+ if(!caseArchive){
+   for(const section of main.querySelectorAll("section.rel")){
+     for(const a of section.querySelectorAll("a[href]")){
+       const url=new URL(a.href,location.href);
+       if(url.origin===location.origin&&ARCHIVE_PATHS.includes(url.pathname.replace(/\/?$/,"/")))a.closest("li")?.remove();
+     }
+     if(!section.querySelector("li a[href]"))section.hidden=true;
+   }
+ }
  if(caseArchive){
    document.body.classList.add("iha-reference-only");
-   if(!main.querySelector(".iha-scope-notice")){const note=create("p","iha-scope-notice",words[4]);main.querySelector("h1")?.after(note);}
+   if(!document.querySelector(".iha-scope-notice")){const note=create("p","iha-scope-notice",words[4]);const heading=document.querySelector("#iha-global-hero h1,main h1");if(heading)heading.after(note);else main.prepend(note);}
    for(const a of main.querySelectorAll("a[href]")){
      const u=new URL(a.href,location.href);
      if(u.origin===location.origin&&(/\/(?:prepare[^/]*|servicios-y-precios|services-and-prices|services-et-prix|servicos-e-precos|servicios|services|servicos)\//.test(u.pathname)||/^#(?:orientar-|servicios)/.test(u.hash))){

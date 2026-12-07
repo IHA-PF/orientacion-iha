@@ -34,7 +34,7 @@ for(const [lang,path] of Object.entries(catalogues)){
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
-assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-housing-only"));
+assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-refined"));
 
 const publicHome=read("index.html");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
@@ -52,3 +52,27 @@ const guideKeys=["a-cancelacion","a-anuncio","a-desalojo","a-cobros","a-dano","a
 const headings={es:"Marco jurídico aplicable",en:"Applicable legal framework",fr:"Cadre juridique applicable",pt:"Marco jurídico aplicável"};
 for(const lang of langs)for(const key of guideKeys){const s=read(routeMap.caso[lang][key].slice(1)+"index.html");assert.ok(s.includes("<h2>"+headings[lang]+"</h2>"),lang+" "+key+" professional heading");const rel=s.match(/<section class="rel">[\s\S]*?<\/section>/)?.[0]||"";for(const [other,path] of Object.entries(routeMap.caso[lang]))if(/^t-/.test(other)||(/^o-/.test(other)&&other!=="o-arriendo")||["a-paquete","p-marketplace"].includes(other))assert.ok(!rel.includes('href="../'+path.slice(4)+'"'),lang+" "+key+" outside commercial scope");}
 console.log("48 priority housing guide headings and related links checked");
+
+for(const lang of langs){const cat=read(lang+"/"+catalogues[lang]+"/index.html"),after=read(routeMap.servicio[lang].viaje.slice(1)+"index.html");for(const html of [cat,after])assert.ok(!/(alojamiento, vuelo, agencia o compra|accommodation, flight, agency or purchase|hébergement, vol, agence ou achat|hospedagem, voo, agência ou compra)/.test(html),lang+" current accommodation-only scope");}
+
+const additionalGuideKeys=["r-larga","a-quiero-cancelar","h-comprar","h-registros","h-pot","h-lista","h-rnt","h-impuestos","h-finca","h-huesped","h-ph"];
+for(const lang of langs){
+ const hub=read(lang+"/index.html"),archive=hub.indexOf('<section id="general-library">');
+ assert.ok(archive>0);
+ for(const key of [...guideKeys,...additionalGuideKeys]){
+  const path=routeMap.caso[lang][key],s=read(path.slice(1)+"index.html");
+  const title=s.match(/<h1>([^<]+)<\/h1>/)?.[1];
+  assert.ok(title&&s.includes("<title>"+title+" | IHA</title>"),lang+" "+key+" page title");
+  assert.ok(hub.slice(0,archive).includes('href="'+path.slice(4)+'">'+title+'</a>'),lang+" "+key+" matching guide index");
+  assert.ok(s.includes("<h2>"+headings[lang]+"</h2>"),lang+" "+key+" legal framework");
+ }
+ for(const key of ["a-paquete","p-marketplace"]){
+  const href='href="'+routeMap.caso[lang][key].slice(4)+'"';
+  assert.ok(!hub.slice(0,archive).includes(href)&&hub.slice(archive).includes(href),lang+" archival topics");
+ }
+ const ev=read(routeMap.pruebas[lang].slice(1)+"index.html");
+ const reference=ev.match(/<details class="evidence-reference">[\s\S]*?<\/details>/)?.[0]||"";
+ assert.equal((reference.match(/<h3>/g)||[]).length,4,lang+" archived evidence sections");
+ assert.ok(!/<details class="evidence-reference"[^>]*open/.test(ev));
+}
+console.log("92 housing guide titles synchronized; four evidence guides retain archival information");

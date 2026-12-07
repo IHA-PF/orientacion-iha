@@ -743,4 +743,4 @@ const app=document.getElementById("app");if(!app)return;new MutationObserver(ren
 
 
 /* IHA global brand deployment for the dynamic main homepage. */
-;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261207-housing-only";s.defer=true;document.head.appendChild(s)})();
+;(function(){var s=document.createElement("script");s.src="/iha-brand-system.js?v=20261207-refined";s.defer=true;document.head.appendChild(s)})();

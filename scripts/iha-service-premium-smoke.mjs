@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readdir, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+const routeMap=JSON.parse(readFileSync("iha-routes.js","utf8").match(/var M=(\{[^\n]+\});/)[1]);
+const archivedPaths=new Set(Object.values(routeMap.caso).flatMap(m=>Object.entries(m).filter(([key])=>/^t-/.test(key)||(/^o-/.test(key)&&key!=="o-arriendo")||["a-paquete","p-marketplace"].includes(key)).map(([,path])=>path)));
 import { chromium } from "playwright";
 const base="http://127.0.0.1:8765";
 const dirs={es:"es/servicios",en:"en/services",fr:"fr/services",pt:"pt/servicos"};
@@ -67,6 +69,9 @@ try{
    assert.ok(dim.sw<=dim.vw+10,path+" has horizontal overflow "+JSON.stringify(dim));
    const upcoming=/(?:curso-en-linea|online-course|cours-en-ligne|curso-on-line|auditoria-de-trans|audit-de-transition|zoning-plan-pot|auditoria-de-transicao)/.test(path);
    assert.equal(await hero.locator(".iha-service-state").count(),upcoming?1:0,path+" upcoming status wrong");
+   await page.locator("body.iha-nav-ready").waitFor({state:"attached"});
+   const related=await page.locator("main section.rel a[href]").evaluateAll(a=>a.map(x=>new URL(x.href).pathname));
+   assert.ok(related.every(p=>!archivedPaths.has(p)),path+" no non-housing related links");
    assert.deepEqual(errors,[],path+" browser exceptions");
    if(screenshotNames[path])await page.screenshot({path:"test-artifacts/"+screenshotNames[path],fullPage:false});
    await page.close();
