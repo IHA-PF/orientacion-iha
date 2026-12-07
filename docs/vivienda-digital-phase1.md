@@ -16,3 +16,6 @@ Branche de revue uniquement. Pas de fusion ni de publication autorisée à ce st
 
 ## Conversion design — requested 7 Dec 2026
 Active service detail CTA is larger (62px minimum) with a finite entrance nudge and arrow hover. Existing language, URL and price preserved; wait-list actions unchanged. Reduced-motion preference disables animation; mobile CTA uses available width. Original concept photos were not available as exact source assets; no replacement photographs were imported in this commit.
+
+## Sector catalogue organization (7 Dec 2026)
+The three primary segments now appear as guests/tenants, hosts/owners, professionals. Housing fraud is listed under guests; hosts retain platform disputes, compliance and alert/annual plans. Professionals emphasize the existing 2–5 property plan and platform disputes, plus a written individual assessment (no invented fee). Existing detailed terms and links are retained in the reference catalogue. Historical #platforms points to hosts, #professionals to professional panel, #travel and #consumers to guests. Profile parameters are passed to the existing explicit-send form. POT remains a waiting-list offer. This is a commercial focus change, not a revision of legal contracts or the portal.
