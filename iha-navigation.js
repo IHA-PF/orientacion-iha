@@ -48,6 +48,12 @@ function enforceHousingScope(){
  }
 }
 
+// Canonical alternate links identify translations on the public domain.
+ // Resolve those routes on the current host so private previews stay private.
+function alternateRoute(link){
+ const url=new URL(link.href);
+ return url.hostname==="ihasolucioneslegales.com.co" ? url.pathname+url.search+url.hash : url.href;
+}
 function fillNav(nav,code){
  const data=MENUS[code]||MENUS.es;
  nav.querySelectorAll(":scope > .iha-nav-menu, :scope > .iha-nav-link").forEach(n=>n.remove());
@@ -100,7 +106,7 @@ function init(){
    const panel=create("div","iha-nav-panel");
    const present=document.querySelectorAll('nav.langs a[hreflang],.langs a[hreflang]');
    const targets={};
-   for(const a of document.querySelectorAll('link[rel="alternate"][hreflang]'))targets[a.hreflang.slice(0,2).toLowerCase()]=a.href;
+   for(const a of document.querySelectorAll('link[rel="alternate"][hreflang]'))targets[a.hreflang.slice(0,2).toLowerCase()]=alternateRoute(a);
    for(const a of present){const langCode=a.getAttribute("hreflang")?.slice(0,2).toLowerCase();if(langCode)targets[langCode]=a.href}
    for(const code of ["es","en","fr","pt"]){
      const url=code===lang?location.href:(targets[code]||"/?lang="+code+"#inicio");
@@ -124,7 +130,7 @@ function init(){
  const mLangs=create("div","iha-mobile-langs");
  const fillMLangs=code=>{
    mLangs.replaceChildren(create("span","iha-mobile-langs-label",(messages[code]||messages.es).language));
-   const alt={};for(const a of document.querySelectorAll('link[rel="alternate"][hreflang]'))alt[a.hreflang.slice(0,2).toLowerCase()]=a.href;
+   const alt={};for(const a of document.querySelectorAll('link[rel="alternate"][hreflang]'))alt[a.hreflang.slice(0,2).toLowerCase()]=alternateRoute(a);
    for(const c of ["es","en","fr","pt"]){
      const url=location.pathname==="/"?"/?lang="+c+location.hash:(alt[c]||"/?lang="+c);
      const a=lnk(languageLabel[c],url,"iha-nav-entry");a.lang=c;if(c===code)a.setAttribute("aria-current","true");mLangs.append(a);

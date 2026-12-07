@@ -54,6 +54,11 @@ try {
         await page.goto(home);
         await page.locator(".holo-scene").waitFor();
       }
+      await page.goto(origin + "/" + lang + "/" + catalog + "/");
+      await page.locator("body.iha-nav-ready").waitFor();
+      const translations = await page.locator(".iha-mobile-langs a").evaluateAll(links => links.map(link => link.href));
+      assert.equal(translations.length, 4);
+      assert.ok(translations.every(href => new URL(href).origin === origin), "Language switch stays on the preview host");
       assert.deepEqual(errors, []);
       console.log(lang, width, "passed");
       await page.close();
