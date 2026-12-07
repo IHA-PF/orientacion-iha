@@ -36,6 +36,7 @@ try{
    // Cada entrada de menú tiene título y destino propio; ninguna se repite.
    const items=await page.locator("header .iha-nav-organised a.iha-nav-item").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
    assert.ok(items.length>=18,url+" menu entries "+items.length);
+   assert.ok(items.every(href=>!/#(?:transporte|otros|consumidor|general-library)$/.test(href)),url+" commercial scope");
    assert.equal(await menus.nth(1).locator('a[href="'+want[0]+'"]').count(),1);
    for (const column of await menus.nth(1).locator(".iha-nav-col").all()) {
     const paths=await column.locator("a").evaluateAll(links=>links.map(link=>link.pathname));
