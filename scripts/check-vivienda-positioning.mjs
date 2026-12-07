@@ -12,7 +12,7 @@ const n=JSON.parse(read("iha-navigation.js").match(/const MENUS=(\{[^\n]+\});/)[
 for(const l of langs){
  assert.equal(n[l].menus[0].groups.length,3);
  assert.ok(n[l].menus[0].groups[2].items[0][2].includes("profile=professional"));
- assert.ok(n[l].menus[2].groups[0].items.some(x=>x[2]==="/"+l+"/#general-library"));
+ assert.ok(n[l].menus[2].groups.every(g=>g.items.every(x=>!x[2].includes("#general-library"))));
  assert.ok(n[l].menus[0].groups.every(g=>g.items.every(i=>!/#(?:transporte|otros)$/.test(i[2]))));
 }
 const intake=read("iha-intake.js");
@@ -33,3 +33,5 @@ for(const [lang,path] of Object.entries(catalogues)){
  assert.ok(!/<summary>[^<]*<p>/.test(guest));
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
+
+assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-housing-only"));
