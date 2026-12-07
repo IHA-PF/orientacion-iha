@@ -685,7 +685,7 @@ function render(){
    const topics=["hebergement","litige","litige"];
    const startLabels={"es":["Revisar mi alojamiento","Describir mi conflicto","Ver mis opciones"],"en":["Review my rental","Describe my dispute","See my options"],"fr":["Vérifier mon hébergement","Décrire mon litige","Voir mes options"],"pt":["Revisar minha hospedagem","Descrever meu conflito","Ver minhas opções"]};
    const startLabel=i<2?t.cta[i]:(startLabels[lang]||startLabels.es)[i];
-   const start=link(startLabel,i<2?catalog+"#"+["hosts","platforms"][i]:base+d.prepare+"/?situation="+topics[i]);start.classList.add("editorial-orientation");start.setAttribute("aria-label",startLabel+" · "+name);
+   const start=link(startLabel,i<2?catalog+"#"+["hosts","professionals"][i]:base+d.prepare+"/?situation="+topics[i]+"&profile=guest");start.classList.add("editorial-orientation");start.setAttribute("aria-label",startLabel+" · "+name);
    tile.append(cardPhoto(servicePhotos[i]),tab,start);tabs.append(tile);
    panel.append(copy);services.append(panel);buttons.push(tab);panels.push(panel);
    tab.addEventListener("click",()=>{select(i);if(matchMedia("(max-width:700px)").matches)panel.scrollIntoView({block:"center"})});tab.addEventListener("keydown",e=>{const next={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(next!==undefined){e.preventDefault();select(next);buttons[next].focus()}});
