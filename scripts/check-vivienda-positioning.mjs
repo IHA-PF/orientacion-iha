@@ -46,3 +46,9 @@ console.log("Professional orientation wording and restricted housing shortcuts v
 assert.ok(publicHome.includes('a.exTypes=a.exTypes.filter(e=>["app","hotel","arriendo","anf"].includes(e.k))'));
 const expressSlugs={es:"via-express-cancelaciones-y-urgencias",en:"express-cancellations-and-emergencies",fr:"voie-express-annulations-et-urgences",pt:"via-expressa-cancelamentos-e-urgencias"};
 for(const [lang,slug] of Object.entries(expressSlugs))assert.ok(!/href="[^"]*#express-(?:t-|o-entrega|p-marketplace|o-evento|o-fraude|o-transferencia)/.test(read(lang+"/"+slug+"/index.html")),lang+" express scope");
+
+const routeMap=JSON.parse(read("iha-routes.js").match(/var M=(\{[^\n]+\});/)[1]);
+const guideKeys=["a-cancelacion","a-anuncio","a-desalojo","a-cobros","a-dano","a-sobreventa","p-cuenta","p-pagos","p-anuncio","r-desalojo","o-arriendo","r-inmobiliaria"];
+const headings={es:"Marco jurídico aplicable",en:"Applicable legal framework",fr:"Cadre juridique applicable",pt:"Marco jurídico aplicável"};
+for(const lang of langs)for(const key of guideKeys){const s=read(routeMap.caso[lang][key].slice(1)+"index.html");assert.ok(s.includes("<h2>"+headings[lang]+"</h2>"),lang+" "+key+" professional heading");const rel=s.match(/<section class="rel">[\s\S]*?<\/section>/)?.[0]||"";for(const [other,path] of Object.entries(routeMap.caso[lang]))if(/^t-/.test(other)||(/^o-/.test(other)&&other!=="o-arriendo")||["a-paquete","p-marketplace"].includes(other))assert.ok(!rel.includes('href="../'+path.slice(4)+'"'),lang+" "+key+" outside commercial scope");}
+console.log("48 priority housing guide headings and related links checked");
