@@ -42,3 +42,7 @@ assert.ok(publicHome.includes('"question":"Descripción de la situación"'));
 assert.ok(publicHome.includes('"question":"Description of the situation"')||publicHome.includes('"question":"Description of your situation"'));
 assert.ok(!publicHome.includes('[["Reservas","alojamiento"],["Viajes","transporte"],["Compras","otros"],["Otras apps","plataforma"]]'));
 console.log("Professional orientation wording and restricted housing shortcuts verified");
+
+assert.ok(publicHome.includes('a.exTypes=a.exTypes.filter(e=>["app","hotel","arriendo","anf"].includes(e.k))'));
+const expressSlugs={es:"via-express-cancelaciones-y-urgencias",en:"express-cancellations-and-emergencies",fr:"voie-express-annulations-et-urgences",pt:"via-expressa-cancelamentos-e-urgencias"};
+for(const [lang,slug] of Object.entries(expressSlugs))assert.ok(!/href="[^"]*#express-(?:t-|o-entrega|p-marketplace|o-evento|o-fraude|o-transferencia)/.test(read(lang+"/"+slug+"/index.html")),lang+" express scope");
