@@ -11,6 +11,7 @@ function target(){var h=location.hash.slice(1).split("--")[0],l=lang();try{h=dec
  if(h.indexOf("caso-")===0)return M.caso[l][h.slice(5)];
  if(["transporte","otros","consumidor"].includes(h))return "/"+l+"/";
  if(h.indexOf("orientar-")===0&&["t-bus","t-app","t-accidente","o-transferencia","t-equipaje","o-telco","o-vehiculo","o-publicidad","o-entrega","p-marketplace","o-parqueadero","o-banco","o-cancelar","o-retracto","t-retraso","t-cancelacion","o-ia","o-evento","o-cobranza","a-paquete","o-servpub","o-vivienda","o-fraude","o-restaurante","o-datos","o-salud","t-tiquete","o-garantia"].includes(h.slice(9)))return M.caso[l][h.slice(9)]||"/"+l+"/";
+ if(h.indexOf("express-")===0&&!["a-cancelacion","a-anuncio","a-desalojo","a-cobros","a-sobreventa","a-dano","r-desalojo","o-arriendo","r-inmobiliaria","r-larga","h-huesped","p-cuenta","p-pagos","p-anuncio"].includes(h.slice(8)))return M.caso[l][h.slice(8)]||"/"+l+"/";
  if(h==="servicios")return M.servicios[l];
  if(h.indexOf("servicios-")===0)return M.servicio[l][h.slice(10)]||M.servicios[l];
  if(h==="pruebas")return M.pruebas[l];
