@@ -114,11 +114,12 @@ try{
     const c=getComputedStyle(el).backgroundColor;
     const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return false;
     const alpha=m[1].split(",")[3];
-    return alpha!==undefined&&Number(alpha)>=0.45&&Number(alpha)<=0.68;
+    return alpha!==undefined&&Number(alpha)>=0.20&&Number(alpha)<=0.50;
   },headerSel,{timeout:3500});
   const scrollColor=await page.locator(headerSel).evaluate(el=>getComputedStyle(el).backgroundColor);
   if(path.includes("?lang=es"))await page.screenshot({path:"test-artifacts/iha-frosted-header-scrolled.png",fullPage:false});
-  assert.ok(alpha(scrollColor)>=0.45&&alpha(scrollColor)<=0.68,path+" scrolled navbar must remain translucent (0.45–0.68): "+scrollColor);
+  assert.ok(alpha(scrollColor)>=0.20&&alpha(scrollColor)<=0.50,path+" scrolled navbar must preserve approved transparent glass (0.20–0.50): "+scrollColor);
+   assert.notEqual(await page.locator(headerSel).evaluate(el=>getComputedStyle(el).backdropFilter),"none",path+" scrolled glass must retain backdrop blur");
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.waitForFunction(()=>!document.body.classList.contains("iha-glass-scrolled"),{timeout:3000});
   assert.equal(pageErrors.length,0,path+" must not have browser exceptions "+pageErrors.join(";"));

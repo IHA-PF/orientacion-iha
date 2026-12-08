@@ -78,4 +78,9 @@ for(const lang of langs){
 console.log("92 housing guide titles synchronized; four evidence guides retain archival information");
 
 const finalNav=JSON.parse(read("iha-navigation.js").match(/const MENUS=(\{[^\n]+\});/)[1]);
-for(const lang of langs){for(const key of ["viaje","fraude"]){const path=routeMap.servicio[lang][key],title=read(path.slice(1)+"index.html").match(/<h1>([^<]+)<\/h1>/)[1];assert.ok(finalNav[lang].menus[1].groups[0].items.some(([label,,href])=>href===path&&label===title),lang+" matching service title");}}
+for(const lang of langs){
+ const menu=finalNav[lang].menus[1],catalogue="/"+lang+"/"+catalogues[lang]+"/";
+ assert.deepEqual(menu.groups.map(g=>g.items.map(i=>i[2])),["guests","hosts","professionals"].map(id=>[catalogue+"#"+id]),lang+" canonical service destinations");
+ const cat=read(catalogue.slice(1)+"index.html");
+ for(const key of ["viaje","fraude"]){const path=routeMap.servicio[lang][key],title=read(path.slice(1)+"index.html").match(/<h1>([^<]+)<\/h1>/)?.[1];assert.ok(title,lang+" service title retained");const relative="../"+path.slice(4);assert.ok(cat.includes('href="'+relative+'"')||cat.includes('href="'+path+'"'),lang+" service accessible from canonical catalogue");}
+}
