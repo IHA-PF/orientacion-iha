@@ -25,6 +25,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/iha-preview.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
+          node scripts/holographic-page-coverage.mjs
           node scripts/holographic-home-smoke.mjs
           node scripts/vivienda-intake-smoke.mjs
           node scripts/housing-express-smoke.mjs

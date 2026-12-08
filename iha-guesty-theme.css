@@ -1826,3 +1826,18 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
 @media screen and (prefers-reduced-motion:no-preference) {
   ::highlight(iha-typing-pending) { color:transparent; text-shadow:none; text-decoration-color:transparent }
 }
+
+.iha-cursor-glint,.iha-contact-ring {
+  position:fixed; pointer-events:none; z-index:2147483646; border-radius:50%;
+}
+.iha-cursor-glint {
+  left:0; top:0; width:148px; height:148px;
+  background:radial-gradient(circle,#bdfbff36 0%,#68ceff20 30%,#a783fd0c 57%,transparent 72%);
+}
+.iha-contact-ring {
+  width:48px; height:48px; border:1px solid #9af6ff;
+  box-shadow:0 0 9px #60d4ff99,inset 0 0 8px #b295ff66;
+}
+@media print,(prefers-reduced-motion:reduce),(forced-colors:active) {
+  .iha-cursor-glint,.iha-contact-ring {display:none!important}
+}

@@ -32,6 +32,14 @@ try {
         const glass = page.locator(".holo-evidence");
         await glass.hover();
         await page.waitForFunction(() => document.querySelector(".holo-evidence.iha-optical-hover"));
+        await page.mouse.move(...await glass.evaluate(el => {
+          const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];
+        }));
+        await page.locator(".iha-cursor-glint").waitFor({state:"visible"});
+        await page.mouse.down();
+        await page.locator(".iha-contact-ring").waitFor({state:"attached"});
+        await page.mouse.move(1,1);
+        await page.mouse.up();
         await page.emulateMedia({reducedMotion:"reduce"});
         await page.waitForFunction(() => !CSS.highlights.has("iha-typing-pending"));
       }

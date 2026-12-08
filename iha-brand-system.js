@@ -10,7 +10,7 @@
  const current=document.currentScript;
  const base=current&&current.src?new URL(".",current.src):new URL("/",location.href);
  const path=(f)=>new URL(f,base).href;
- const cssUrl=path("iha-guesty-theme.css?v=20261208-type");
+ const cssUrl=path("iha-guesty-theme.css?v=20261208-optical-input");
  const existing=document.getElementById("iha-brand-theme")||document.querySelector('link[href*="iha-guesty-theme.css"]');
  if(existing){existing.id="iha-brand-theme";if(existing.href!==cssUrl)existing.href=cssUrl;}
  else {const css=document.createElement("link");css.rel="stylesheet";css.id="iha-brand-theme";css.href=cssUrl;document.head.append(css);}
@@ -66,10 +66,38 @@
  const targets = controls + "," + panels;
  const fine = matchMedia("(hover:hover) and (pointer:fine)");
  const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+ const glint = document.createElement("div");
+ glint.className = "iha-cursor-glint";
+ glint.setAttribute("aria-hidden","true");
+ let frame = 0, pointerX = 0, pointerY = 0;
  let active;
+ function paintGlint() {
+   frame = 0;
+   if (!active?.isConnected || reduced.matches) return;
+   const rect = active.getBoundingClientRect();
+   if (!glint.isConnected) document.body.append(glint);
+   const radius = 74;
+   glint.style.transform = `translate(${pointerX-radius}px,${pointerY-radius}px)`;
+   const cuts = [rect.top-pointerY+radius,pointerX+radius-rect.right,pointerY+radius-rect.bottom,rect.left-pointerX+radius];
+   glint.style.clipPath = "inset("+cuts.map(v=>Math.max(0,v)+"px").join(" ")+")";
+   glint.hidden = false;
+ }
+ document.addEventListener("pointermove",event=>{
+   if (!active || reduced.matches || event.pointerType==="touch") return;
+   pointerX=event.clientX; pointerY=event.clientY;
+   if (!frame) frame=requestAnimationFrame(paintGlint);
+ },{passive:true});
+ function pulse(x,y) {
+   if (reduced.matches || matchMedia("(forced-colors:active)").matches) return;
+   const ring=document.createElement("div");
+   ring.className="iha-contact-ring";ring.setAttribute("aria-hidden","true");
+   ring.style.left=x+"px";ring.style.top=y+"px";
+   document.body.append(ring);
+   ring.animate([{transform:"translate(-50%,-50%) scale(.2)",opacity:.9},{transform:"translate(-50%,-50%) scale(1)",opacity:0}],{duration:360,easing:"ease-out"}).finished.finally(()=>ring.remove());
+ }
  function clear() {
    if (active) active.classList.remove("iha-optical-hover");
-   active = null;
+   active = null; glint.hidden=true; cancelAnimationFrame(frame);frame=0;
  }
  document.addEventListener("pointerover", event => {
    if (!fine.matches || reduced.matches || event.pointerType === "touch") return;
@@ -82,6 +110,7 @@
    }
  });
  document.addEventListener("pointerout", event => { if (!event.relatedTarget) clear(); });
+ document.addEventListener("scroll",()=>{glint.hidden=true;},{capture:true,passive:true});
  window.addEventListener("blur", clear);
  reduced.addEventListener("change", clear);
 
@@ -118,6 +147,10 @@
  function sound(event) {
    const target = event.target.closest(targets);
    if (!target || target.matches(':disabled,[aria-disabled="true"]') || target.closest(".iha-sound-switch")) return;
+   if (event.type==="click") {
+     const rect=target.getBoundingClientRect();
+     pulse(rect.left+rect.width/2, rect.top+rect.height/2);
+   } else pulse(event.clientX,event.clientY);
    chime(event.type === "click" ? innerWidth/2 : event.clientX);
  }
  document.addEventListener("pointerdown", e => { if(e.button === 0 && e.isPrimary) sound(e); }, {capture:true,passive:true});
