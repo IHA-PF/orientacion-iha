@@ -437,10 +437,10 @@ const homeCopy={
 };
 const legal360Intro={
  es:{
-  title:["Su caso, sus pruebas y sus plazos en","un solo lugar"],
+  title:["Inteligencia jurídica","con supervisión profesional"],
   action:"Ver cómo funciona",
   diagram:["Cómo funciona IHA LEGAL 360","Hechos y pruebas","Documentos del alojamiento","Organización y seguimiento","Solicitud de revisión","Orientación para el solicitante","Examina el expediente a solicitud del interesado"],
-  summary:"Consumidores y anfitriones pueden organizar sus documentos y pedir a una abogada que revise su caso.",
+  summary:"Un entorno para estructurar información, organizar expedientes y solicitar una revisión jurídica profesional. Las capacidades avanzadas se encuentran en desarrollo.",
   roles:[
    ["Consumidor","Describe lo ocurrido, reúne sus pruebas y sigue el avance de su reclamo."],
    ["Anfitrión","Organiza los documentos de su alojamiento y consulta sus obligaciones."],
@@ -448,10 +448,10 @@ const legal360Intro={
   ]
  },
  en:{
-  title:["Your case, evidence and deadlines in","one place"],
+  title:["Legal intelligence","with professional oversight"],
   action:"See how it works",
   diagram:["How IHA LEGAL 360 works","Facts and evidence","Rental documents","Organisation and tracking","Review request","Guidance for the requester","Reviews the file when asked"],
-  summary:"Consumers and hosts can organise their documents and ask a lawyer to review their case.",
+  summary:"An environment for structuring information, organising case files and requesting professional legal review. Advanced capabilities are in development.",
   roles:[
    ["Consumer","Describes what happened, gathers evidence and follows their claim."],
    ["Host","Organises their rental documents and checks their obligations."],
@@ -459,10 +459,10 @@ const legal360Intro={
   ]
  },
  fr:{
-  title:["Votre dossier, vos preuves et vos délais","au même endroit"],
+  title:["Intelligence juridique","avec supervision professionnelle"],
   action:"Voir comment ça marche",
   diagram:["Fonctionnement d’IHA LEGAL 360","Faits et justificatifs","Documents du logement","Organisation et suivi","Demande d’examen","Orientation au demandeur","Examine le dossier sur demande"],
-  summary:"Consommateurs et hôtes peuvent réunir leurs documents et demander à une avocate d’examiner leur dossier.",
+  summary:"Un environnement pour structurer les informations, organiser les dossiers et solliciter un examen juridique professionnel. Les capacités avancées sont en développement.",
   roles:[
    ["Consommateur","Décrit ce qui s'est passé, rassemble ses preuves et suit sa réclamation."],
    ["Hôte","Organise les documents de son hébergement et consulte ses obligations."],
@@ -470,10 +470,10 @@ const legal360Intro={
   ]
  },
  pt:{
-  title:["Seu caso, suas provas e seus prazos em","um só lugar"],
+  title:["Inteligência jurídica","com supervisão profissional"],
   action:"Ver como funciona",
   diagram:["Como funciona o IHA LEGAL 360","Fatos e comprovantes","Documentos da hospedagem","Organização e acompanhamento","Pedido de análise","Orientação ao solicitante","Analisa o processo quando solicitada"],
-  summary:"Consumidores e anfitriões podem organizar seus documentos e pedir que uma advogada analise seu caso.",
+  summary:"Um ambiente para estruturar informações, organizar processos e solicitar análise jurídica profissional. As capacidades avançadas estão em desenvolvimento.",
   roles:[
    ["Consumidor","Descreve o que aconteceu, reúne as provas e acompanha a reclamação."],
    ["Anfitrião","Organiza os documentos da hospedagem e consulta suas obrigações."],
@@ -483,7 +483,7 @@ const legal360Intro={
 };
 
 
-const sectorHome={"es":{"eyebrow":"Vivienda y alojamiento digital · Colombia","lead":"Protección jurídica para huéspedes, arrendatarios, anfitriones y profesionales del alojamiento. Resuelva conflictos con plataformas, proteja sus reservas y mantenga su actividad en regla.","choose":"¿Cuál es su perfil?","names":["Huésped o arrendatario","Anfitrión o propietario","Profesional del alojamiento"],"subs":["Reservas, reembolsos y depósitos","Registros, obligaciones y defensa","Gestión de varios alojamientos"],"go":"Consultar opciones jurídicas","lawyer":"Consulta escrita a una abogada · $62.800 COP","platforms":"Conflictos relacionados con plataformas de alojamiento","independent":"Servicio jurídico independiente. IHA no está afiliada a estas plataformas.","proof":"Orientación gratuita · Honorarios transparentes · Atención en cuatro idiomas","final":"Encuentre la orientación adecuada para su alojamiento."},"en":{"eyebrow":"Digital housing and accommodation · Colombia","lead":"Legal protection for guests, tenants, hosts and accommodation professionals. Address platform disputes, protect your bookings and keep your rental business compliant.","choose":"Which profile fits you?","names":["Guest or tenant","Host or property owner","Accommodation professional"],"subs":["Bookings, refunds and deposits","Registrations, obligations and defence","Managing multiple properties"],"go":"Explore legal options","lawyer":"Written legal consultation · COP 62,800","platforms":"Disputes involving accommodation platforms","independent":"Independent legal service. IHA is not affiliated with these platforms.","proof":"Free guidance · Transparent fees · Support in four languages","final":"Find the right guidance for your accommodation."},"fr":{"eyebrow":"Logement et hébergement numériques · Colombie","lead":"Protection juridique des voyageurs, locataires, hôtes et professionnels de l’hébergement. Réglez vos litiges avec les plateformes, protégez vos réservations et mettez votre activité en règle.","choose":"Quel est votre profil ?","names":["Voyageur ou locataire","Hôte ou propriétaire","Professionnel de l’hébergement"],"subs":["Réservations, remboursements et cautions","Registres, obligations et défense","Gestion de plusieurs logements"],"go":"Consulter les options juridiques","lawyer":"Consultation juridique écrite · 62 800 COP","platforms":"Litiges liés aux plateformes d’hébergement","independent":"Service juridique indépendant. IHA n’est pas affiliée à ces plateformes.","proof":"Orientation gratuite · Tarifs transparents · Assistance en quatre langues","final":"Trouvez l’orientation adaptée à votre hébergement."},"pt":{"eyebrow":"Moradia e hospedagem digital · Colômbia","lead":"Proteção jurídica para hóspedes, locatários, anfitriões e profissionais de hospedagem. Resolva conflitos com plataformas, proteja suas reservas e mantenha sua atividade em dia.","choose":"Qual é o seu perfil?","names":["Hóspede ou locatário","Anfitrião ou proprietário","Profissional de hospedagem"],"subs":["Reservas, reembolsos e cauções","Registros, obrigações e defesa","Gestão de vários imóveis"],"go":"Consultar opções jurídicas","lawyer":"Consulta jurídica escrita · $62.800 COP","platforms":"Conflitos relacionados a plataformas de hospedagem","independent":"Serviço jurídico independente. A IHA não é afiliada a essas plataformas.","proof":"Orientação gratuita · Honorários transparentes · Atendimento em quatro idiomas","final":"Encontre a orientação adequada para sua hospedagem."}};
+const sectorHome={"es":{"eyebrow":"Vivienda y alojamiento digital · Colombia","lead":"Protección jurídica para huéspedes, arrendatarios, anfitriones y profesionales del alojamiento. Resuelva conflictos con plataformas, proteja sus reservas y mantenga su actividad en regla.","choose":"¿Cuál es su perfil?","names":["Huésped o arrendatario","Anfitrión o propietario","Profesional del alojamiento"],"subs":["Reservas, reembolsos y depósitos","Registros, obligaciones y defensa","Gestión de varios alojamientos"],"go":"Consultar opciones jurídicas","lawyer":"Consulta jurídica escrita","platforms":"Conflictos relacionados con plataformas de alojamiento","independent":"Servicio jurídico independiente. IHA no está afiliada a estas plataformas.","proof":"Orientación gratuita · Honorarios transparentes · Atención en cuatro idiomas","final":"Encuentre la orientación adecuada para su alojamiento."},"en":{"eyebrow":"Digital housing and accommodation · Colombia","lead":"Legal protection for guests, tenants, hosts and accommodation professionals. Address platform disputes, protect your bookings and keep your rental business compliant.","choose":"Which profile fits you?","names":["Guest or tenant","Host or property owner","Accommodation professional"],"subs":["Bookings, refunds and deposits","Registrations, obligations and defence","Managing multiple properties"],"go":"Explore legal options","lawyer":"Written legal consultation","platforms":"Disputes involving accommodation platforms","independent":"Independent legal service. IHA is not affiliated with these platforms.","proof":"Free guidance · Transparent fees · Support in four languages","final":"Find the right guidance for your accommodation."},"fr":{"eyebrow":"Logement et hébergement numériques · Colombie","lead":"Protection juridique des voyageurs, locataires, hôtes et professionnels de l’hébergement. Réglez vos litiges avec les plateformes, protégez vos réservations et mettez votre activité en règle.","choose":"Quel est votre profil ?","names":["Voyageur ou locataire","Hôte ou propriétaire","Professionnel de l’hébergement"],"subs":["Réservations, remboursements et cautions","Registres, obligations et défense","Gestion de plusieurs logements"],"go":"Consulter les options juridiques","lawyer":"Consultation juridique écrite","platforms":"Litiges liés aux plateformes d’hébergement","independent":"Service juridique indépendant. IHA n’est pas affiliée à ces plateformes.","proof":"Orientation gratuite · Tarifs transparents · Assistance en quatre langues","final":"Trouvez l’orientation adaptée à votre hébergement."},"pt":{"eyebrow":"Moradia e hospedagem digital · Colômbia","lead":"Proteção jurídica para hóspedes, locatários, anfitriões e profissionais de hospedagem. Resolva conflitos com plataformas, proteja suas reservas e mantenha sua atividade em dia.","choose":"Qual é o seu perfil?","names":["Hóspede ou locatário","Anfitrião ou proprietário","Profissional de hospedagem"],"subs":["Reservas, reembolsos e cauções","Registros, obrigações e defesa","Gestão de vários imóveis"],"go":"Consultar opções jurídicas","lawyer":"Consulta jurídica escrita","platforms":"Conflitos relacionados a plataformas de hospedagem","independent":"Serviço jurídico independente. A IHA não é afiliada a essas plataformas.","proof":"Orientação gratuita · Honorários transparentes · Atendimento em quatro idiomas","final":"Encontre a orientação adequada para sua hospedagem."}};
 function render(){
  const app=document.getElementById("app");
  if(!app?.querySelector(".os-simple-home")||document.getElementById("iha-experience"))return;
@@ -598,7 +598,7 @@ function render(){
    hero.replaceChildren(scene,orientation);hero.classList.add("home-masthead","holo-reference-layout");
  }
  // Service discovery is centralized in the three profile cards and official catalogue.
- const steps=grid(block(d.how));t.steps.forEach(([,title,copy])=>card(steps,title,copy));
+ const method=block(d.how);method.id="como-trabajamos";const steps=grid(method);t.steps.forEach(([,title,copy])=>card(steps,title,copy));
  const services=block(d.services),tabs=make("div","store-tabs");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label",d.services);services.append(tabs);
  services.classList.add("editorial-services");wrap.prepend(services);
  const intro=legal360Intro[lang]||legal360Intro.es;
