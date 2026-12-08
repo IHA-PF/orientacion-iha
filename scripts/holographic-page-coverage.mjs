@@ -32,6 +32,7 @@ try {
         assert.equal(response.status(),200);
         await page.waitForFunction(()=>document.documentElement.hasAttribute("data-iha-feedback")
           && CSS.highlights.has("iha-typing-pending")
+          && document.querySelector(".iha-code-stream[aria-hidden=true]")?.childElementCount===8
           && document.querySelector(".iha-sound-switch")
           && document.querySelector('link[href*="optical-input"]')?.sheet,null,{timeout:8000});
       } catch(error) {failed.push(url+" "+error.message.split("\n")[0]);}

@@ -10,7 +10,7 @@
  const current=document.currentScript;
  const base=current&&current.src?new URL(".",current.src):new URL("/",location.href);
  const path=(f)=>new URL(f,base).href;
- const cssUrl=path("iha-guesty-theme.css?v=20261208-optical-input");
+ const cssUrl=path("iha-guesty-theme.css?v=20261208-optical-input-decode");
  const existing=document.getElementById("iha-brand-theme")||document.querySelector('link[href*="iha-guesty-theme.css"]');
  if(existing){existing.id="iha-brand-theme";if(existing.href!==cssUrl)existing.href=cssUrl;}
  else {const css=document.createElement("link");css.rel="stylesheet";css.id="iha-brand-theme";css.href=cssUrl;document.head.append(css);}
@@ -181,6 +181,22 @@
  const name = "iha-typing-pending";
  const pending = new Highlight();
  const active = new Map();
+ const alphabet = "01ΣΔλΞ∴⌁≋キヨネラソ";
+ const stream = document.createElement("div");
+ stream.className="iha-code-stream"; stream.setAttribute("aria-hidden","true");
+ for(let i=0;i<8;i++){
+   const column=document.createElement("span");
+   column.textContent=Array.from({length:26},(_,j)=>alphabet[(i*7+j*j+3*j)%alphabet.length]).join("");
+   column.style.setProperty("--track",(i<4 ? 1+i*2.8 : 99-(i-4)*2.8)+"%");
+   column.style.setProperty("--delay",(i%4)*-.62+"s");
+   stream.append(column);
+ }
+ function cursor(){
+   const el=document.createElement("span");
+   el.className="iha-decoder";el.setAttribute("aria-hidden","true");
+   document.body.append(el);
+   return el;
+ }
  const groups = new Map();
  let frame = 0;
  let sequence = 0;
@@ -203,8 +219,9 @@
        const offsets = segmenter ? Array.from(segmenter.segment(node.data),part=>part.index) :
          Array.from(node.data).reduce((indices,ch)=>{indices.push(indices[indices.length-1]+ch.length);return indices;},[0]).slice(0,-1);
        const old = active.get(node);
-       if (old) pending.delete(old.range);
-       active.set(node,{range,offsets,start,duration:Math.min(1350,Math.max(200,offsets.length*25))});
+       if (old) {pending.delete(old.range);old.cursor?.remove();}
+       const decoder=host.closest("h1,h2,.holo-window-title") && offsets.length>3 ? cursor() : null;
+       active.set(node,{range,offsets,start,cursor:decoder,lastStep:-1,duration:Math.min(1350,Math.max(200,offsets.length*25))});
        pending.add(range);
      }
      groups.delete(host); visible.unobserve(host);
@@ -216,8 +233,19 @@
    for (const [node,item] of active) {
      const index=Math.floor(Math.max(0,now-item.start)/item.duration*item.offsets.length);
      if (!node.isConnected || index>=item.offsets.length) {
-       pending.delete(item.range); active.delete(node);
-     } else item.range.setStart(node,Math.min(node.length,item.offsets[index]));
+       pending.delete(item.range);item.cursor?.remove(); active.delete(node);
+     } else if(index!==item.lastStep){
+       item.lastStep=index;
+       item.range.setStart(node,Math.min(node.length,item.offsets[index]));
+       if(item.cursor){
+         const letter=item.range.cloneRange();
+         letter.setEnd(node,Math.min(node.length,item.offsets[index+1]??node.length));
+         const rect=letter.getBoundingClientRect();
+         item.cursor.style.transform=`translate(${rect.left}px,${rect.top}px)`;
+         item.cursor.style.fontSize=Math.min(36,rect.height*.8)+"px";
+         item.cursor.textContent=alphabet[(index*7)%alphabet.length];
+       }
+     }
    }
    if (active.size) frame=requestAnimationFrame(tick);
  }
@@ -236,17 +264,20 @@
  const changes=new MutationObserver(records=>{
    let removed=false;
    for(const record of records){
+     if(record.target.parentElement?.closest("[aria-hidden=true]") || record.target.nodeType===1 && record.target.closest("[aria-hidden=true]"))continue;
      if(record.type==="characterData")scan(record.target);
      else {record.addedNodes.forEach(scan);removed ||= record.removedNodes.length>0;}
    }
    if(removed)for(const host of groups.keys())if(!host.isConnected){visible.unobserve(host);groups.delete(host);}
  });
  function configure(){
-   changes.disconnect();visible.disconnect();groups.clear();active.clear();pending.clear();
+   changes.disconnect();visible.disconnect();groups.clear();
+   for(const item of active.values())item.cursor?.remove();
+   active.clear();pending.clear();stream.remove();
    cancelAnimationFrame(frame);frame=0;
    CSS.highlights.delete(name);
    if(motion.matches)return;
-   CSS.highlights.set(name,pending);scan(document.body);
+   document.body.append(stream);CSS.highlights.set(name,pending);scan(document.body);
    changes.observe(document.body,{childList:true,subtree:true,characterData:true});
  }
  motion.addEventListener("change",configure);

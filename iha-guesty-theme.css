@@ -1841,3 +1841,24 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
 @media print,(prefers-reduced-motion:reduce),(forced-colors:active) {
   .iha-cursor-glint,.iha-contact-ring {display:none!important}
 }
+
+/* The decoding symbols are decorative. The underlying heading stays selectable. */
+.iha-code-stream,.iha-decoder {
+  position:fixed; pointer-events:none; user-select:none; overflow:hidden;
+}
+.iha-code-stream { inset:0; z-index:6; contain:strict }
+.iha-code-stream span {
+  position:absolute; top:0; left:var(--track); writing-mode:vertical-rl;
+  font:500 12px/1.15 monospace; letter-spacing:.35em; color:#76f4df;
+  text-shadow:0 0 5px #52c9eb;
+  mask-image:linear-gradient(transparent,#000 76%);
+  animation:iha-code-fall 5s linear var(--delay) both;
+}
+.iha-decoder { left:0; top:0; z-index:7; line-height:1; font-family:monospace; color:#aaffdf; text-shadow:0 0 7px #2fffc6 }
+@keyframes iha-code-fall {
+  0% { transform:translateY(-95%); opacity:0 }
+  20%,70% { opacity:.38 }
+  100% { transform:translateY(95vh); opacity:0 }
+}
+@media(max-width:600px){.iha-code-stream span:not(:first-child):not(:nth-child(5)){display:none}}
+@media print,(forced-colors:active),(prefers-reduced-motion:reduce){.iha-code-stream,.iha-decoder{display:none!important}}
