@@ -19,6 +19,17 @@ try {
       await page.goto(home);
       await page.getByRole("heading", {name:title, exact:true}).waitFor();
       await page.locator("body.iha-nav-ready").waitFor();
+      const sound = page.locator(".iha-sound-switch");
+      await sound.waitFor({state:"attached"});
+      await sound.click();
+      assert.equal(await sound.getAttribute("aria-pressed"), "false");
+      if (width === 1440) {
+        await page.emulateMedia({reducedMotion:"no-preference"});
+        const glass = page.locator(".holo-evidence");
+        await glass.hover();
+        await page.waitForFunction(() => document.querySelector(".holo-evidence.iha-optical-hover"));
+        await page.emulateMedia({reducedMotion:"reduce"});
+      }
       const panels = page.locator(".holo-window");
       assert.equal(await panels.count(), 5);
       for (const link of await panels.all()) {
@@ -56,6 +67,10 @@ try {
       }
       await page.goto(origin + "/" + lang + "/" + catalog + "/");
       await page.locator("body.iha-nav-ready").waitFor();
+      assert.equal(await page.locator(".iha-sound-switch").getAttribute("aria-pressed"), "false");
+      await page.locator(".iha-sound-switch").click();
+      assert.equal(await page.locator(".iha-sound-switch").getAttribute("aria-pressed"), "true");
+      assert.ok(await page.evaluate(() => getComputedStyle(document.body).backgroundImage.includes("housing-observatory")));
       const translations = await page.locator(".iha-mobile-langs a").evaluateAll(links => links.map(link => link.href));
       assert.equal(translations.length, 4);
       assert.ok(translations.every(href => new URL(href).origin === origin), "Language switch stays on the preview host");

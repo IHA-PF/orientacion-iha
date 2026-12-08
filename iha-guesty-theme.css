@@ -1789,3 +1789,36 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
     html body:has(#app .holo-scene) header .brand .holo-wordmark small { white-space:normal; max-width:18ch; font-size:8px!important }
   }
 }
+
+@layer iha-coherence {
+  @media screen and (forced-colors:none) {
+    html[data-iha-feedback] body:not(:has(.holo-scene)) {
+      background-image:linear-gradient(110deg,#02091bea 4%,#041024cb 52%,#100c27d9),url("/assets/iha-housing-observatory.webp"),url("/assets/iha-deep-space.svg")!important;
+      background-position:center!important; background-size:cover!important;
+    }
+    html[data-iha-feedback] body {
+      --holo-glass:linear-gradient(125deg,#58a9e310,#102b491a 60%,#b084f516);
+      --holo-edge:#87d8ff85;
+      --holo-shadow:inset 0 1px 1px #dcfaff66,inset 0 -1px 9px #66baf326,0 0 16px #6abfff15;
+    }
+    html[data-iha-feedback] body:not(:has(.holo-scene)) :is(main article,main details,main.w>section,.price-row,.iha-service-details section,.module,.iha-sub-card,.store-card,.card) {
+      background:var(--holo-glass)!important; color:var(--holo-ink)!important; border:1px solid var(--holo-edge)!important; box-shadow:var(--holo-shadow)!important;
+    }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    html[data-iha-feedback] body .iha-optical-hover {
+      translate:0 -2px; rotate:-.35deg;
+      transition:translate .18s ease-out,rotate .18s ease-out,box-shadow .18s ease-out;
+      box-shadow:inset 0 0 12px #8feaff28,0 0 16px #65d7ff55,3px 3px 12px #a879ff30!important;
+    }
+  }
+  html body .iha-sound-switch {
+    margin:12px 16px; padding:8px 14px; border-radius:99px; background:#0b2138;
+    color:#e7faff; border:1px solid #88dcff80; font:inherit; cursor:pointer;
+  }
+  .iha-sound-switch::before { content:"♪"; margin-inline-end:.5em }
+  .iha-sound-switch[aria-pressed=false]::before { text-decoration:line-through; opacity:.55 }
+  @media(prefers-reduced-transparency:reduce) {
+    html[data-iha-feedback] body { --holo-glass:#13273d }
+  }
+}
