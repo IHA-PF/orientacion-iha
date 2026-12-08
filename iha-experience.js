@@ -435,68 +435,6 @@ const homeCopy={
   "Preços"
  ]
 };
-const profileCopy={
- "es": [
-  "Orientación jurídica según su situación",
-  [
-   "Incumplimiento de las condiciones de alojamiento",
-   "Evalúe las irregularidades de su reserva, identifique posibles vulneraciones de sus derechos y estructure la evidencia documental."
-  ],
-  [
-   "Controversias económicas y contractuales",
-   "Analice cobros indebidos, depósitos no restituidos y posibles incumplimientos contractuales para definir una estrategia de reclamación."
-  ],
-  [
-   "Gestión jurídica del alojamiento digital",
-   "Identifique sus obligaciones normativas, anticipe riesgos jurídicos y fortalezca la seguridad legal de su actividad de alojamiento en Colombia."
-  ]
- ],
- "fr": [
-  "Que faire selon votre cas",
-  [
-   "Non-respect des conditions d’hébergement",
-   "Évaluez les irrégularités de votre réservation, identifiez les atteintes potentielles à vos droits et structurez vos preuves documentaires."
-  ],
-  [
-   "Litiges financiers et contractuels",
-   "Analysez les frais indus, les cautions non restituées et les manquements contractuels potentiels afin de définir une stratégie de réclamation."
-  ],
-  [
-   "Gestion juridique de l’hébergement numérique",
-   "Identifiez vos obligations réglementaires, anticipez les risques juridiques et renforcez la sécurité juridique de votre activité d’hébergement en Colombie."
-  ]
- ],
- "en": [
-  "What to do in your case",
-  [
-   "Breach of accommodation terms",
-   "Assess booking irregularities, identify potential violations of your rights and organise documentary evidence."
-  ],
-  [
-   "Financial and contractual disputes",
-   "Assess improper charges, unreturned deposits and potential contractual breaches to define a claims strategy."
-  ],
-  [
-   "Legal management of digital accommodation",
-   "Identify regulatory obligations, anticipate legal risks and strengthen the legal security of your accommodation business in Colombia."
-  ]
- ],
- "pt": [
-  "O que fazer no seu caso",
-  [
-   "Descumprimento das condições de hospedagem",
-   "Avalie irregularidades na reserva, identifique possíveis violações de seus direitos e estruture as provas documentais."
-  ],
-  [
-   "Controvérsias financeiras e contratuais",
-   "Analise cobranças indevidas, cauções não restituídas e possíveis descumprimentos contratuais para definir uma estratégia de reclamação."
-  ],
-  [
-   "Gestão jurídica da hospedagem digital",
-   "Identifique suas obrigações normativas, antecipe riscos jurídicos e fortaleça a segurança jurídica de sua atividade de hospedagem na Colômbia."
-  ]
- ]
-};
 const legal360Intro={
  es:{
   title:["Su caso, sus pruebas y sus plazos en","un solo lugar"],
@@ -595,10 +533,10 @@ function render(){
      if(target.charAt(0)==="#"){if(location.hash===target)window.dispatchEvent(new HashChangeEvent("hashchange"));else location.hash=target;}else location.assign(target)});
    // The approved visual reference is rebuilt as real HTML and SVG, not a flattened screenshot.
    const holoText={
-    es:{brand:"IHA LEGAL 360",title:"Inteligencia jurídica de la vivienda",line:"Cumplimiento · Pruebas · Cronología · Conflictos · Decisión",cta:"Explorar la plataforma",heads:["Análisis inteligente","Mapa del caso","Cronología del caso","Gestión de pruebas","Estrategia y escenarios"],items:["Documentos","Hechos","Contradicciones","Vínculos e influencias"],titles:["Trazabilidad de hechos y pruebas","Evolución de la información","Reconstrucción cronológica del caso","Estrategias de resolución"],modules:["Origen, estructura y fiabilidad","Transformación, propagación y versiones","Tiempo, secuencia y coherencia","Adaptación, cooperación y gestión de conflictos"],demo:"Visualización conceptual · tecnologías avanzadas en desarrollo",scenario:"Escenario"},
-    fr:{brand:"IHA LEGAL 360",title:"L’intelligence juridique du logement",line:"Conformité · Preuves · Chronologie · Litiges · Décision",cta:"Explorer la plateforme",heads:["Analyse intelligente","Cartographie du dossier","Chronologie du dossier","Gestion des preuves","Stratégie & scénarios"],items:["Documents","Faits","Contradictions","Liens & influences"],titles:["Traçabilité des faits & preuves","Évolution des informations","Reconstitution chronologique","Stratégies de résolution"],modules:["Origine, structure et fiabilité","Transformation, propagation et versions","Temps, séquence et cohérence","Adaptation, coopération et gestion des conflits"],demo:"Visualisation conceptuelle · technologies avancées en développement",scenario:"Scénario"},
-    en:{brand:"IHA LEGAL 360",title:"Legal intelligence for housing",line:"Compliance · Evidence · Timeline · Disputes · Decision",cta:"Explore the platform",heads:["Intelligent analysis","Case mapping","Case timeline","Evidence management","Strategy & scenarios"],items:["Documents","Facts","Contradictions","Links & influence"],titles:["Traceability of facts and evidence","Evolution of information","Case timeline reconstruction","Resolution strategies"],modules:["Origin, structure and reliability","Transformation, propagation and versions","Time, sequence and consistency","Adaptation, cooperation and conflict management"],demo:"Concept visualization · advanced technologies in development",scenario:"Scenario"},
-    pt:{brand:"IHA LEGAL 360",title:"Inteligência jurídica da moradia",line:"Conformidade · Provas · Cronologia · Conflitos · Decisão",cta:"Explorar a plataforma",heads:["Análise inteligente","Mapa do caso","Cronologia do caso","Gestão de provas","Estratégia e cenários"],items:["Documentos","Fatos","Contradições","Vínculos e influências"],titles:["Rastreabilidade de fatos e provas","Evolução das informações","Reconstrução cronológica do caso","Estratégias de resolução"],modules:["Origem, estrutura e confiabilidade","Transformação, propagação e versões","Tempo, sequência e coerência","Adaptação, cooperação e gestão de conflitos"],demo:"Visualização conceitual · tecnologias avançadas em desenvolvimento",scenario:"Cenário"}
+    es:{brand:"IHA LEGAL 360",title:"Inteligencia jurídica de la vivienda",line:"Comprender · Anticipar · Proteger",cta:"Explorar la plataforma",heads:["Análisis inteligente","Mapa del caso","Cronología del caso","Gestión de pruebas","Estrategia y escenarios"],items:["Documentos","Hechos","Contradicciones","Vínculos e influencias"],titles:["Comprensión inteligente","Análisis multidimensional","Inteligencia preventiva","Inteligencia estratégica"],modules:["Claridad de la información jurídica","Visión integral de su situación","Identificación de riesgos","Alternativas de actuación"],demo:"Visualización conceptual · tecnologías avanzadas en desarrollo",scenario:"Escenario"},
+    fr:{brand:"IHA LEGAL 360",title:"L’intelligence juridique du logement",line:"Comprendre · Anticiper · Protéger",cta:"Explorer la plateforme",heads:["Analyse intelligente","Cartographie du dossier","Chronologie du dossier","Gestion des preuves","Stratégie & scénarios"],items:["Documents","Faits","Contradictions","Liens & influences"],titles:["Compréhension intelligente","Analyse multidimensionnelle","Intelligence préventive","Intelligence stratégique"],modules:["Clarté des informations juridiques","Vision globale de votre situation","Identification des risques","Options d’action"],demo:"Visualisation conceptuelle · technologies avancées en développement",scenario:"Scénario"},
+    en:{brand:"IHA LEGAL 360",title:"Legal intelligence for housing",line:"Understand · Anticipate · Protect",cta:"Explore the platform",heads:["Intelligent analysis","Case mapping","Case timeline","Evidence management","Strategy & scenarios"],items:["Documents","Facts","Contradictions","Links & influence"],titles:["Intelligent understanding","Multidimensional analysis","Preventive intelligence","Strategic intelligence"],modules:["Clear legal information","Comprehensive view of your situation","Risk identification","Available courses of action"],demo:"Concept visualization · advanced technologies in development",scenario:"Scenario"},
+    pt:{brand:"IHA LEGAL 360",title:"Inteligência jurídica da moradia",line:"Compreender · Antecipar · Proteger",cta:"Explorar a plataforma",heads:["Análise inteligente","Mapa do caso","Cronologia do caso","Gestão de provas","Estratégia e cenários"],items:["Documentos","Fatos","Contradições","Vínculos e influências"],titles:["Compreensão inteligente","Análise multidimensional","Inteligência preventiva","Inteligência estratégica"],modules:["Clareza da informação jurídica","Visão integral da sua situação","Identificação de riscos","Alternativas de atuação"],demo:"Visualização conceitual · tecnologias avançadas em desenvolvimento",scenario:"Cenário"}
    }[lang]||null;
    const ht=holoText||{brand:"IHA LEGAL 360",title:labels[0],line:sector.lead,cta:sector.go,heads:t.features.concat(t.stepsTitle),items:t.details,modules:t.details,demo:t.alert,scenario:"Scenario"};
    const scene=make("section","holo-scene");scene.setAttribute("aria-label",ht.brand);
@@ -650,17 +588,16 @@ function render(){
    const strategy=make("div","holo-scenario-list");
    ["A","B","C"].forEach((letter,i)=>{
      const line=make("div","holo-scenario");
-     line.append(make("i",""),make("span","",ht.scenario+" "+letter),make("small","",[78,56,32][i]+"%"));
+     line.append(make("i",""),make("span","",ht.scenario+" "+letter),make("small","",["I","II","III"][i]));
      strategy.append(line);
    });
    cards[4].append(strategy);
-   const research=make("div","holo-research");(ht.titles||["Trazabilidad de hechos y pruebas","Evolución de la información","Reconstrucción cronológica del caso","Estrategias de resolución"]).forEach((title,i)=>{const item=make("div","holo-research-item");const label=make("div","");label.append(make("strong","",title),make("small","",ht.modules[i]));item.append(iconSvg(["network","layers","clock","strategy"][i]),label);research.append(item)});
+   const research=make("div","holo-research");(ht.titles||["Comprensión inteligente","Análisis multidimensional","Inteligencia preventiva","Inteligencia estratégica"]).forEach((title,i)=>{const item=make("div","holo-research-item");const label=make("div","");label.append(make("strong","",title),make("small","",ht.modules[i]));item.append(iconSvg(["network","layers","clock","strategy"][i]),label);research.append(item)});
    scene.append(research,make("p","holo-demo",ht.demo));
    const orientation=make("div","holo-orientation");orientation.id="holo-orientation";orientation.append(copy,panel);
    hero.replaceChildren(scene,orientation);hero.classList.add("home-masthead","holo-reference-layout");
  }
- const needs=block(d.catalogue), shortcuts=make("nav","store-links");needs.append(shortcuts);
- [[d.consumers,catalog+"#guests"],[d.hosts,catalog+"#hosts"],[d.conflicts,catalog+"#professionals"],[d.protect,base+d.host+"/"]].forEach(([label,url])=>shortcuts.append(link(label,url)));
+ // Service discovery is centralized in the three profile cards and official catalogue.
  const steps=grid(block(d.how));t.steps.forEach(([,title,copy])=>card(steps,title,copy));
  const services=block(d.services),tabs=make("div","store-tabs");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label",d.services);services.append(tabs);
  services.classList.add("editorial-services");wrap.prepend(services);
@@ -733,7 +670,6 @@ function render(){
    return image;
  };
  const servicePhotos=["vivienda-huespedes","vivienda-anfitriones","vivienda-profesionales"];
- const casePhotos=["cas-reservation","cas-paiement","cas-location"];
  const buttons=[],panels=[];
  const select=i=>{buttons.forEach((b,j)=>{b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j})};
  [d.consumers,d.hosts,d.conflicts].forEach((name,i)=>{
@@ -754,15 +690,7 @@ function render(){
  platformStrip.append(names,make("p","",sector.independent));
  services.after(platformStrip);
  platformStrip.after(legalIntro);
- const [profileTitle,...stories]=profileCopy[lang]||profileCopy.es;
- const profiles=block(profileTitle);profiles.id="holo-use-cases";profiles.classList.add("profile-banners");
- const stack=make("div","profile-stack");profiles.append(stack);
- [[d.travel,d.proof,base+d.evidence+"/"],[d.consumers,d.case,svcBase+d.analysis+"/"],[d.hosts,d.protect,base+d.host+"/"]].forEach(([audience,action,url],i)=>{
-   const banner=make("article","profile-banner");
-   const title=make("div","profile-title");title.append(make("h3","",stories[i][0]),make("span","profile-label",audience));
-   const detail=make("div","profile-detail");detail.append(make("p","",stories[i][1]),link(action,url));
-   banner.append(cardPhoto(casePhotos[i]),title,detail);stack.append(banner);
- });
+ // Use cases are represented by the official service catalogue, not duplicate home cards.
  // «Lo nuevo» (27/11/2026): las dos novedades más recientes, con su fecha y su estado, y el enlace a la página completa.
  const news={
   es:{t:"Lo nuevo para anfitriones",n:"Lo que se sabe al 13 de noviembre de 2026. Lo que sigue en proyecto todavía no es norma vigente.",url:"/es/novedades-vivienda-turistica/",more:"Ver todas las novedades",items:[["Borrador","Decreto del Registro Nacional de Turismo","Un RNT por cada vivienda, con su número visible en cada anuncio. Las plataformas retirarían los anuncios sin RNT vigente."],["En discusión","Nuevo POT de Medellín","Restringiría las zonas donde se permite la vivienda turística, también en barrios residenciales."]]},
@@ -773,8 +701,6 @@ function render(){
  if(news){
   const box=block(news.t);box.classList.add("store-news");box.id="lo-nuevo";
   box.append(make("p","store-news-note",news.n));
-  const list=grid(box);
-  news.items.forEach(([status,title,copy])=>{const el=make("article","store-card store-news-card");el.append(make("p","store-news-status",status),make("h3","",title),make("p","",copy));list.append(el)});
   box.append(link(news.more,news.url));
  }
  const trust=block("IHA GROUP S.A.S.");trust.id="holo-about";trust.append(make("p","","NIT 900.365.039-8 · Medellín, Colombia"),make("p","store-copy",t.alert),link("contacto@ihasolucioneslegales.com.co","mailto:contacto@ihasolucioneslegales.com.co"));
