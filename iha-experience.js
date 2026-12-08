@@ -8,15 +8,15 @@ const directory={
   "host": "plan-anfitrion-en-regla",
   "prepare": "prepare-su-caso",
   "services": "Servicios jurídicos",
-  "intro": "Elija su caso. Cada ficha dice qué recibe, cuánto cuesta y qué no incluye.",
+  "intro": "Identifique su necesidad jurídica y consulte el alcance, los honorarios y las condiciones de cada servicio.",
   "how": "Cómo funciona",
   "consumers": "Huéspedes y arrendatarios",
   "travel": "Huéspedes",
   "hosts": "Anfitriones y propietarios",
   "business": "Empresas",
   "conflicts": "Profesionales del alojamiento",
-  "case": "Análisis de su caso",
-  "proof": "Preparar pruebas",
+  "case": "Análisis jurídico de su caso",
+  "proof": "Estructurar evidencia",
   "free": "Orientación gratuita",
   "personal": "Acompañamiento personalizado",
   "quote": "Solicitar cotización",
@@ -31,7 +31,7 @@ const directory={
   "view": "Ver ficha",
   "final": "Consulte las vías de actuación disponibles",
   "problem": "Problemas con plataformas",
-  "protect": "Plan para anfitriones",
+  "protect": "Protección jurídica para anfitriones",
   "catalogue": "¿Qué necesita?",
   "about": "Conozca IHA"
  },
@@ -43,15 +43,15 @@ const directory={
   "host": "host-compliance-plan",
   "prepare": "prepare-your-case",
   "services": "Legal services",
-  "intro": "Pick your case. Each page says what you get, what it costs and what it doesn’t cover.",
+  "intro": "Identify your legal needs and review the scope, fees and terms of each service.",
   "how": "How it works",
   "consumers": "Guests and tenants",
   "travel": "Guests",
   "hosts": "Hosts and property owners",
   "business": "Businesses",
   "conflicts": "Accommodation professionals",
-  "case": "Case analysis",
-  "proof": "Prepare evidence",
+  "case": "Legal case analysis",
+  "proof": "Structure evidence",
   "free": "Free guidance",
   "personal": "Personalised support",
   "quote": "Request a quote",
@@ -66,7 +66,7 @@ const directory={
   "view": "View service",
   "final": "Explore the available legal options",
   "problem": "Platform problems",
-  "protect": "Host plan",
+  "protect": "Legal protection for hosts",
   "catalogue": "What do you need?",
   "about": "About IHA"
  },
@@ -78,15 +78,15 @@ const directory={
   "host": "abonnement-hote-en-regle",
   "prepare": "preparez-votre-dossier",
   "services": "Services juridiques",
-  "intro": "Choisissez votre cas. Chaque fiche indique ce que vous recevez, le prix et ce qui n’est pas inclus.",
+  "intro": "Identifiez votre besoin juridique et consultez le périmètre, les honoraires et les conditions de chaque prestation.",
   "how": "Notre méthode",
   "consumers": "Voyageurs et locataires",
   "travel": "Voyageurs",
   "hosts": "Hôtes et propriétaires",
   "business": "Entreprises",
   "conflicts": "Professionnels de l’hébergement",
-  "case": "Analyse de votre dossier",
-  "proof": "Préparer les preuves",
+  "case": "Analyse juridique de votre dossier",
+  "proof": "Structurer les preuves",
   "free": "Orientation gratuite",
   "personal": "Accompagnement personnalisé",
   "quote": "Demander un devis",
@@ -101,7 +101,7 @@ const directory={
   "view": "Voir la fiche",
   "final": "Consultez les voies de recours disponibles",
   "problem": "Problèmes avec une plateforme",
-  "protect": "Abonnement hôte",
+  "protect": "Protection juridique des hôtes",
   "catalogue": "De quoi avez-vous besoin ?",
   "about": "Découvrir IHA"
  },
@@ -113,15 +113,15 @@ const directory={
   "host": "plano-anfitriao-em-dia",
   "prepare": "prepare-o-seu-caso",
   "services": "Serviços jurídicos",
-  "intro": "Escolha seu caso. Cada ficha diz o que você recebe, quanto custa e o que não inclui.",
+  "intro": "Identifique sua necessidade jurídica e consulte o escopo, os honorários e as condições de cada serviço.",
   "how": "Como funciona",
   "consumers": "Hóspedes e locatários",
   "travel": "Hóspedes",
   "hosts": "Anfitriões e proprietários",
   "business": "Empresas",
   "conflicts": "Profissionais de hospedagem",
-  "case": "Análise do caso",
-  "proof": "Preparar provas",
+  "case": "Análise jurídica do caso",
+  "proof": "Estruturar provas",
   "free": "Orientação gratuita",
   "personal": "Acompanhamento personalizado",
   "quote": "Solicitar orçamento",
@@ -136,7 +136,7 @@ const directory={
   "view": "Ver serviço",
   "final": "Consulte as vias de atuação disponíveis",
   "problem": "Problemas com plataformas",
-  "protect": "Plano para anfitriões",
+  "protect": "Proteção jurídica para anfitriões",
   "catalogue": "Do que você precisa?",
   "about": "Conheça a IHA"
  }
@@ -180,17 +180,17 @@ const tr={
    "Ver opciones profesionales",
    "Servicios para huéspedes y arrendatarios"
   ],
-  "stepsTitle": "Del problema al siguiente paso.",
+  "stepsTitle": "De la controversia a la estrategia jurídica.",
   "steps": [
    [
     "01",
     "Describa su situación",
-    "Fechas, partes y documentos."
+    "Cronología, partes involucradas y evidencia documental."
    ],
    [
     "02",
     "Consulte sus opciones jurídicas",
-    "Qué dice la ley y dónde reclamar."
+    "Marco normativo y vías de reclamación."
    ],
    [
     "03",
@@ -238,17 +238,17 @@ const tr={
    "See professional options",
    "Guest and tenant services"
   ],
-  "stepsTitle": "From problem to next step.",
+  "stepsTitle": "From dispute to legal strategy.",
   "steps": [
    [
     "01",
     "Describe your situation",
-    "Dates, parties and documents."
+    "Timeline, parties involved and documentary evidence."
    ],
    [
     "02",
     "Explore your legal options",
-    "What the law says and where to complain."
+    "Legal framework and available remedies."
    ],
    [
     "03",
@@ -296,17 +296,17 @@ const tr={
    "Voir les options professionnelles",
    "Services aux voyageurs et locataires"
   ],
-  "stepsTitle": "Du problème à la prochaine étape.",
+  "stepsTitle": "Du litige à la stratégie juridique.",
   "steps": [
    [
     "01",
     "Décrivez votre situation",
-    "Dates, parties et documents."
+    "Chronologie, parties concernées et preuves documentaires."
    ],
    [
     "02",
     "Consultez les voies de recours",
-    "Ce que dit la loi et où réclamer."
+    "Cadre juridique et voies de recours."
    ],
    [
     "03",
@@ -354,17 +354,17 @@ const tr={
    "Ver opções profissionais",
    "Serviços para hóspedes e locatários"
   ],
-  "stepsTitle": "Do problema ao próximo passo.",
+  "stepsTitle": "Da controvérsia à estratégia jurídica.",
   "steps": [
    [
     "01",
     "Descreva sua situação",
-    "Datas, partes e documentos."
+    "Cronologia, partes envolvidas e provas documentais."
    ],
    [
     "02",
     "Consulte suas opções jurídicas",
-    "O que diz a lei e onde reclamar."
+    "Marco normativo e vias de reclamação."
    ],
    [
     "03",
@@ -439,61 +439,61 @@ const profileCopy={
  "es": [
   "Orientación jurídica según su situación",
   [
-   "Le cancelaron la reserva o el lugar no era como en el anuncio",
-   "Guarde la confirmación, los mensajes y las fotos del lugar. Prueban lo que le ofrecieron."
+   "Incumplimiento de las condiciones de alojamiento",
+   "Evalúe las irregularidades de su reserva, identifique posibles vulneraciones de sus derechos y estructure la evidencia documental."
   ],
   [
-   "Le cobraron de más o no le devolvieron el depósito del alojamiento",
-   "Guarde la reserva, el contrato, los mensajes y los comprobantes de pago."
+   "Controversias económicas y contractuales",
+   "Analice cobros indebidos, depósitos no restituidos y posibles incumplimientos contractuales para definir una estrategia de reclamación."
   ],
   [
-   "Alquila su vivienda por días",
-   "Vea qué registros, documentos y obligaciones le aplican en Colombia."
+   "Gestión jurídica del alojamiento digital",
+   "Identifique sus obligaciones normativas, anticipe riesgos jurídicos y fortalezca la seguridad legal de su actividad de alojamiento en Colombia."
   ]
  ],
  "fr": [
   "Que faire selon votre cas",
   [
-   "Réservation annulée ou logement différent de l’annonce",
-   "Gardez la confirmation, les messages et les photos du logement. Ils prouvent ce qui vous a été proposé."
+   "Non-respect des conditions d’hébergement",
+   "Évaluez les irrégularités de votre réservation, identifiez les atteintes potentielles à vos droits et structurez vos preuves documentaires."
   ],
   [
-   "Frais excessifs ou caution du logement non rendue",
-   "Conservez la réservation, le contrat, les messages et les justificatifs de paiement."
+   "Litiges financiers et contractuels",
+   "Analysez les frais indus, les cautions non restituées et les manquements contractuels potentiels afin de définir une stratégie de réclamation."
   ],
   [
-   "Vous louez un logement à la nuitée",
-   "Voyez quels enregistrements, documents et obligations s’appliquent à vous en Colombie."
+   "Gestion juridique de l’hébergement numérique",
+   "Identifiez vos obligations réglementaires, anticipez les risques juridiques et renforcez la sécurité juridique de votre activité d’hébergement en Colombie."
   ]
  ],
  "en": [
   "What to do in your case",
   [
-   "Your booking was cancelled or the place didn’t match the listing",
-   "Keep the confirmation, messages and photos of the place. They prove what you were offered."
+   "Breach of accommodation terms",
+   "Assess booking irregularities, identify potential violations of your rights and organise documentary evidence."
   ],
   [
-   "You were overcharged or your accommodation deposit was not returned",
-   "Keep the booking, agreement, messages and payment receipts."
+   "Financial and contractual disputes",
+   "Assess improper charges, unreturned deposits and potential contractual breaches to define a claims strategy."
   ],
   [
-   "You rent out a property short-term",
-   "See which registrations, records and obligations apply to you in Colombia."
+   "Legal management of digital accommodation",
+   "Identify regulatory obligations, anticipate legal risks and strengthen the legal security of your accommodation business in Colombia."
   ]
  ],
  "pt": [
   "O que fazer no seu caso",
   [
-   "Reserva cancelada ou hospedagem diferente do anúncio",
-   "Guarde a confirmação, as mensagens e as fotos do lugar. Elas provam o que foi oferecido."
+   "Descumprimento das condições de hospedagem",
+   "Avalie irregularidades na reserva, identifique possíveis violações de seus direitos e estruture as provas documentais."
   ],
   [
-   "Cobrança indevida ou caução da hospedagem não devolvida",
-   "Guarde a reserva, o contrato, as mensagens e os comprovantes de pagamento."
+   "Controvérsias financeiras e contratuais",
+   "Analise cobranças indevidas, cauções não restituídas e possíveis descumprimentos contratuais para definir uma estratégia de reclamação."
   ],
   [
-   "Você aluga seu imóvel por temporada",
-   "Veja quais registros, documentos e obrigações se aplicam a você na Colômbia."
+   "Gestão jurídica da hospedagem digital",
+   "Identifique suas obrigações normativas, antecipe riscos jurídicos e fortaleça a segurança jurídica de sua atividade de hospedagem na Colômbia."
   ]
  ]
 };
