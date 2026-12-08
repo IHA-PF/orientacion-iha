@@ -23,7 +23,9 @@ try{
   console.log("First screen",width,JSON.stringify({title,panel,lead}));
   if(width===1887){
    const header=await box(".iha-nav-layout"), content=await box(".os-premium-inner"), footer=await box("footer > .foot-in");
-   assert.ok([header,footer].every(b=>Math.abs(b.x-content.x)<1&&Math.abs(b.width-content.width)<1),"wide-screen grid aligns header, home and footer");
+   const catalogue=await box("#iha-experience > .store-wrap");
+   assert.ok(Math.abs(footer.x-catalogue.x)<1&&Math.abs(footer.width-catalogue.width)<1,"footer and editorial content share the standard grid");
+   assert.ok(header.x>=0&&header.x+header.width<=width+1,"full-bleed cinematic header stays within viewport");
    assert.ok(title.x>=content.x-1&&title.x+title.width<=content.x+content.width+1,"cinematic title stays within content grid");
    assert.ok(panel.x>=content.x-1&&panel.x+panel.width<=content.x+content.width+1,"orientation panel stays within content grid");
    await page.screenshot({path:"test-artifacts/home-reference-width.png"});
