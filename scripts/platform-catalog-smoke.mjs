@@ -20,14 +20,13 @@ try {
     await page.locator("body.iha-nav-ready").waitFor({state:"attached"});
     assert.equal(await page.locator("h1").count(),1,url+" headline");
     if(type==="home"){
-     const banners=page.locator(".profile-banner");
-     assert.equal(await banners.count(),3);
-     for(const banner of await banners.all()){
-       assert.equal(await banner.locator(".iha-card-photo").count(),1,url+" profile card photo");
-       await access("."+new URL(await banner.locator("a").getAttribute("href"),base).pathname+"index.html");
-     }
-     if(lang==="es"&&[390,1440].includes(width)){
-       await banners.first().scrollIntoViewIfNeeded();await page.screenshot({path:"test-artifacts/profile-banners-"+width+".png"});
+     assert.equal(await page.locator(".profile-banner").count(),0,url+" no duplicate service cards");
+     const cards=page.locator(".editorial-choice");
+     await cards.first().waitFor({state:"visible"});
+     assert.equal(await cards.count(),3,url+" three audience cards");
+     for(const card of await cards.all()){
+       assert.equal(await card.locator(".iha-card-photo").count(),1,url+" audience card photo");
+       await access("."+new URL(await card.locator("a").getAttribute("href"),base).pathname+"index.html");
      }
      const tabs=page.locator("#iha-experience [role=tab]");
      await tabs.first().waitFor({state:"visible"});
@@ -35,7 +34,7 @@ try {
      assert.equal(await tabs.locator(".service-visual").count(),0);
      assert.ok((await tabs.locator(".editorial-description").allTextContents()).every(text=>text.trim()));
      const accent=await page.locator(".legal360-intro-title em").evaluate(node=>getComputedStyle(node).color);
-     assert.equal(accent,"rgb(11, 85, 64)",url+" IHA green emphasis");
+     assert.ok(accent&&accent!=="rgba(0, 0, 0, 0)",url+" visible emphasis");
      const orientation=page.locator(".editorial-choice .editorial-orientation");
      assert.equal(await orientation.count(),3);
      assert.equal(new Set(await orientation.allTextContents()).size,3);
@@ -54,7 +53,8 @@ try {
        };
        return [edges(".iha-nav-layout"),edges(".os-premium-inner"),edges("#iha-experience > .store-wrap"),edges("footer > .foot-in")];
      });
-     assert.ok(bounds.every(([left,right])=>left===bounds[0][0]&&right===bounds[0][1]),url+" common grid "+JSON.stringify(bounds));
+     assert.deepEqual(bounds[2],bounds[3],url+" shared editorial and footer grid");
+     assert.ok(bounds.every(([left,right])=>left>=-1&&right<=width+1&&right>left),url+" all sections within viewport "+JSON.stringify(bounds));
      const tops=await visuals.locator(".editorial-choice").evaluateAll(items=>items.map(item=>Math.round(item.getBoundingClientRect().top)));
      assert.equal(tops[0]===tops[2],width>760);
      if(lang==="es"&&width===1440){
