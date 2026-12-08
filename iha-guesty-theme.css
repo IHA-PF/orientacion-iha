@@ -1,3 +1,32 @@
+/* The first layer owns important font-family declarations across legacy templates. */
+@layer iha-typography;
+@font-face {
+  font-family:"Orbitron"; src:url("/fonts/orbitron-variable.ttf") format("truetype");
+  font-style:normal; font-weight:400 900; font-display:swap;
+}
+@font-face {
+  font-family:"Chakra Petch"; src:url("/fonts/chakra-regular.ttf") format("truetype");
+  font-style:normal; font-weight:400 500; font-display:swap;
+}
+@font-face {
+  font-family:"Chakra Petch"; src:url("/fonts/chakra-bold.ttf") format("truetype");
+  font-style:normal; font-weight:600 900; font-display:swap;
+}
+@layer iha-typography {
+  html body,html body :where(*:not(svg,svg *,pre,code,kbd,samp,.iha-decoder,.iha-code-stream span)),
+  html body .iha-nav-login::after {
+    font-family:"Chakra Petch",system-ui,sans-serif!important;
+  }
+  html body :is(h1,h2,h3,h4,h5,h6,.holo-brand,.holo-wordmark strong,.holo-window-title strong),
+  html body :is(h1,h2,h3,h4,h5,h6) :is(span,em,strong,a,b) {
+    font-family:"Orbitron","Chakra Petch",system-ui,sans-serif!important;
+  }
+  html body :is(h1,h2,h3,h4,h5,h6) { overflow-wrap:break-word }
+  html body #app .holo-window .holo-window-title strong {
+    font-size:clamp(.72rem,.82vw,.96rem)!important;
+  }
+}
+
 /* IHA Design System / Guesty 2026 palette.
    Tokens taken from publicly observed Guesty UI; independently authored IHA layout.
    Main: #101010 ink, #ffffff canvas, #007a67 primary teal, #16665d secondary,

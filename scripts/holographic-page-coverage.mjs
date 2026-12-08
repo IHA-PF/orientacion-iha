@@ -35,6 +35,16 @@ try {
           && document.querySelector(".iha-code-stream[aria-hidden=true]")?.childElementCount===8
           && document.querySelector(".iha-sound-switch")
           && document.querySelector('link[href*="optical-input"]')?.sheet,null,{timeout:8000});
+        const fonts=await page.evaluate(async()=>{
+          const [body,title]=await Promise.all([
+            document.fonts.load('16px "Chakra Petch"', "Proteção"),
+            document.fonts.load('600 20px "Orbitron"', "Hébergement")
+          ]);
+          const heading=document.querySelector("h1");
+          return body.length>0 && title.length>0 && getComputedStyle(document.body).fontFamily.includes("Chakra Petch")
+            && (!heading || getComputedStyle(heading).fontFamily.includes("Orbitron"));
+        });
+        assert.ok(fonts,"Shared typefaces must load and apply");
       } catch(error) {failed.push(url+" "+error.message.split("\n")[0]);}
     }
     await page.close();
