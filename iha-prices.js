@@ -1,4 +1,10 @@
 (() => {
+  const core = document.querySelector(".core-offers");
+  if(core){
+    const aliases={guests:"diagnostico",consumers:"diagnostico",travel:"diagnostico",hosts:"proteccion",platforms:"controversias",professionals:"profesionales","price-0":"diagnostico","price-1":"profesionales","price-2":"proteccion"};
+    function sync(){const hash=location.hash.slice(1);if(!hash)return;const target=document.getElementById(aliases[hash]||hash);if(target){target.scrollIntoView({block:"center",behavior:"instant"});return;}location.replace("condiciones.html"+location.hash);}
+    window.addEventListener("hashchange",sync);if(location.hash)requestAnimationFrame(sync);return;
+  }
   const choices = [...document.querySelectorAll("[data-price-choice]")];
   const panels = [...document.querySelectorAll("[data-price-panel]")];
   function select(index) {
