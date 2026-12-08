@@ -53,16 +53,21 @@ try{
    });
    assert.ok(state.scroll<=state.viewport+12,url+" horizontal overflow "+JSON.stringify(state));
    if(width>1279){
-    assert.notEqual(state.navDisplay,"none",url+" desktop nav should show");
+    const holographic=page.locator("header .holo-navigation");
+    await holographic.waitFor({state:"visible"});
     assert.equal(state.menuDisplay,"none",url+" desktop menu button should hide");
-    assert.ok(state.boxes[0].x<state.boxes[1].x&&state.boxes[1].x<state.boxes[2].x,url+" order brand, links, actions "+JSON.stringify(state.boxes));
+    const positions=await page.evaluate(()=>["header .brand","header .holo-navigation","header .iha-nav-right"].map(sel=>document.querySelector(sel).getBoundingClientRect().x));
+    assert.ok(positions[0]<positions[1]&&positions[1]<positions[2],url+" order brand, holographic navigation, actions");
+    const solution=holographic.locator(".holo-nav-solutions");
+    await solution.click();
+    assert.equal(await solution.getAttribute("aria-expanded"),"true",url+" Solutions opens");
     await menus.nth(1).locator("summary").click();
     await menus.nth(1).locator(".iha-nav-item").first().waitFor({state:"visible"});
     await menus.nth(0).locator("summary").click();
     await page.waitForFunction(()=>!document.querySelectorAll("header .iha-nav-organised > details.iha-nav-menu")[1].open,null,{timeout:3000});
     if(width===1440&&url==="/?lang=es")await page.screenshot({path:"test-artifacts/iha-navigation-desktop.png",fullPage:false});
     await page.keyboard.press("Escape");
-    assert.equal(await menus.nth(0).evaluate(d=>d.open),false,url+" Escape closes the menu");
+    assert.equal(await solution.getAttribute("aria-expanded"),"false",url+" Escape closes Solutions");
    }else{
     assert.equal(state.navDisplay,"none",url+" mobile navigation closed by default");
     const menu=page.locator("header .iha-nav-mobile-button");
