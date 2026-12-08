@@ -35,7 +35,10 @@ try{
    assert.equal(await page.locator("header .iha-nav-start").getAttribute("href"),want[2],url+" main action sends the case");
    // Cada entrada de menú tiene título y destino propio; ninguna se repite.
    const items=await page.locator("header .iha-nav-organised a.iha-nav-item").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
-   assert.ok(items.length>=18,url+" menu entries "+items.length);
+   assert.equal(items.length,13,url+" only necessary menu entries");
+   const catalogueLinks=await menus.nth(1).locator("a.iha-nav-item").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
+   assert.deepEqual(catalogueLinks,["guests","hosts","professionals"].map(id=>want[0]+"#"+id),url+" one canonical catalogue entry per audience");
+   assert.equal(await page.locator(".holo-navigation > a, .holo-navigation > button").count(),4,url+" simplified main navigation");
    assert.ok(items.every(href=>!/#(?:transporte|otros|consumidor|general-library)$/.test(href)),url+" commercial scope");
    assert.equal(await menus.nth(1).locator('a[href="'+want[0]+'"]').count(),1);
    for (const column of await menus.nth(1).locator(".iha-nav-col").all()) {
