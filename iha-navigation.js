@@ -167,10 +167,10 @@ function init(){
  // On the cinematic home the original navigation opens below Solutions.
  // Keep its native controls, including intake, emergency guidance and language choice.
  const sceneLabels={
-   es:["Inicio","Soluciones","Tecnologías","Especialidades","Casos de uso","Nosotros","Buscar orientación","Novedades","Área de clientes","Inteligencia jurídica de la vivienda"],
-   en:["Home","Solutions","Technologies","Expertise","Use cases","About","Search guidance","News","Client area","Legal intelligence for housing"],
-   fr:["Accueil","Solutions","Technologies","Expertises","Cas d’usage","À propos","Rechercher une orientation","Actualités","Espace Client","Intelligence juridique du logement"],
-   pt:["Início","Soluções","Tecnologias","Especialidades","Casos de uso","Sobre","Pesquisar orientação","Novidades","Área do cliente","Inteligência jurídica da moradia"]
+   es:["Inicio","Soluciones","Tecnología","Nosotros","Buscar orientación","Novedades","Área de clientes","Inteligencia jurídica de la vivienda"],
+   en:["Home","Solutions","Technology","About","Search guidance","News","Client area","Legal intelligence for housing"],
+   fr:["Accueil","Solutions","Technologie","À propos","Rechercher une orientation","Actualités","Espace client","Intelligence juridique du logement"],
+   pt:["Início","Soluções","Tecnologia","Sobre","Pesquisar orientação","Novidades","Área do cliente","Inteligência jurídica da moradia"]
  };
  const sceneMenu=create("nav","holo-navigation");
  const sceneTools=create("div","holo-utilities");
@@ -189,7 +189,7 @@ function init(){
  };
  function syncSceneMenu(code){
    const w=sceneLabels[code]||sceneLabels.es;
-   wordmark.lastChild.textContent=w[9];
+   wordmark.lastChild.textContent=w[7];
    sceneMenu.replaceChildren(); sceneTools.replaceChildren();
    sceneMenu.setAttribute("aria-label",(messages[code]||messages.es).nav);
    const startPage=lnk(w[0],"/?lang="+code,"holo-nav-current");
@@ -214,16 +214,16 @@ function init(){
        target.focus({preventScroll:true});
      });return a;
    };
-   sceneMenu.append(sectionLink(w[2],"como-funciona"),sectionLink(w[3],"iha-experience"),sectionLink(w[4],"holo-use-cases"),sectionLink(w[5],"holo-about"));
+   sceneMenu.append(sectionLink(w[2],"como-funciona"),sectionLink(w[3],"holo-about"));
    const symbols=['<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/>','<path d="M4 18c3-3 2-5 3-9a5 5 0 0 1 10 0c1 4 0 6 3 9H4Zm6 3a2.5 2.5 0 0 0 4 0"/>'];
-   [sectionLink(w[6],"os-situation"),sectionLink(w[7],"lo-nuevo")].forEach((a,i)=>{
+   [sectionLink(w[4],"holo-orientation"),sectionLink(w[5],"lo-nuevo")].forEach((a,i)=>{
      a.setAttribute("aria-label",a.textContent);a.title=a.textContent;
      a.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">'+symbols[i]+'</svg>';
      sceneTools.append(a);
    });
    sceneStart.href="/"+code+"/"+prepSlug[code]+"/";
    sceneStart.textContent=(messages[code]||messages.es).start;
-   accessTrigger.dataset.sceneLabel=w[8];
+   accessTrigger.dataset.sceneLabel=w[6];
    closeSolutions();
  }
  syncSceneMenu(lang);
