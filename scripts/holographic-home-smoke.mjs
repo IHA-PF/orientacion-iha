@@ -25,10 +25,15 @@ try {
       assert.equal(await sound.getAttribute("aria-pressed"), "false");
       if (width === 1440) {
         await page.emulateMedia({reducedMotion:"no-preference"});
+        // The browser paints the reveal without removing content from the DOM.
+        await page.locator(".holo-center h1").scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => CSS.highlights.get("iha-typing-pending")?.size > 0);
+        assert.equal(await page.locator(".holo-center h1").textContent(),title);
         const glass = page.locator(".holo-evidence");
         await glass.hover();
         await page.waitForFunction(() => document.querySelector(".holo-evidence.iha-optical-hover"));
         await page.emulateMedia({reducedMotion:"reduce"});
+        await page.waitForFunction(() => !CSS.highlights.has("iha-typing-pending"));
       }
       const panels = page.locator(".holo-window");
       assert.equal(await panels.count(), 5);

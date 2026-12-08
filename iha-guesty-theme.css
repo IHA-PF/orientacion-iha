@@ -1822,3 +1822,7 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
     html[data-iha-feedback] body { --holo-glass:#13273d }
   }
 }
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  ::highlight(iha-typing-pending) { color:transparent; text-shadow:none; text-decoration-color:transparent }
+}

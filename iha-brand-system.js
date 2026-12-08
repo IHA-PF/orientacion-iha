@@ -10,7 +10,7 @@
  const current=document.currentScript;
  const base=current&&current.src?new URL(".",current.src):new URL("/",location.href);
  const path=(f)=>new URL(f,base).href;
- const cssUrl=path("iha-guesty-theme.css?v=20261208-feedback");
+ const cssUrl=path("iha-guesty-theme.css?v=20261208-type");
  const existing=document.getElementById("iha-brand-theme")||document.querySelector('link[href*="iha-guesty-theme.css"]');
  if(existing){existing.id="iha-brand-theme";if(existing.href!==cssUrl)existing.href=cssUrl;}
  else {const css=document.createElement("link");css.rel="stylesheet";css.id="iha-brand-theme";css.href=cssUrl;document.head.append(css);}
@@ -137,4 +137,86 @@
  function mount() { (document.querySelector("footer") || document.body).append(toggle); label(); }
  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",mount,{once:true}); else mount();
  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
+
+// Reveal complete, laid-out text using paint-only ranges. Links, selection,
+// translations and screen readers continue to use the original text nodes.
+(() => {
+ if (!window.Highlight || !window.CSS?.highlights || !window.IntersectionObserver) return;
+ const motion = matchMedia("(prefers-reduced-motion: reduce)");
+ const excluded = 'script,style,noscript,template,svg,textarea,input,select,[contenteditable]:not([contenteditable=false]),[aria-hidden=true],[aria-live],[role=status],[role=alert]';
+ const name = "iha-typing-pending";
+ const pending = new Highlight();
+ const active = new Map();
+ const groups = new Map();
+ let frame = 0;
+ let sequence = 0;
+ let segmenter;
+ function language() {
+   segmenter = window.Intl?.Segmenter ? new Intl.Segmenter(document.documentElement.lang || undefined, {granularity:"grapheme"}) : null;
+ }
+ language();
+ const visible = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+     if (!entry.isIntersecting) continue;
+     const host = entry.target;
+     const items = groups.get(host);
+     if (!items) continue;
+     const start = performance.now() + (sequence++ % 5) * 42;
+     for (const node of items) {
+       if (!node.isConnected || !node.length) continue;
+       const range = document.createRange();
+       range.selectNodeContents(node);
+       const offsets = segmenter ? Array.from(segmenter.segment(node.data),part=>part.index) :
+         Array.from(node.data).reduce((indices,ch)=>{indices.push(indices[indices.length-1]+ch.length);return indices;},[0]).slice(0,-1);
+       const old = active.get(node);
+       if (old) pending.delete(old.range);
+       active.set(node,{range,offsets,start,duration:Math.min(1350,Math.max(200,offsets.length*25))});
+       pending.add(range);
+     }
+     groups.delete(host); visible.unobserve(host);
+   }
+   if (!frame && active.size) frame=requestAnimationFrame(tick);
+ });
+ function tick(now) {
+   frame=0;
+   for (const [node,item] of active) {
+     const index=Math.floor(Math.max(0,now-item.start)/item.duration*item.offsets.length);
+     if (!node.isConnected || index>=item.offsets.length) {
+       pending.delete(item.range); active.delete(node);
+     } else item.range.setStart(node,Math.min(node.length,item.offsets[index]));
+   }
+   if (active.size) frame=requestAnimationFrame(tick);
+ }
+ function queue(node) {
+   const host=node.parentElement;
+   if (!node.data.trim() || !host || host.closest(excluded)) return;
+   if (!groups.has(host)) {groups.set(host,new Set());visible.observe(host);}
+   groups.get(host).add(node);
+ }
+ function scan(root) {
+   if (root.nodeType===Node.TEXT_NODE) {queue(root);return;}
+   if (root.nodeType!==Node.ELEMENT_NODE || root.closest(excluded)) return;
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   while(walker.nextNode())queue(walker.currentNode);
+ }
+ const changes=new MutationObserver(records=>{
+   let removed=false;
+   for(const record of records){
+     if(record.type==="characterData")scan(record.target);
+     else {record.addedNodes.forEach(scan);removed ||= record.removedNodes.length>0;}
+   }
+   if(removed)for(const host of groups.keys())if(!host.isConnected){visible.unobserve(host);groups.delete(host);}
+ });
+ function configure(){
+   changes.disconnect();visible.disconnect();groups.clear();active.clear();pending.clear();
+   cancelAnimationFrame(frame);frame=0;
+   CSS.highlights.delete(name);
+   if(motion.matches)return;
+   CSS.highlights.set(name,pending);scan(document.body);
+   changes.observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ motion.addEventListener("change",configure);
+ new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",configure,{once:true});else configure();
 })();
