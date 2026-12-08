@@ -24,13 +24,17 @@ console.log("Housing navigation, retained guide library and explicit-send intake
 const catalogues={es:"servicios-y-precios",en:"services-and-prices",fr:"services-et-prix",pt:"servicos-e-precos"};
 for(const [lang,path] of Object.entries(catalogues)){
  const s=read(lang+"/"+path+"/index.html");
- const guest=s.match(/<section id="price-0"[^>]*>([\s\S]*?)<\/section>/)[1];
- const pro=s.match(/<section id="price-1"[^>]*>([\s\S]*?)<\/section>/)[1];
- assert.match(guest,/<summary>[^<]*(?:1\.280\.000|1,280,000|1\s280\s000)[^<]*<\/summary>/,lang+" fraud price preserved");
- assert.match(guest,/profile=guest/);
- assert.match(pro,/728[.,\s]000/);
- assert.match(pro,/profile=professional/);
- assert.ok(!/<summary>[^<]*<p>/.test(guest));
+ const archive=read(lang+"/"+path+"/condiciones.html");
+ assert.equal((s.match(/class="core-offer card"/g)||[]).length,4,lang+" four core offers");
+ for(const id of ["diagnostico","controversias","proteccion","profesionales"])assert.ok(s.includes('id="'+id+'"'));
+ assert.match(s,/62[.,\s]800/);
+ assert.match(s,/280[.,\s]000/);
+ assert.match(s,/92[.,\s]800/);
+ assert.match(s,/profile=professional/);
+ assert.match(archive,/1[.,\s]280[.,\s]000/);
+ assert.match(archive,/728[.,\s]000/);
+ assert.ok(s.includes('href="condiciones.html"'));
+ assert.ok(!s.includes('iha-offer-catalog"><summary>'));
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
@@ -81,6 +85,6 @@ const finalNav=JSON.parse(read("iha-navigation.js").match(/const MENUS=(\{[^\n]+
 for(const lang of langs){
  const menu=finalNav[lang].menus[1],catalogue="/"+lang+"/"+catalogues[lang]+"/";
  assert.deepEqual(menu.groups.map(g=>g.items.map(i=>i[2])),["guests","hosts","professionals"].map(id=>[catalogue+"#"+id]),lang+" canonical service destinations");
- const cat=read(catalogue.slice(1)+"index.html");
+ const cat=read(catalogue.slice(1)+"condiciones.html");
  for(const key of ["viaje","fraude"]){const path=routeMap.servicio[lang][key],title=read(path.slice(1)+"index.html").match(/<h1>([^<]+)<\/h1>/)?.[1];assert.ok(title,lang+" service title retained");const relative="../"+path.slice(4);assert.ok(cat.includes('href="'+relative+'"')||cat.includes('href="'+path+'"'),lang+" service accessible from canonical catalogue");}
 }
