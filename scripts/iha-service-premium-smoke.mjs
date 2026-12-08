@@ -82,27 +82,17 @@ try{
   const catalog=await ctx.newPage();
   await catalog.goto(base+"/"+dir+"/#hosts",{waitUntil:"domcontentloaded"});
   await catalog.waitForURL(u=>u.pathname==="/"+lang+"/"+prices+"/"&&u.hash==="#hosts",{timeout:10000});
-  assert.equal(await catalog.locator("[aria-labelledby='iha-offer-title'] article").count(),3,lang+" three doors");
-  const photos=catalog.locator(".price-choices img");
-  assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-huespedes.webp","/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp"]);
-  await photos.evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<1000))throw new Error("Housing photo resolution");});
-  const choices=catalog.locator("[data-price-choice]");
-  assert.deepEqual(await choices.evaluateAll(x=>x.map(b=>b.dataset.priceChoice)),["0","2","1"]);
-  for(const i of ["0","2","1"]){
-   await catalog.locator('[data-price-choice="'+i+'"]').click();
-   assert.equal(await catalog.locator('[data-price-panel]:visible').count(),1);
-   assert.equal(await catalog.locator('[data-price-panel]:visible').getAttribute("data-price-panel"),i);
-   assert.equal(new URL(catalog.url()).hash,({"0":"#guests","1":"#professionals","2":"#hosts"})[i]);
-  }
-  assert.equal(await catalog.locator("#price-1 .housing-professional-plan").count(),1);
-  assert.equal(await catalog.locator('#price-1 a[href*="profile=professional"]').count(),1);
-  assert.ok(await catalog.locator('#price-0 a[href*="fraud"]').count());
-  await catalog.goto(base+"/"+lang+"/"+prices+"/#hosts");
-  await catalog.locator("#price-2:visible").waitFor();
-  assert.equal(await catalog.locator('[data-price-panel]:visible').getAttribute("data-price-panel"),"2");
+  const cards=catalog.locator(".core-offer");
+  assert.equal(await cards.count(),4,lang+" four commercial offers");
+  assert.equal(await cards.locator("a.go").count(),4);
+  for(const card of await cards.all())assert.ok(await card.isVisible());
   await catalog.goto(base+"/"+lang+"/"+prices+"/#professionals");
-  await catalog.locator("#price-1:visible").waitFor();
-  assert.equal(await catalog.locator('[data-price-panel]:visible').getAttribute("data-price-panel"),"1");
+  await catalog.locator("#profesionales:visible").waitFor();
+  assert.equal(await catalog.locator('#profesionales a[href*="profile=professional"]').count(),1);
+  await catalog.locator('a[href="condiciones.html"]').click();
+  await catalog.waitForURL("**/condiciones.html");
+  assert.ok(await catalog.locator("main section").count()>4,lang+" detailed terms preserved");
+  await catalog.goto(base+"/"+lang+"/"+prices+"/");
   if(lang==="es")await catalog.screenshot({path:"test-artifacts/service-catalog-es-desktop.png",fullPage:false});
   await catalog.close();
  }
