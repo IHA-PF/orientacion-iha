@@ -40,7 +40,7 @@ try{
   await page.locator(".home-option").nth(2).click();
   await page.locator(".home-picker button[type=submit]").click();
   await page.waitForURL("**/es/servicios-y-precios/#professionals");
-  await page.locator("#price-1:visible").waitFor();
+  await page.locator("#profesionales:visible").waitFor();
   await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .home-picker").waitFor();
   await page.locator(".home-picker-platform").click();
   await page.waitForURL("**/es/servicios/pregunta-escrita-a-una-abogada/");
