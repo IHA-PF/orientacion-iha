@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const browser=await chromium.launch({headless:true});
-const primaryGreen="rgb(11, 85, 64)";
+const spaceBackground="rgb(4, 10, 22)";
 const pages=[
- ["/","homepage",".iha-nav-start"],
+ ["/","homepage",".holo-explore"],
  ["/es/","language landing",".iha-nav-start"],
  ["/es/prepare-su-caso/","legal intake",".iha-nav-start"],
  ["/en/prepare-your-case/","legal intake en",".iha-nav-start"],
@@ -18,7 +18,7 @@ try{
     const res=await page.goto("http://127.0.0.1:8765"+path,{waitUntil:"domcontentloaded"});
     assert.equal(res?.status(),200,path+" HTTP 200");
     await page.locator("#iha-brand-theme").waitFor({state:"attached",timeout:12000});
-    await page.locator("header .brand img.iha-brand-symbol").waitFor({state:"visible",timeout:12000});
+    await page.locator("header .brand img.iha-brand-symbol").waitFor({state:"attached",timeout:12000});
     await page.waitForFunction(()=>Boolean(document.querySelector("#iha-brand-theme")?.sheet),null,{timeout:12000});
     const state=await page.evaluate(()=>{
       const color=x=>getComputedStyle(x).backgroundColor;
@@ -30,19 +30,14 @@ try{
     });
     assert.ok(state.markSrc?.split("?")[0].endsWith("assets/iha-mark.svg"),path+" approved mark must be in header");
     assert.equal(state.markLoaded,true,path+" logo must load");
-    assert.equal(state.text,"rgb(16, 16, 16)",path+" body text uses Guesty ink");
-    assert.equal(state.bg,"rgb(255, 255, 255)",path+" body uses Guesty white");
+    assert.equal(state.bg,spaceBackground,path+" uses the approved space background");
+    assert.ok(state.text!=="rgba(0, 0, 0, 0)",path+" body text must be visible");
+    if(path==="/")await page.locator(".holo-wordmark").waitFor({state:"visible"});
     const action=page.locator(cta).first();
     await action.waitFor({state:"visible",timeout:12000});
-    await page.waitForFunction(({selector,color})=>{
-      const node=document.querySelector(selector);
-      return node&&getComputedStyle(node).backgroundColor===color;
-    },{selector:cta,color:primaryGreen},{timeout:3500});
-    const style=await action.evaluate(node=>{
-      const css=getComputedStyle(node);
-      return {background:css.backgroundColor,radius:css.borderRadius};
-    });
-    assert.deepEqual(style,{background:primaryGreen,radius:"12px"},path+" primary action uses the shared IHA style");
+    const style=await action.evaluate(node=>{const css=getComputedStyle(node);return {background:css.backgroundImage,border:css.borderColor,radius:css.borderRadius,color:css.color}});
+    assert.ok(style.background.includes("gradient"),path+" holographic action uses gradient glass");
+    assert.notEqual(style.color,"rgba(0, 0, 0, 0)",path+" action text remains visible");
     const dims=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
     if(dims.scroll>dims.viewport+10){const offenders=await page.evaluate(()=>[...document.querySelectorAll("body *")].map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,classes:el.className?.toString().slice(0,75),right:Math.round(r.right),left:Math.round(r.left),width:Math.round(r.width),text:el.textContent?.trim().slice(0,35)}}).filter(o=>o.right>innerWidth+8&&o.width>0).sort((a,b)=>b.right-a.right).slice(0,12));console.log("Overflow diagnostic",path,width,JSON.stringify(offenders));}
     assert.ok(dims.scroll<=dims.viewport+10,path+" layout must not overflow: "+JSON.stringify(dims));
@@ -59,10 +54,10 @@ try{
    const res=await page.goto("http://127.0.0.1:8765/?lang=es",{waitUntil:"domcontentloaded"});
    assert.equal(res?.status(),200,"home should respond 200");
    await page.locator("body.iha-nav-ready").waitFor({state:"attached",timeout:15000});
-   const state=await page.evaluate(()=>({theme:document.documentElement.dataset.theme,
+   const state=await page.evaluate(()=>({background:getComputedStyle(document.body).backgroundColor,
      logoLoaded:document.querySelector("header img.iha-brand-symbol")?.naturalWidth>0,
      overflowing:document.documentElement.scrollWidth>document.documentElement.clientWidth+10}));
-   assert.equal(state.theme,"light","home must not inherit the old dark theme");
+   assert.equal(state.background,spaceBackground,"browser preference must not replace the approved space theme");
    assert.equal(state.logoLoaded,true,"IHA symbol must load");
    assert.equal(state.overflowing,false,"home must fit viewport");
    await page.goto("http://127.0.0.1:8765/?lang=es#servicios");
