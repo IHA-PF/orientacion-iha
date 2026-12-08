@@ -18,3 +18,15 @@
 @media(max-width:650px){.price-choices img{width:105px;height:75px;flex:none}.price-choices span{padding:10px 12px}}
 
 .housing-segment-intro{font-size:clamp(16px,1.3vw,19px);line-height:1.6;max-width:70ch;color:#38554a}.housing-professional-plan{background:#edf7f0;padding:18px!important;border-radius:14px;border:1px solid #cce3d5!important}.housing-professional-plan strong{color:#09533e;font-size:clamp(18px,1.5vw,23px)}.housing-wait,.housing-scope-note{font-size:14px;color:#526961;line-height:1.6}
+
+/* Four canonical solutions, shared by all languages. */
+.core-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:1.6rem 0}
+.core-offer.card{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;margin:0;padding:clamp(18px,2.5vw,32px);min-width:0;border:1px solid #8edfff66;border-radius:16px;background:rgba(21,47,75,.12);backdrop-filter:blur(3px);color:inherit}
+.core-offer h2,.core-offer p{margin:0}
+.core-offer h2{font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.3}
+.core-offer .core-kicker{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#9ceaff}
+.core-price{display:flex;flex-direction:column;gap:.2rem;margin-top:auto;padding-top:.65rem}
+.core-price strong{font-size:clamp(1.1rem,1.8vw,1.45rem)}
+.core-price small,.core-terms{font-size:.88rem;line-height:1.5}
+.core-offer .go{margin-top:.55rem;max-width:100%;white-space:normal}
+@media(max-width:700px){.core-offers{grid-template-columns:minmax(0,1fr)}}

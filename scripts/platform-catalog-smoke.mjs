@@ -77,8 +77,9 @@ try {
     }else if(type==="service"){
      assert.ok(await page.locator("main details").count()>=1,url+" service FAQ");
     }else if(type==="pricing"){
-     assert.equal(await page.locator("[aria-labelledby='iha-offer-title'] article").count(),3,url+" three doors");
-     for(const id of ["hosts","travel","consumers","platforms"])assert.equal(await page.locator("#"+id).count(),1,url+" anchor "+id);
+     assert.equal(await page.locator(".core-offer").count(),4,url+" four core offers");
+     for(const id of ["diagnostico","controversias","proteccion","profesionales"])assert.equal(await page.locator("#"+id).count(),1,url+" anchor "+id);
+     assert.equal(await page.locator('a[href="condiciones.html"]').count(),1,url+" separate detailed terms");
      assert.equal(await page.locator("#compare, .l360-promo, [aria-labelledby='iha-stack-title']").count(),0,url+" no duplicate blocks");
     }else if(type==="legal-360-removed"){
      assert.equal(await page.locator("[id^=module-]").count(),6);
