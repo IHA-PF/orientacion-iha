@@ -1883,6 +1883,7 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
   mask-image:linear-gradient(transparent,#000 76%);
   animation:iha-code-fall 5s linear var(--delay) both;
 }
+.iha-code-stream span::before { content:attr(data-g) }
 .iha-decoder { left:0; top:0; z-index:7; line-height:1; font-family:monospace; color:#aaffdf; text-shadow:0 0 7px #2fffc6 }
 @keyframes iha-code-fall {
   0% { transform:translateY(-95%); opacity:0 }

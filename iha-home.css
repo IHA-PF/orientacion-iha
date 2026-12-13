@@ -1,0 +1,123 @@
+/* IHA homepage, four blocks (13/12/2026). Scoped to .ihx-home so other pages are untouched. */
+html body #app .os-simple-home.ihx-shell{display:block!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;min-height:0!important}
+html body #app #iha-experience.ihx-home{
+ --ihx-ink:#edf7ff;--ihx-muted:#c5d7e9;--ihx-accent:#9ceaff;--ihx-edge:rgba(155,223,255,.38);
+ --ihx-card:linear-gradient(150deg,rgba(28,58,92,.55),rgba(10,24,44,.72));
+ width:min(1180px,calc(100% - 40px));background:transparent!important;border:0!important;box-shadow:none!important;margin:0 auto;padding:0 0 64px;color:var(--ihx-ink)!important;box-sizing:border-box;
+}
+html body #app #iha-experience *{box-sizing:border-box}
+html body #app #iha-experience :is(section[id],[id]){scroll-margin-top:calc(var(--iha-glass-h,72px) + 16px)}
+html body #app #iha-experience :is(h1,h2,h3){color:var(--ihx-ink)!important;letter-spacing:0!important;text-transform:none!important;margin:0!important;text-shadow:none!important}
+html body #app #iha-experience p{margin:0;color:var(--ihx-muted)!important}
+html body #app #iha-experience a{text-decoration:none}
+html body #app #iha-experience a:focus-visible,html body #app #iha-experience input:focus-visible,html body #app #iha-experience button:focus-visible{outline:3px solid #f6d55c!important;outline-offset:3px}
+html body #app #iha-experience .ihx-h2{font-size:clamp(1.45rem,2.3vw,2.05rem)!important;line-height:1.2!important;font-weight:600!important}
+
+/* 1. Hero: the photograph sits behind the text, darkened on the reading side. */
+html body #app #iha-experience .ihx-hero{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+ min-height:clamp(460px,60vh,600px);margin:calc(var(--iha-glass-h,72px) + 18px) 0 0;padding:clamp(36px,5vw,64px) clamp(22px,5vw,60px);
+ border:1px solid var(--ihx-edge);border-radius:26px;background:#06101d;
+}
+html body #app #iha-experience .ihx-hero::before{
+ content:"";position:absolute;z-index:-2;inset:0;
+ background:url("/assets/iha-housing-observatory.webp") 70% center/cover no-repeat;opacity:.9;
+}
+html body #app #iha-experience .ihx-hero::after{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background:linear-gradient(90deg,#050d19 0%,#050d19f2 34%,#050d19b8 55%,#050d1933 80%,transparent 100%),linear-gradient(0deg,#050d19cc 0%,transparent 30%);
+}
+html body #app #iha-experience .ihx-hero-copy{max-width:680px;display:flex;flex-direction:column;gap:16px}
+html body #app #iha-experience .ihx-eyebrow{font-size:.82rem!important;font-weight:700;letter-spacing:.08em!important;text-transform:uppercase;color:var(--ihx-accent)!important}
+html body #app #iha-experience h1.ihx-title{font-size:clamp(1.75rem,3.1vw,2.75rem)!important;line-height:1.16!important;font-weight:600!important;max-width:22ch}
+html body #app #iha-experience .ihx-lead{font-size:clamp(1rem,1.25vw,1.12rem)!important;line-height:1.6!important;max-width:58ch}
+html body #app #iha-experience .ihx-form{
+ display:flex!important;flex-direction:column!important;gap:10px!important;margin:8px 0 0!important;padding:18px!important;
+ border:1px solid var(--ihx-edge)!important;border-radius:18px!important;
+ background:rgba(8,22,40,.78)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important;backdrop-filter:blur(8px)!important;
+}
+html body #app #iha-experience .ihx-form label{font-size:1rem!important;font-weight:700!important;color:var(--ihx-ink)!important;letter-spacing:0!important}
+html body #app #iha-experience .ihx-form .os-simple-controls{display:flex!important;flex-direction:row!important;gap:10px!important}
+html body #app #iha-experience .ihx-form input{
+ flex:1 1 auto;min-width:0;min-height:52px!important;padding:14px 16px!important;border-radius:12px!important;
+ background:#f7fbff!important;color:#0b1a2b!important;border:1px solid #b9d7ea!important;font-size:1rem!important;
+}
+html body #app #iha-experience .ihx-form input::placeholder{color:#4f6475!important;opacity:1}
+html body #app #iha-experience :is(.ihx-form button,.ihx-button-primary){
+ flex:none;width:auto!important;min-height:52px!important;padding:13px 22px!important;border-radius:12px!important;
+ --iha-coherence-button-background:#9ceaff;--iha-coherence-button-ink:#04111f;--holo-accent:#04111f;
+ background:#9ceaff!important;color:#04111f!important;border:1px solid #c6f4ff!important;
+ font-weight:700!important;font-size:.98rem!important;line-height:1.2!important;cursor:pointer;box-shadow:none!important;
+}
+html body #app #iha-experience :is(.ihx-form button,.ihx-button-primary):hover{--iha-coherence-button-background:#c6f4ff;background:#c6f4ff!important}
+html body #app #iha-experience .ihx-note{font-size:.88rem!important}
+html body #app #iha-experience .os-matches:empty{display:none}
+html body #app #iha-experience .os-matches{padding:14px 16px;border:1px solid var(--ihx-edge);border-radius:14px;background:rgba(8,22,40,.86)}
+html body #app #iha-experience .os-matches :is(p,a,span){color:var(--ihx-ink)!important}
+html body #app #iha-experience .os-matches ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+html body #app #iha-experience .os-matches a{display:flex;justify-content:space-between;gap:10px;text-decoration:underline;text-underline-offset:3px}
+
+/* 2. Profiles */
+html body #app #iha-experience .ihx-profiles{padding:clamp(44px,6vw,72px) 0 0}
+html body #app #iha-experience .ihx-profiles .ihx-h2{margin-bottom:24px!important}
+html body #app #iha-experience .ihx-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html body #app #iha-experience .ihx-profile{
+ display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--ihx-edge)!important;border-radius:20px!important;
+ background:var(--ihx-card)!important;box-shadow:0 14px 34px rgba(0,0,0,.28)!important;
+}
+html body #app #iha-experience .ihx-profile-photo{display:block;width:100%!important;height:150px!important;max-width:none!important;object-fit:cover;opacity:.92;border-radius:0!important}
+html body #app #iha-experience .ihx-profile-body{display:flex;flex-direction:column;gap:12px;flex:1;padding:22px}
+html body #app #iha-experience .ihx-profile h3{font-size:1.18rem!important;line-height:1.25!important;font-weight:600!important}
+html body #app #iha-experience .ihx-profile-text{font-size:.95rem!important;line-height:1.55!important}
+html body #app #iha-experience .ihx-issues{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(155,223,255,.2)}
+html body #app #iha-experience .ihx-issues li{border-bottom:1px solid rgba(155,223,255,.2)}
+html body #app #iha-experience .ihx-issues a{--holo-accent:#edf7ff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;font-size:.93rem!important;line-height:1.35;color:var(--ihx-ink)!important}
+html body #app #iha-experience .ihx-issues a::after{content:"→";flex:none;color:var(--ihx-accent)}
+html body #app #iha-experience .ihx-issues a:hover{--holo-accent:#9ceaff;color:var(--ihx-accent)!important}
+html body #app #iha-experience .ihx-price{margin-top:auto;font-size:.88rem!important;line-height:1.45;color:var(--ihx-accent)!important;text-decoration:underline!important;text-underline-offset:3px}
+html body #app #iha-experience .ihx-button{
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px 18px;border-radius:12px;
+ --holo-accent:#edf7ff;border:1px solid var(--ihx-accent)!important;color:var(--ihx-ink)!important;background:rgba(156,234,255,.08)!important;font-weight:700!important;font-size:.95rem!important;line-height:1.25
+}
+html body #app #iha-experience .ihx-button:hover{background:rgba(156,234,255,.2)!important}
+
+/* 3. How it works and commitments */
+html body #app #iha-experience .ihx-method{padding:clamp(48px,6vw,76px) 0 0}
+html body #app #iha-experience .ihx-method .ihx-h2{margin-bottom:24px!important}
+html body #app #iha-experience .ihx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:ihx}
+html body #app #iha-experience .ihx-step{counter-increment:ihx;padding:22px;border:1px solid var(--ihx-edge);border-radius:18px;background:rgba(10,26,46,.55)}
+html body #app #iha-experience .ihx-step::before{content:counter(ihx,decimal-leading-zero);display:block;margin-bottom:10px;font-size:.9rem;font-weight:700;color:var(--ihx-accent)}
+html body #app #iha-experience .ihx-step h3{font-size:1.05rem!important;line-height:1.3!important;font-weight:600!important;margin-bottom:8px!important}
+html body #app #iha-experience .ihx-step p{font-size:.94rem!important;line-height:1.55!important}
+html body #app #iha-experience .ihx-trust{margin-top:20px;padding:22px;border:1px solid var(--ihx-edge);border-radius:18px;background:rgba(10,26,46,.4)}
+html body #app #iha-experience .ihx-trust h3{font-size:1.05rem!important;font-weight:600!important;margin-bottom:12px!important}
+html body #app #iha-experience .ihx-trust-list{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px}
+html body #app #iha-experience .ihx-trust-list li{position:relative;padding-left:22px;font-size:.94rem;line-height:1.5;color:var(--ihx-ink)}
+html body #app #iha-experience .ihx-trust-list li::before{content:"✓";position:absolute;left:0;color:var(--ihx-accent);font-weight:700}
+html body #app #iha-experience .ihx-disclaimer{font-size:.84rem!important;line-height:1.5!important}
+
+/* 4. Closing */
+html body #app #iha-experience .ihx-closing{margin-top:clamp(48px,6vw,76px);padding:clamp(28px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid var(--ihx-edge);border-radius:22px;background:linear-gradient(120deg,rgba(28,70,110,.6),rgba(40,30,90,.45))}
+html body #app #iha-experience .ihx-closing .ihx-h2{max-width:28ch}
+
+@media (max-width:980px){
+ html body #app #iha-experience .ihx-profile-grid,html body #app #iha-experience .ihx-steps{grid-template-columns:1fr}
+ html body #app #iha-experience .ihx-trust-list{grid-template-columns:1fr}
+ html body #app #iha-experience .ihx-profile{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+ html body #app #iha-experience .ihx-profile-photo{height:100%!important;min-height:180px}
+}
+@media (max-width:700px){
+ html body #app #iha-experience.ihx-home{width:calc(100% - 28px);padding-bottom:44px}
+ html body #app #iha-experience .ihx-hero{min-height:0;margin-top:calc(var(--iha-glass-h,70px) + 10px);padding:26px 18px 20px;border-radius:20px}
+ html body #app #iha-experience .ihx-hero::before{background-position:62% center;opacity:.55}
+ html body #app #iha-experience .ihx-hero::after{background:linear-gradient(180deg,#050d19b3 0%,#050d19f0 45%,#050d19 100%)}
+ html body #app #iha-experience .ihx-form{padding:14px!important}
+ html body #app #iha-experience .ihx-form .os-simple-controls{flex-direction:column!important}
+ html body #app #iha-experience :is(.ihx-form button,.ihx-button-primary){width:100%!important}
+ html body #app #iha-experience .ihx-profile{display:flex}
+ html body #app #iha-experience .ihx-profile-photo{display:none}
+ html body #app #iha-experience .ihx-profile-body{padding:18px}
+ html body #app #iha-experience .ihx-step{padding:18px}
+ html body #app #iha-experience .ihx-closing{flex-direction:column;align-items:stretch;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html body #app #iha-experience *{transition:none!important}}
