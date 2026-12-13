@@ -20,55 +20,43 @@ try {
     await page.locator("body.iha-nav-ready").waitFor({state:"attached"});
     assert.equal(await page.locator("h1").count(),1,url+" headline");
     if(type==="home"){
-     assert.equal(await page.locator(".profile-banner").count(),0,url+" no duplicate service cards");
-     const cards=page.locator(".editorial-choice");
+     // Homepage in four blocks (13/12/2026): three profiles, each with its own problems, fee line and button.
+     assert.equal(await page.locator(".profile-banner, .editorial-choice, .housing-platform-strip").count(),0,url+" no duplicate service blocks");
+     const cards=page.locator(".ihx-profile");
      await cards.first().waitFor({state:"visible"});
      assert.equal(await cards.count(),3,url+" three audience cards");
      for(const card of await cards.all()){
-       assert.equal(await card.locator(".iha-card-photo").count(),1,url+" audience card photo");
-       await access("."+new URL(await card.locator("a").getAttribute("href"),base).pathname+"index.html");
+       assert.equal(await card.locator(".ihx-profile-photo").count(),1,url+" audience card photo");
+       for(const href of await card.locator(".ihx-issues a").evaluateAll(a=>a.map(n=>new URL(n.href).pathname)))await access("."+href+"index.html");
      }
-     const tabs=page.locator("#iha-experience [role=tab]");
-     await tabs.first().waitFor({state:"visible"});
-     assert.equal(await tabs.count(),3);
-     assert.equal(await tabs.locator(".service-visual").count(),0);
-     assert.ok((await tabs.locator(".editorial-description").allTextContents()).every(text=>text.trim()));
-     const accent=await page.locator(".legal360-intro-title em").evaluate(node=>getComputedStyle(node).color);
-     assert.ok(accent&&accent!=="rgba(0, 0, 0, 0)",url+" visible emphasis");
-     const orientation=page.locator(".editorial-choice .editorial-orientation");
-     assert.equal(await orientation.count(),3);
-     assert.equal(new Set(await orientation.allTextContents()).size,3);
-     const destinations=(await orientation.evaluateAll(links=>links.map(link=>link.href))).map(href=>new URL(href));
-     assert.deepEqual(destinations.map(url=>[url.pathname,url.hash]),[
+     const buttons=page.locator(".ihx-profile .ihx-button");
+     assert.equal(await buttons.count(),3);
+     assert.equal(new Set(await buttons.allTextContents()).size,3,url+" distinct profile actions");
+     const fees=(await page.locator(".ihx-profile .ihx-price").evaluateAll(links=>links.map(link=>link.href))).map(href=>new URL(href));
+     assert.deepEqual(fees.map(url=>[url.pathname,url.hash]),[
        ["/"+lang+"/"+price+"/","#guests"],["/"+lang+"/"+price+"/","#hosts"],["/"+lang+"/"+price+"/","#professionals"]
      ]);
-     assert.equal(await page.locator(".housing-platform-names span").count(),4);
-     assert.equal(await page.locator(".housing-platform-strip").count(),1);
-     const visuals=page.locator(".editorial-services .store-tabs");
-     await visuals.scrollIntoViewIfNeeded();
+     const grid=page.locator(".ihx-profile-grid");
+     await grid.scrollIntoViewIfNeeded();
      const bounds=await page.evaluate(()=>{
        const edges=selector=>{
          const {left,right}=document.querySelector(selector).getBoundingClientRect();
          return [Math.round(left),Math.round(right)];
        };
-       return [edges(".iha-nav-layout"),edges(".os-premium-inner"),edges("#iha-experience > .store-wrap"),edges("footer > .foot-in")];
+       return [edges(".iha-nav-layout"),edges("#iha-experience"),edges("footer > .foot-in")];
      });
-     assert.deepEqual(bounds[2],bounds[3],url+" shared editorial and footer grid");
      assert.ok(bounds.every(([left,right])=>left>=-1&&right<=width+1&&right>left),url+" all sections within viewport "+JSON.stringify(bounds));
-     const tops=await visuals.locator(".editorial-choice").evaluateAll(items=>items.map(item=>Math.round(item.getBoundingClientRect().top)));
-     assert.equal(tops[0]===tops[2],width>760);
+     const tops=await cards.evaluateAll(items=>items.map(item=>Math.round(item.getBoundingClientRect().top)));
+     assert.equal(tops[0]===tops[2],width>980,url+" profiles side by side on wide screens");
      if(lang==="es"&&width===1440){
-       await visuals.screenshot({path:"test-artifacts/editorial-services-desktop.png"});
-       const preview=await visuals.screenshot({type:"jpeg",quality:50});
+       await grid.screenshot({path:"test-artifacts/editorial-services-desktop.png"});
+       const preview=await grid.screenshot({type:"jpeg",quality:50});
        console.log("SERVICE_PREVIEW="+preview.toString("base64"));
      }
-     if(lang==="es"&&width===390)await visuals.screenshot({path:"test-artifacts/editorial-services-mobile.png"});
-     await tabs.first().focus();await page.keyboard.press("ArrowRight");
-     assert.equal(await tabs.nth(1).getAttribute("aria-selected"),"true");
-     assert.equal(await page.locator("#iha-experience [role=tabpanel]:visible").count(),1);
-     // Los bloques internos (módulos LEGAL 360, estado de Digital Justice OS) ya no están en la portada.
+     if(lang==="es"&&width===390)await grid.screenshot({path:"test-artifacts/editorial-services-mobile.png"});
+     // Internal blocks (LEGAL 360 modules, Digital Justice OS status) are not on the homepage.
      assert.equal(await page.locator("#iha-experience a[href*='#module-'], #iha-experience a[href*='digital-justice-os']").count(),0);
-     await page.evaluate(()=>{document.activeElement.blur();scrollTo({top:0,behavior:"instant"})});
+     await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));
     }else if(type==="catalog"){
      assert.equal(await page.locator(".store-family").count(),4);
      const links=await page.locator(".store-family a").evaluateAll(a=>a.map(n=>new URL(n.href).pathname));

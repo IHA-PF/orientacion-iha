@@ -38,7 +38,8 @@ try{
    assert.equal(items.length,13,url+" only necessary menu entries");
    const catalogueLinks=await menus.nth(1).locator("a.iha-nav-item").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
    assert.deepEqual(catalogueLinks,["guests","hosts","professionals"].map(id=>want[0]+"#"+id),url+" one canonical catalogue entry per audience");
-   assert.equal(await page.locator(".holo-navigation > a, .holo-navigation > button").count(),4,url+" simplified main navigation");
+   // 13/12/2026: the homepage uses the same header as every other page; the cinematic menu is gone.
+   assert.equal(await page.locator("header .holo-navigation, header .holo-utilities").count(),0,url+" one site-wide navigation");
    assert.ok(items.every(href=>!/#(?:transporte|otros|consumidor|general-library)$/.test(href)),url+" commercial scope");
    assert.equal(await menus.nth(1).locator('a[href="'+want[0]+'"]').count(),1);
    for (const column of await menus.nth(1).locator(".iha-nav-col").all()) {
@@ -53,21 +54,16 @@ try{
    });
    assert.ok(state.scroll<=state.viewport+12,url+" horizontal overflow "+JSON.stringify(state));
    if(width>1279){
-    const holographic=page.locator("header .holo-navigation");
-    await holographic.waitFor({state:"visible"});
+    await page.locator("header .iha-nav-groups").waitFor({state:"visible"});
     assert.equal(state.menuDisplay,"none",url+" desktop menu button should hide");
-    const positions=await page.evaluate(()=>["header .brand","header .holo-navigation","header .iha-nav-right"].map(sel=>document.querySelector(sel).getBoundingClientRect().x));
-    assert.ok(positions[0]<positions[1]&&positions[1]<positions[2],url+" order brand, holographic navigation, actions");
-    const solution=holographic.locator(".holo-nav-solutions");
-    await solution.click();
-    assert.equal(await solution.getAttribute("aria-expanded"),"true",url+" Solutions opens");
+    const positions=await page.evaluate(()=>["header .brand","header .iha-nav-groups","header .iha-nav-right"].map(sel=>document.querySelector(sel).getBoundingClientRect().x));
+    assert.ok(positions[0]<positions[1]&&positions[1]<positions[2],url+" order brand, navigation, actions");
     await menus.nth(1).locator("summary").click();
     await menus.nth(1).locator(".iha-nav-item").first().waitFor({state:"visible"});
     await menus.nth(0).locator("summary").click();
     await page.waitForFunction(()=>!document.querySelectorAll("header .iha-nav-organised > details.iha-nav-menu")[1].open,null,{timeout:3000});
     if(width===1440&&url==="/?lang=es")await page.screenshot({path:"test-artifacts/iha-navigation-desktop.png",fullPage:false});
     await page.keyboard.press("Escape");
-    assert.equal(await solution.getAttribute("aria-expanded"),"false",url+" Escape closes Solutions");
    }else{
     assert.equal(state.navDisplay,"none",url+" mobile navigation closed by default");
     const menu=page.locator("header .iha-nav-mobile-button");

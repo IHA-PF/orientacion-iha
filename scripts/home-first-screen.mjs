@@ -1,49 +1,85 @@
 import assert from "node:assert/strict";
-import {mkdir} from "node:fs/promises";
+import {access, mkdir} from "node:fs/promises";
 import {chromium} from "playwright";
 
+// Homepage in four blocks (13/12/2026): situation form, three profiles, how it works, one closing call.
 const browser=await chromium.launch();
 await mkdir("test-artifacts",{recursive:true});
 try{
  for(const width of [390,820,1100,1440,1887]){
   const page=await browser.newPage({viewport:{width,height:width===1887?628:900},reducedMotion:"reduce"});
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("http://127.0.0.1:8765/?lang=es");
-  await page.locator("body.iha-nav-ready .home-picker").waitFor();
+  await page.locator("body.iha-nav-ready .ihx-hero .ihx-form").waitFor();
   const box=selector=>page.locator(selector).first().boundingBox();
-  const title=await box(".holo-center h1"),panel=await box(".home-picker"),lead=await box(".home-copy .os-premium-lead");
-  assert.ok(title&&panel&&lead,"hero heading, orientation and explanation must remain visible");
-  assert.equal(await page.locator(".holo-research-item").count(),4,"four public technology capabilities");
-  assert.equal(await page.locator(".profile-banner").count(),0,"duplicate service cards must not return");
-  assert.equal(await page.locator(".holo-scenario small").filter({hasText:/%/}).count(),0,"no unvalidated outcome percentages");
-  assert.equal(await page.locator(".legal360-unified").count(),1);
-  assert.equal(await page.locator(".iha-card-photo").count(),3);
-  const photos=page.locator(".editorial-services .iha-card-photo");
+  const title=await box(".ihx-hero h1"),form=await box(".ihx-hero .ihx-form"),lead=await box(".ihx-hero .ihx-lead"),header=await box("body > header");
+  assert.ok(title&&form&&lead,"hero heading, explanation and form must be visible");
+  assert.equal(await page.locator("h1").count(),1,"one headline");
+  assert.equal((await page.locator(".ihx-hero .ihx-form label").textContent()).trim(),"Exponga su situación","formal form label");
+  // The first screen holds the whole form, below the fixed header.
+  const submit=await box(".ihx-hero .ihx-form button");
+  assert.ok(title.y>=header.y+header.height-1,"hero starts below the header");
+  assert.ok(submit.y+submit.height<=page.viewportSize().height,"the form is complete on the first screen");
+  // No concept panels, glyph text or duplicated profile pickers.
+  assert.equal(await page.locator(".holo-scene, .holo-window, .home-picker, .profile-banner, .editorial-choice").count(),0,"former hero and duplicate pickers are gone");
+  assert.ok(!(await page.evaluate(()=>/λヨ|ネΔ|ΞΞ/.test(document.body.innerText))),"decorative glyphs are not page text");
+  // Three profiles: three problems each, one fee line, one button.
+  const profiles=page.locator(".ihx-profile");
+  assert.equal(await profiles.count(),3,"three profiles");
+  for(const profile of await profiles.all()){
+   const issues=profile.locator(".ihx-issues a");
+   assert.equal(await issues.count(),3,"three frequent problems");
+   for(const href of await issues.evaluateAll(a=>a.map(x=>new URL(x.href).pathname)))await access("."+href+"index.html");
+   assert.equal(await profile.locator(".ihx-price").count(),1,"one fee line");
+   assert.equal(await profile.locator(".ihx-button").count(),1,"one button");
+  }
+  const photos=page.locator(".ihx-profile-photo");
   assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-huespedes.webp","/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp"]);
   await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<1000))throw new Error("Housing photo resolution");});
-  console.log("First screen",width,JSON.stringify({title,panel,lead}));
+  // The primary action appears in the form and once more at the end, nowhere else.
+  const primary=(await page.locator("#app a:visible, #app button:visible").allTextContents()).map(t=>t.trim()).filter(t=>t==="Consultar opciones jurídicas");
+  assert.equal(primary.length,2,"primary action: form and closing call only");
+  assert.equal(await page.locator("#como-funciona .ihx-step").count(),3,"three steps");
+  assert.equal(await page.locator("#holo-about .ihx-trust-list li").count(),3,"three commitments");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
+  console.log("First screen",width,JSON.stringify({title,form,submit}));
   if(width===1887){
-   const header=await box(".iha-nav-layout"), content=await box(".os-premium-inner"), footer=await box("footer > .foot-in");
-   const catalogue=await box("#iha-experience > .store-wrap");
-   assert.ok(Math.abs(footer.x-catalogue.x)<1&&Math.abs(footer.width-catalogue.width)<1,"footer and editorial content share the standard grid");
-   assert.ok(header.x>=0&&header.x+header.width<=width+1,"full-bleed cinematic header stays within viewport");
-   assert.ok(title.x>=content.x-1&&title.x+title.width<=content.x+content.width+1,"cinematic title stays within content grid");
-   assert.ok(panel.x>=content.x-1&&panel.x+panel.width<=content.x+content.width+1,"orientation panel stays within content grid");
+   const content=await box("#iha-experience"), nav=await box(".iha-nav-layout");
+   assert.ok(nav.x>=0&&nav.x+nav.width<=width+1,"header stays within viewport");
+   assert.ok(title.x>=content.x-1&&title.x+title.width<=content.x+content.width+1,"title stays within the content grid");
    await page.screenshot({path:"test-artifacts/home-reference-width.png"});
    const preview=await page.screenshot({type:"jpeg",quality:53});
    console.log("HOME_REVIEW="+preview.toString("base64"));
   }
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
-  // Each profile has its own entry; written legal consultation remains a separate link.
-  await page.locator(".home-option").nth(1).click();await page.locator(".home-picker button[type=submit]").click();
+  // Search: the app's own matching runs from the hero form.
+  await page.fill("#os-situation","Me cancelaron la reserva");
+  await page.locator(".ihx-form button").click();
+  await page.locator(".os-matches a").first().waitFor();
+  assert.ok(await page.locator(".os-matches a[href^='#orientar-']").count()>=1,"search proposes matching guides");
+  // Profile buttons.
+  await page.locator(".ihx-profile").nth(1).locator(".ihx-button").click();
   await page.waitForFunction(()=>location.hash==="#anfitrion"&&document.querySelector("#app .opt"));
-  await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .home-picker").waitFor();
-  await page.locator(".home-option").nth(2).click();
-  await page.locator(".home-picker button[type=submit]").click();
-  await page.waitForURL("**/es/servicios-y-precios/#professionals");
-  await page.locator("#price-1:visible").waitFor();
-  await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .home-picker").waitFor();
-  await page.locator(".home-picker-platform").click();
-  await page.waitForURL("**/es/servicios/pregunta-escrita-a-una-abogada/");
+  await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .ihx-hero").waitFor();
+  await page.locator(".ihx-profile").nth(2).locator(".ihx-button").click();
+  await page.waitForURL(u=>u.pathname==="/es/prepare-su-caso/"&&u.searchParams.get("profile")==="professional");
+  await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .ihx-hero").waitFor();
+  await page.locator(".ihx-profile").nth(0).locator(".ihx-price").click();
+  await page.waitForURL("**/es/servicios-y-precios/#guests");
+  await page.locator("#price-0:visible").waitFor();
+  // The closing call returns to the form.
+  await page.goto("http://127.0.0.1:8765/?lang=es");await page.locator("body.iha-nav-ready .ihx-hero").waitFor();
+  await page.locator(".ihx-closing .ihx-button").click();
+  await page.waitForFunction(()=>document.activeElement?.id==="os-situation");
+  assert.deepEqual(errors,[]);
+  await page.close();
+ }
+ // The four languages render their own copy and links.
+ for(const [lang,label,first] of [["en","Set out your situation","/en/my-booking-was-cancelled/"],["fr","Exposez votre situation","/fr/ma-reservation-a-ete-annulee/"],["pt","Exponha sua situação","/pt/cancelaram-a-minha-reserva/"]]){
+  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+  await page.goto("http://127.0.0.1:8765/?lang="+lang);
+  await page.locator("body.iha-nav-ready .ihx-hero .ihx-form").waitFor();
+  assert.equal((await page.locator(".ihx-form label").textContent()).trim(),label,lang+" form label");
+  assert.equal(await page.locator(".ihx-issues a").first().getAttribute("href"),first,lang+" first guide");
   await page.close();
  }
 }finally{await browser.close()}

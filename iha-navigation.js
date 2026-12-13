@@ -180,9 +180,7 @@ function init(){
 
  const sceneStart=start.cloneNode(true);
  sceneStart.className="holo-nav-intake";
- if(location.pathname==="/"){
-   brand.append(wordmark); nav.append(sceneStart); inner.insertBefore(sceneMenu,nav); right.prepend(sceneTools);
- }
+ // 13/12/2026: the homepage uses the same header as every other page; the cinematic menu is no longer inserted.
  const closeSolutions=()=>{
    inner.classList.remove("holo-solutions-open");
    sceneMenu.querySelector("button")?.setAttribute("aria-expanded","false");
