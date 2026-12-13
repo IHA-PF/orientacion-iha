@@ -1892,3 +1892,85 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
 }
 @media(max-width:600px){.iha-code-stream span:not(:first-child):not(:nth-child(5)){display:none}}
 @media print,(forced-colors:active),(prefers-reduced-motion:reduce){.iha-code-stream,.iha-decoder{display:none!important}}
+
+/* ==========================================================================
+   IHA contrast system (13/12/2026)
+   One palette for the whole dark theme, measured against the real rendered
+   background of every text (pixel audit, desktop and mobile).
+   Body text ≥ 9:1, secondary ≥ 7:1, notes ≥ 4.5:1 (WCAG AA/AAA).
+   Placed in iha-coherence so it outranks the legacy light-theme rules.
+   ========================================================================== */
+@layer iha-coherence {
+:root{
+ --c-ink:#eef6ff;          /* titles, primary text      ~17:1 on #06101d */
+ --c-text:#cddbea;         /* body text                 ~13:1 */
+ --c-muted:#a9bed3;        /* notes, captions           ~9:1  */
+ --c-accent:#8ee3ff;       /* links, indexes, prices    ~12:1 */
+ --c-accent-hover:#c4f3ff;
+ --c-surface:#0c1d31;      /* opaque card surface */
+ --c-surface-2:#112840;    /* raised surface, hover */
+ --c-line:rgba(142,227,255,.26);
+ --c-line-strong:rgba(142,227,255,.5);
+ --c-gold:#f6d55c;--c-green:#86e3b4;--c-red:#ff9e9e;
+ --holo-ink:var(--c-ink);--holo-muted:var(--c-text);--holo-accent:var(--c-accent);
+}
+
+/* 1. Light surfaces left by the former light theme become dark cards. */
+html body:is(body,#ihax) :is(
+  .iha-offer-catalog section,.iha-service-step,.iha-service-aside section,
+  .qcard,.qcard .qhead,.qbody .opts .opt,.exopts .ex-col,.exopts .opt,.casechip,
+  .gcol,.notice,.novcard,.alertbox,ul.plans>li.plan,#general-library details>section,
+  .iha-sub-trust,main.w>nav.langs,main.w>nav.langs a
+){
+ background:var(--c-surface)!important;background-image:none!important;color:var(--c-text)!important;
+ border-color:var(--c-line)!important;box-shadow:none!important;
+}
+html body:is(body,#ihax) :is(.qbody .opts .opt,.exopts .opt,.novcard):hover{background:var(--c-surface-2)!important;border-color:var(--c-line-strong)!important}
+html body:is(body,#ihax) :is(main.w>nav.langs){border:0!important;padding-inline:0!important}
+html body:is(body,#ihax) :is(main.w>nav.langs a){border:1px solid var(--c-line)!important;border-radius:999px;padding:6px 14px!important;color:var(--c-accent)!important}
+
+/* Status and dated notes: a calm gold accent instead of a pale lime box. */
+html body:is(body,#ihax) :is(p.status,.psec .status,.pill-paid,main.w>p.note){
+ background:rgba(246,213,92,.09)!important;background-image:none!important;color:var(--c-ink)!important;
+ border:1px solid rgba(246,213,92,.42)!important;border-left-width:4px!important;box-shadow:none!important;
+}
+html body:is(body,#ihax) :is(p.status,.psec .status) b{color:var(--c-gold)!important}
+html body:is(body,#ihax) .pill-paid{border-left-width:1px!important;color:#f8e7a6!important}
+
+/* 2. Text colours inside those cards and everywhere a legacy dark colour survived. */
+html body:is(body,#ihax) :is(.iha-offer-catalog,.iha-service-step,.iha-service-aside,.qcard,.gcol,.notice,.novcard,.alertbox,.plans,#general-library,.iha-sub-trust,.iha-service-faq) :is(h2,h3,h4,strong,b,summary,label,legend){color:var(--c-ink)!important}
+html body:is(body,#ihax) :is(.iha-offer-catalog,.iha-service-step,.iha-service-aside,.qcard,.gcol,.notice,.novcard,.alertbox,.plans,#general-library,.iha-sub-trust,.iha-service-faq) :is(p,li,dd,dt,td,span:not(.tag):not([class*="pill"]),small,em){color:var(--c-text)!important}
+html body:is(body,#ihax) :is(.opt-l,.iha-mini-feature strong,.iha-service-step strong,.iha-nav-item-title,.plan .amt b,p.org b,.foot-co b,.foot-co small,.ladder .tag,ul>li>b,details>summary){color:var(--c-ink)!important}
+html body:is(body,#ihax) :is(.opt-s,.chip-gl,.iha-nav-item-desc,.fine,.stepn,.gcol-n,.plan .amt span,.qfoot,p.upd,.upd,.housing-scope-note,.crumb,.iha-sub-trust small){color:var(--c-muted)!important}
+html body:is(body,#ihax) :is(.iha-service-eyebrow,.iha-service-step-index,.iha-sub-steps article>span,.toprow button.link,.nc-go,.topic,section>p>b,.price-row>strong){color:var(--c-accent)!important}
+html body:is(body,#ihax) :is(.toprow button.link,.nc-go):hover{color:var(--c-accent-hover)!important}
+
+/* 3. Tags: tinted chips that keep their meaning by hue, all ≥ 8:1. */
+html body:is(body,#ihax) .tag{background:rgba(142,227,255,.1)!important;border:1px solid rgba(142,227,255,.4)!important;color:#cdeeff!important}
+html body:is(body,#ihax) .tag.s-teal{background:rgba(94,230,205,.12)!important;border-color:rgba(94,230,205,.45)!important;color:#a5f0e2!important}
+html body:is(body,#ihax) .tag.s-blue{background:rgba(120,176,255,.13)!important;border-color:rgba(120,176,255,.48)!important;color:#c2dbff!important}
+html body:is(body,#ihax) .tag.s-green{background:rgba(120,224,150,.12)!important;border-color:rgba(120,224,150,.45)!important;color:#b6f0c6!important}
+html body:is(body,#ihax) .tag.s-orange{background:rgba(255,176,104,.12)!important;border-color:rgba(255,176,104,.45)!important;color:#ffd3ad!important}
+html body:is(body,#ihax) .tag.s-plum{background:rgba(214,150,255,.13)!important;border-color:rgba(214,150,255,.45)!important;color:#ead0ff!important}
+html body:is(body,#ihax) .tag.s-indigo{background:rgba(160,162,255,.14)!important;border-color:rgba(160,162,255,.48)!important;color:#d4d5ff!important}
+html body:is(body,#ihax) .tag.free{background:rgba(134,227,180,.12)!important;border-color:rgba(134,227,180,.5)!important;color:#b9f2d4!important}
+html body:is(body,#ihax) .tag.paid{background:rgba(246,213,92,.1)!important;border-color:rgba(246,213,92,.5)!important;color:#f8e7a6!important}
+
+/* 4. WhatsApp: white on a deeper green (6.4:1). */
+html body:is(body,#ihax) .iha-wa{background:#0b6b3a!important;color:#fff!important}
+html body:is(body,#ihax) .iha-wa:hover{background:#09592f!important}
+html body:is(body,#ihax) .iha-wa :is(span,.iha-wa-text){color:#fff!important}
+
+/* 5. The translucent header darkens whatever passes behind it, so its labels stay ≥ 7:1 even over photos. */
+html body:is(body,#ihax)>header{-webkit-backdrop-filter:blur(16px) saturate(120%) brightness(.45)!important;backdrop-filter:blur(16px) saturate(120%) brightness(.45)!important}
+
+/* 6. Unavailable actions (before consent) stay legible: no fading, a dashed outline says "not yet". */
+html body:is(body,#ihax) .btn[aria-disabled=true]{opacity:1!important;background:transparent!important;background-image:none!important;border:1px dashed var(--c-line-strong)!important;color:var(--c-muted)!important;box-shadow:none!important}
+html body:is(body,#ihax) .btn[aria-disabled=true] :is(span,svg){color:var(--c-muted)!important}
+
+/* 7. The IHA mark is drawn in near-black; on the dark header it is shown light (was 1.1:1). */
+html body:is(body,#ihax) header .iha-brand-symbol{filter:invert(1) brightness(1.04)!important}
+
+/* 8. Primary actions keep dark text on light cyan (13:1); never inherit the link colour. */
+html body:is(body,#ihax) :is(.os-simple-cta,.ihx-button-primary){--holo-accent:#04111f;color:#04111f!important}
+}
