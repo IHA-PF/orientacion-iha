@@ -1,24 +1,29 @@
 /* The first layer owns important font-family declarations across legacy templates. */
 @layer iha-typography;
 @font-face {
-  font-family:"Orbitron"; src:url("/fonts/orbitron-variable.ttf") format("truetype");
+  font-family:"Orbitron"; src:url("/fonts/orbitron-variable.woff2") format("woff2"),url("/fonts/orbitron-variable.ttf") format("truetype");
   font-style:normal; font-weight:400 900; font-display:swap;
 }
 @font-face {
-  font-family:"Chakra Petch"; src:url("/fonts/chakra-regular.ttf") format("truetype");
+  font-family:"Chakra Petch"; src:url("/fonts/chakra-regular.woff2") format("woff2"),url("/fonts/chakra-regular.ttf") format("truetype");
   font-style:normal; font-weight:400 500; font-display:swap;
 }
 @font-face {
-  font-family:"Chakra Petch"; src:url("/fonts/chakra-bold.ttf") format("truetype");
+  font-family:"Chakra Petch"; src:url("/fonts/chakra-bold.woff2") format("woff2"),url("/fonts/chakra-bold.ttf") format("truetype");
   font-style:normal; font-weight:600 900; font-display:swap;
 }
 @layer iha-typography {
-  html body,html body :where(*:not(svg,svg *,pre,code,kbd,samp,.iha-decoder,.iha-code-stream span)),
+  html body,html body :where(*:not(svg,svg *,pre,code,kbd,samp)),
   html body .iha-nav-login::after {
     font-family:"Chakra Petch",system-ui,sans-serif!important;
   }
-  html body :is(h1,h2,h3,h4,h5,h6,.holo-brand,.holo-wordmark strong,.holo-window-title strong),
+  /* Headings: a sober, legible sans (13/12/2026). Orbitron stays for the wordmark only. */
+  html body :is(h1,h2,h3,h4,h5,h6,.holo-window-title strong),
   html body :is(h1,h2,h3,h4,h5,h6) :is(span,em,strong,a,b) {
+    font-family:"IHA Public Sans","Chakra Petch",system-ui,sans-serif!important;
+    letter-spacing:-.005em!important;
+  }
+  html body :is(.holo-brand,.holo-wordmark strong) {
     font-family:"Orbitron","Chakra Petch",system-ui,sans-serif!important;
   }
   html body :is(h1,h2,h3,h4,h5,h6) { overflow-wrap:break-word }
@@ -1836,62 +1841,14 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
   }
   @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
     html[data-iha-feedback] body .iha-optical-hover {
-      translate:0 -2px; rotate:-.35deg;
-      transition:translate .18s ease-out,rotate .18s ease-out,box-shadow .18s ease-out;
-      box-shadow:inset 0 0 12px #8feaff28,0 0 16px #65d7ff55,3px 3px 12px #a879ff30!important;
+      translate:0 -1px;
+      transition:translate .15s ease-out;
     }
   }
-  html body .iha-sound-switch {
-    margin:12px 16px; padding:8px 14px; border-radius:99px; background:#0b2138;
-    color:#e7faff; border:1px solid #88dcff80; font:inherit; cursor:pointer;
-  }
-  .iha-sound-switch::before { content:"♪"; margin-inline-end:.5em }
-  .iha-sound-switch[aria-pressed=false]::before { text-decoration:line-through; opacity:.55 }
   @media(prefers-reduced-transparency:reduce) {
     html[data-iha-feedback] body { --holo-glass:#13273d }
   }
 }
-
-@media screen and (prefers-reduced-motion:no-preference) {
-  ::highlight(iha-typing-pending) { color:transparent; text-shadow:none; text-decoration-color:transparent }
-}
-
-.iha-cursor-glint,.iha-contact-ring {
-  position:fixed; pointer-events:none; z-index:2147483646; border-radius:50%;
-}
-.iha-cursor-glint {
-  left:0; top:0; width:148px; height:148px;
-  background:radial-gradient(circle,#bdfbff36 0%,#68ceff20 30%,#a783fd0c 57%,transparent 72%);
-}
-.iha-contact-ring {
-  width:48px; height:48px; border:1px solid #9af6ff;
-  box-shadow:0 0 9px #60d4ff99,inset 0 0 8px #b295ff66;
-}
-@media print,(prefers-reduced-motion:reduce),(forced-colors:active) {
-  .iha-cursor-glint,.iha-contact-ring {display:none!important}
-}
-
-/* The decoding symbols are decorative. The underlying heading stays selectable. */
-.iha-code-stream,.iha-decoder {
-  position:fixed; pointer-events:none; user-select:none; overflow:hidden;
-}
-.iha-code-stream { inset:0; z-index:6; contain:strict }
-.iha-code-stream span {
-  position:absolute; top:0; left:var(--track); writing-mode:vertical-rl;
-  font:500 12px/1.15 monospace; letter-spacing:.35em; color:#76f4df;
-  text-shadow:0 0 5px #52c9eb;
-  mask-image:linear-gradient(transparent,#000 76%);
-  animation:iha-code-fall 5s linear var(--delay) both;
-}
-.iha-code-stream span::before { content:attr(data-g) }
-.iha-decoder { left:0; top:0; z-index:7; line-height:1; font-family:monospace; color:#aaffdf; text-shadow:0 0 7px #2fffc6 }
-@keyframes iha-code-fall {
-  0% { transform:translateY(-95%); opacity:0 }
-  20%,70% { opacity:.38 }
-  100% { transform:translateY(95vh); opacity:0 }
-}
-@media(max-width:600px){.iha-code-stream span:not(:first-child):not(:nth-child(5)){display:none}}
-@media print,(forced-colors:active),(prefers-reduced-motion:reduce){.iha-code-stream,.iha-decoder{display:none!important}}
 
 /* ==========================================================================
    IHA contrast system (13/12/2026)
