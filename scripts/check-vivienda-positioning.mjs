@@ -4,9 +4,9 @@ const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const langs=["es","en","fr","pt"];
 for(const l of langs){
  const s=read(l+"/index.html");
- assert.equal((s.match(/id="general-library"/g)||[]).length,1);
+ assert.ok(!s.includes("general-library"));
  assert.equal((s.match(/id="housing-rentals"/g)||[]).length,1);
- assert.match(s,/<section id="general-library">[\s\S]*?<details>/);
+ assert.match(s,/<section id="other-platforms">/);
 }
 const n=JSON.parse(read("iha-navigation.js").match(/const MENUS=(\{[^\n]+\});/)[1]);
 for(const l of langs){
@@ -19,7 +19,7 @@ const intake=read("iha-intake.js");
 for(const f of ["intake-profile","intake-platform","intake-issue"])assert.ok(intake.includes(f));
 assert.match(intake,/for \(const field of fields\)/);
 assert.ok(!/\bfetch\s*\(|localStorage|sessionStorage/.test(intake));
-console.log("Housing navigation, retained guide library and explicit-send intake: static checks passed");
+console.log("Housing navigation, adviser contact for other platforms and explicit-send intake: static checks passed");
 
 const catalogues={es:"servicios-y-precios",en:"services-and-prices",fr:"services-et-prix",pt:"servicos-e-precos"};
 for(const [lang,path] of Object.entries(catalogues)){
@@ -34,7 +34,7 @@ for(const [lang,path] of Object.entries(catalogues)){
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
-assert.ok(read("index.html").includes("iha-navigation.js?v=20261207-glass-scene"));
+assert.ok(read("index.html").includes("iha-navigation.js?v=20261229-alcance"));
 
 const publicHome=read("index.html");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
@@ -57,7 +57,7 @@ for(const lang of langs){const cat=read(lang+"/"+catalogues[lang]+"/index.html")
 
 const additionalGuideKeys=["r-larga","a-quiero-cancelar","h-comprar","h-registros","h-pot","h-lista","h-rnt","h-impuestos","h-finca","h-huesped","h-ph"];
 for(const lang of langs){
- const hub=read(lang+"/index.html"),archive=hub.indexOf('<section id="general-library">');
+ const hub=read(lang+"/index.html"),archive=hub.indexOf('<section id="other-platforms">');
  assert.ok(archive>0);
  for(const key of [...guideKeys,...additionalGuideKeys]){
   const path=routeMap.caso[lang][key],s=read(path.slice(1)+"index.html");
@@ -68,14 +68,12 @@ for(const lang of langs){
  }
  for(const key of ["a-paquete","p-marketplace"]){
   const href='href="'+routeMap.caso[lang][key].slice(4)+'"';
-  assert.ok(!hub.slice(0,archive).includes(href)&&hub.slice(archive).includes(href),lang+" archival topics");
+  assert.ok(!hub.slice(0,archive).includes(href)&&hub.slice(archive).includes(href),lang+" other platforms go to an adviser");
  }
  const ev=read(routeMap.pruebas[lang].slice(1)+"index.html");
- const reference=ev.match(/<details class="evidence-reference">[\s\S]*?<\/details>/)?.[0]||"";
- assert.equal((reference.match(/<h3>/g)||[]).length,4,lang+" archived evidence sections");
- assert.ok(!/<details class="evidence-reference"[^>]*open/.test(ev));
+ assert.ok(!ev.includes("evidence-reference"),lang+" evidence guide covers housing only");
 }
-console.log("92 housing guide titles synchronized; four evidence guides retain archival information");
+console.log("92 housing guide titles synchronized; no guidance on other sectors");
 
 const finalNav=JSON.parse(read("iha-navigation.js").match(/const MENUS=(\{[^\n]+\});/)[1]);
 for(const lang of langs){

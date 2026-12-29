@@ -11,10 +11,8 @@ try {
    const page=await browser.newPage({viewport:{width,height:900}});
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"/"+lang+"/");
-   await page.locator("#general-library details").waitFor({state:"visible"});
-   assert.equal(await page.locator("#general-library details").getAttribute("open"),null);
-   await page.locator("#general-library summary").click();
-   assert.ok(await page.locator("#general-library details a").count()>5);
+   await page.locator("#other-platforms a").waitFor({state:"visible"});
+   assert.equal(await page.locator("#general-library").count(),0);
    assert.equal(await page.locator("#housing-rentals").count(),1);
    await page.goto(base+"/"+lang+"/"+slug+"/?situation=hebergement&profile=professional");
    await page.locator("#iha-intake").waitFor({state:"visible"});

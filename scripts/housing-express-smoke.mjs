@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import {chromium} from "playwright";
 const base="http://127.0.0.1:8765";
 const configs={
- es:["via-express-cancelaciones-y-urgencias","mi-vuelo-se-retraso","Plataformas de alojamiento","Anfitriones y propietarios"],
- en:["express-cancellations-and-emergencies","my-flight-was-delayed","Accommodation platforms","Hosts and property owners"],
- fr:["voie-express-annulations-et-urgences","mon-vol-a-ete-retarde","Plateformes d’hébergement","Hôtes et propriétaires"],
- pt:["via-expressa-cancelamentos-e-urgencias","meu-voo-atrasou","Plataformas de hospedagem","Anfitriões e proprietários"]
+ es:["via-express-cancelaciones-y-urgencias","otras-plataformas-digitales","Plataformas de alojamiento","Anfitriones y propietarios"],
+ en:["express-cancellations-and-emergencies","other-digital-platforms","Accommodation platforms","Hosts and property owners"],
+ fr:["voie-express-annulations-et-urgences","autres-plateformes-numeriques","Plateformes d’hébergement","Hôtes et propriétaires"],
+ pt:["via-expressa-cancelamentos-e-urgencias","outras-plataformas-digitais","Plataformas de hospedagem","Anfitriões e proprietários"]
 };
 const browser=await chromium.launch();
 try{
