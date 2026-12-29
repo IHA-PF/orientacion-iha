@@ -24,3 +24,10 @@ body{background:linear-gradient(155deg,#fff,#eef5ed)!important;color:#123c30!imp
 @media(max-width:820px){#app>.hero{background-image:linear-gradient(90deg,rgba(234,246,237,.98),rgba(234,246,237,.82)),url('../assets/iha-premium-host.svg')!important;background-size:cover,auto 100%!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:550px){.wrap{padding:0 12px!important}.bar{gap:6px;min-height:65px!important}.bar .brand b{font-size:15px!important}#app>.hero{min-height:0;padding:27px 20px!important;border-radius:19px}#app>.hero h1{font-size:36px!important}#app>.hero .btn{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.card,.act,.blk{padding:15px!important;border-radius:15px!important}.sec{padding:19px 5px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* 29/12/2026: vistas de zona y de actividad sobre fondo oscuro. El tema oscuro solo cubría la portada (.hero). */
+html body .wrap #app .card b{color:#eef6ff!important}
+html body .wrap #app .card p{color:#d5e3f1!important}
+html body .wrap #app .chg{color:#fff!important}
+html body:has(#app>:is(.hero,.zone,.top)) .wrap>header.bar{background:#08142b!important;border-bottom:1px solid #8ee3ff59!important}
+html body:has(#app>:is(.hero,.zone,.top)) .wrap>header.bar .brand :is(b,small,span){color:#eef6ff!important}
+html body:has(#app>:is(.hero,.zone,.top)) .wrap>header.bar .lsel{color:#eef6ff!important;background:#12284a!important;border-color:#8ee3ff73!important}
