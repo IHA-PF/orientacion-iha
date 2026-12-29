@@ -261,7 +261,7 @@ function init(){
  const syncHome=()=>{const atHome=location.pathname==="/"&&(!location.hash||location.hash==="#"||location.hash==="#inicio");home.hidden=atHome;inner.classList.toggle("iha-nav-has-home",!atHome)};
  syncHome();window.addEventListener("hashchange",syncHome);
  // Botón de WhatsApp siempre visible, salvo en el formulario de envío (ya tiene su propio botón).
- const WA="573013832196";
+ const WA="573143141956";
  const isIntake=Object.values(prepSlug).some(slug=>location.pathname.includes("/"+slug+"/"))||location.hash==="#prepare-su-caso";
  const wa=lnk("", "https://wa.me/"+WA+"?text="+encodeURIComponent(t.waText),"iha-wa");
  wa.target="_blank";wa.rel="noopener";wa.setAttribute("aria-label",t.waLabel);
@@ -273,7 +273,7 @@ function init(){
  // Horario de atención en el pie de página, junto al correo de contacto.
  const footer=document.querySelector("body > footer")||document.querySelector("footer");
  const hours=create("p","iha-hours");
- const fillHours=tt=>{hours.replaceChildren(document.createTextNode(tt.hours));const w=lnk("+57 301 383 2196","https://wa.me/"+WA);w.rel="noopener";w.target="_blank";hours.append(w)};
+ const fillHours=tt=>{hours.replaceChildren(document.createTextNode(tt.hours));const w=lnk("+57 314 314 1956","https://wa.me/"+WA);w.rel="noopener";w.target="_blank";hours.append(w)};
  fillHours(t);
  if(footer&&!footer.querySelector(".iha-hours")){
    const mail=footer.querySelector('a[href^="mailto:contacto@"],#foot-mail');

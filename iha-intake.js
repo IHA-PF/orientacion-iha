@@ -85,7 +85,7 @@
     sections.push(["IHA-INTAKE-V1",["es","en","fr","pt"].includes(lang)?lang:"es",role,p,i,n].join("|"));
     const message = sections.join("\n\n");
     preview.textContent = message;
-    whatsapp.href = "https://wa.me/573013832196?text=" + encodeURIComponent(message);
+    whatsapp.href = "https://wa.me/573143141956?text=" + encodeURIComponent(message);
     mail.href = "mailto:contacto@ihasolucioneslegales.com.co?subject=" + encodeURIComponent(subject)
       + "&body=" + encodeURIComponent(message.replace(/\n/g, "\r\n"));
     draft.hidden = false;
