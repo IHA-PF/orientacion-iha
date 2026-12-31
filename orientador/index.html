@@ -76,6 +76,12 @@ button{font:inherit;cursor:pointer}
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="iha-orientador-premium.css?v=20261231-avisos">
+<link rel="stylesheet" id="iha-brand-theme" href="/iha-guesty-theme.css">
+<link rel="stylesheet" href="/iha-store.css">
+<link rel="stylesheet" href="/iha-navigation.css">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/chakra-regular.woff2" crossorigin>
+<style>html:not([data-iha-lista]) body{visibility:hidden;animation:iha-ver 0s 3s forwards}@keyframes iha-ver{to{visibility:visible}}</style>
+<noscript><style>html:not([data-iha-lista]) body{visibility:visible}</style></noscript>
 </head>
 <body>
 <div class="wrap">
@@ -404,6 +410,7 @@ document.getElementById("lsel").addEventListener("change",e=>{
 });
 render();
 </script>
-<script src="/iha-brand-system.js?v=20261128-grid" defer></script>
+<script src="/iha-brand-system.js" defer></script>
+<script src="/iha-navigation.js" defer></script>
 </body>
 </html>

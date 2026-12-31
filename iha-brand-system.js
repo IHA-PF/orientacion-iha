@@ -12,7 +12,7 @@
  const path=(f)=>new URL(f,base).href;
  const cssUrl=path("iha-guesty-theme.css?v=20261213-sobre");
  const existing=document.getElementById("iha-brand-theme")||document.querySelector('link[href*="iha-guesty-theme.css"]');
- if(existing){existing.id="iha-brand-theme";if(existing.href!==cssUrl)existing.href=cssUrl;}
+ if(existing)existing.id="iha-brand-theme";
  else {const css=document.createElement("link");css.rel="stylesheet";css.id="iha-brand-theme";css.href=cssUrl;document.head.append(css);}
  if (!document.querySelector('link[href*="iha-store.css"]')) {
    const storeStyles=document.createElement("link");storeStyles.rel="stylesheet";storeStyles.href=path("iha-store.css");document.head.append(storeStyles);
@@ -48,8 +48,7 @@
  // Load the new site-wide navigation on all legal guides, landing pages and tools.
  const navCss=path("iha-navigation.css?v=20261207-housing-only");
  const navStylesheet=document.querySelector('link[href*="iha-navigation.css"]');
- if(navStylesheet){if(navStylesheet.href!==navCss)navStylesheet.href=navCss;}
- else {
+ if(!navStylesheet){
    const l=document.createElement("link");l.rel="stylesheet";l.href=navCss;document.head.append(l);
  }
  if(!document.querySelector('script[src*="iha-navigation.js"]')){

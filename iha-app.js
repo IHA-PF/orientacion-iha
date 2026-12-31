@@ -6882,6 +6882,17 @@
       .slice(0, 3)
       .map((f2) => f2[1]);
   }
+  // En el teléfono las tarjetas van sin foto: el navegador tampoco la descarga.
+  function foto(nombre) {
+    const marco = X("picture", { class: "ihx-foto" }),
+      base = "/assets/" + nombre;
+    marco.append(
+      X("source", { media: "(max-width: 700px)", srcset: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" }),
+      X("source", { type: "image/webp", srcset: base + "-720.webp 720w, " + base + ".webp 1200w", sizes: "(min-width: 981px) 380px, 220px" }),
+      X("img", { class: "ihx-profile-photo", src: base + ".webp", alt: "", width: "1200", height: "650", loading: "lazy", decoding: "async" }),
+    );
+    return marco;
+  }
   function portada() {
     const T2 = a.inicio,
       base = "/" + L + "/",
@@ -6961,18 +6972,7 @@
         X("a", { class: "ihx-price", href: catalogo + anclas[n2] }, p2.price),
         X("a", { class: "ihx-button", href: destinos[n2] }, p2.action),
       );
-      ficha.append(
-        X("img", {
-          class: "ihx-profile-photo",
-          src: "/assets/" + fotos[n2] + ".webp",
-          alt: "",
-          width: "1200",
-          height: "650",
-          loading: "lazy",
-          decoding: "async",
-        }),
-        dentro,
-      );
+      ficha.append(foto(fotos[n2]), dentro);
       rejilla.append(ficha);
     });
     perfiles.append(X("h2", { class: "ihx-h2", id: "ihx-profiles-title" }, Q(T2.profilesTitle)), rejilla);
@@ -7024,5 +7024,4 @@
     Za(true),
     Z.childElementCount || Ae());
 
-  document.documentElement.classList.remove("iha-espera");
 })();
