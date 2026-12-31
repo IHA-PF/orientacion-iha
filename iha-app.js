@@ -1595,7 +1595,6 @@
       guia: { es: "Buscar en la guía completa" },
       catalogo: { es: "servicios-y-precios" },
       preparar: { es: "prepare-su-caso" },
-      rnt: { es: "Renovación del RNT: hasta el 31 de marzo. {q}." },
     },
   };
   a.ofFmt = (e2, a2) => {
@@ -6863,7 +6862,7 @@
         lista.append(li);
       });
       dentro.append(X("h3", { id: "ihx-profile-" + n2 }, p2.name), nota("ihx-profile-text", p2.text), lista);
-      if (1 === n2 && temporadaRnt()) dentro.append(nota("ihx-date", Q(T2.rnt).replace("{q}", Ua())));
+      if (1 === n2 && temporadaRnt()) dentro.append(nota("ihx-date", Ua()));
       dentro.append(
         X("a", { class: "ihx-price", href: catalogo + anclas[n2] }, p2.price),
         X("a", { class: "ihx-button", href: destinos[n2] }, p2.action),

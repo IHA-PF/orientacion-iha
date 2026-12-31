@@ -1010,7 +1010,6 @@ Object.assign(window.IHA_LEGAL_TR.fr, {
 "Renovación del RNT: queda un día (hasta mañana, 31 de marzo).": "Renouvellement du RNT : il reste un jour (jusqu’à demain, 31 mars).",
 "Renovación del RNT: hoy, 31 de marzo, es el último día.": "Renouvellement du RNT : aujourd’hui, 31 mars, est le dernier jour.",
 "Renovación del RNT: del 1 de enero al 31 de marzo.": "Renouvellement du RNT : du 1er janvier au 31 mars.",
-"Renovación del RNT: hasta el 31 de marzo. {q}.": "Renouvellement du RNT : jusqu’au 31 mars. {q}.",
 "Renovación del RNT: quedan {n} días (hasta el 31 de marzo).": "Renouvellement du RNT : il reste {n} jours (jusqu’au 31 mars).",
 "Renovar el RNT (1 de enero a 31 de marzo) y declarar el FONTUR cada trimestre son obligatorios: sin renovación, el RNT se suspende el 1 de abril.": "Renouveler le RNT (1er janvier au 31 mars) et déclarer le FONTUR chaque trimestre sont obligatoires : sans renouvellement, le RNT est suspendu le 1er avril.",
 "Renta: en 2027, en las fechas del calendario de la DIAN según los últimos dígitos de su NIT.": "Impôt sur le revenu : en 2027, aux dates du calendrier de la DIAN selon les derniers chiffres de votre NIT.",

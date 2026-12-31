@@ -84,4 +84,14 @@ try{
   assert.equal(await page.locator(".ihx-issues a").first().getAttribute("href"),first,lang+" first guide");
   await page.close();
  }
+ // Aviso del RNT: solo de enero a marzo, una vez y con los días que quedan.
+ for(const lang of ["es","en","fr","pt"])for(const [day,shown] of [["2027-01-01",/\b89\b/],["2027-03-31",/31/],["2027-04-01",null]]){
+  const context=await browser.newContext({viewport:{width:1280,height:900},timezoneId:"America/Bogota",reducedMotion:"reduce"}),page=await context.newPage();
+  await page.clock.install({time:new Date(day+"T09:00:00-05:00")});
+  await page.goto("http://127.0.0.1:8765/?lang="+lang);await page.locator(".ihx-hero .ihx-form").waitFor();
+  const notes=await page.locator(".ihx-date").allTextContents();
+  assert.equal(notes.length,shown?1:0,lang+" "+day+": avisos del RNT");
+  if(shown){assert.match(notes[0],shown,lang+" "+day);assert.ok(notes[0].split("RNT").length===2&&!notes[0].includes(".."),lang+" "+day+": el aviso se repite: "+notes[0]);}
+  await context.close();
+ }
 }finally{await browser.close()}
