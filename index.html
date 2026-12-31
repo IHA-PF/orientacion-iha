@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7fuDrXe+tsKv2Dd+A9dFTDm+RLBW36yt/PgVoRkukR0=' 'sha256-MsFk3ysgfQ760XhEWqYmb13pOzKnnpNgPckaNeJX4VY=' 'sha256-jjcBFw1tmRqAhaCfJm0EjvOn++Y+fkmdKM71PcQxWiE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://iha-orientacion.goatcounter.com; font-src 'self'; connect-src https://iha-orientacion.goatcounter.com https://judbxagshsrgwkewvtkp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7fuDrXe+tsKv2Dd+A9dFTDm+RLBW36yt/PgVoRkukR0=' 'sha256-ux032cc/Gy6kPZHClaWY8/+dqkV+VSCvS0y2rCafwv4=' 'sha256-jjcBFw1tmRqAhaCfJm0EjvOn++Y+fkmdKM71PcQxWiE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://iha-orientacion.goatcounter.com; font-src 'self'; connect-src https://iha-orientacion.goatcounter.com https://judbxagshsrgwkewvtkp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <script src="/iha-routes.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,7 +31,7 @@ window.goatcounter = {no_onload: true};
   var view = function(){ var h = location.hash.slice(1).split("--")[0]; try { h = decodeURIComponent(h); } catch (e) {} h = h || "inicio"; if (!/^[a-z0-9-]{1,60}$/.test(h)) h = "otra-ruta"; return location.pathname + "#" + h; };
   var send = function(){ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: view()}); };
   window.addEventListener("hashchange", send);
-  var s = document.createElement("script"); s.async = true; s.src = "count.js?v=20261129-public";
+  var s = document.createElement("script"); s.async = true; s.src = "count.js";
   s.setAttribute("data-goatcounter", "https://iha-orientacion.goatcounter.com/count");
   s.onload = function(){ send(); if (code) window.goatcounter.count({path: "origen/" + code, title: "origen/" + code, event: true}); };
   document.head.appendChild(s);
@@ -70,7 +70,7 @@ window.IHA_TR_LAZY = true;
 <header class="bar">
   <div class="in bar-in">
     <button class="brand" type="button" id="brand" data-aria="brandAria">
-      <img class="iha-brand-symbol" src="assets/iha-mark.svg?v=20261127-arc" width="41" height="41" alt="" decoding="async">
+      <img class="iha-brand-symbol" src="assets/iha-mark.svg" width="41" height="41" alt="" decoding="async">
       <span class="os-wordmark" aria-hidden="true">IHA</span>
       <span class="brand-t"><b>Soluciones Legales</b><span data-t="brandSub">Asesoría legal en vivienda turística y plataformas · Medellín</span></span>
     </button>

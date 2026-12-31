@@ -589,3 +589,11 @@ body:not(.iha-nav-ready) header .brand>b{font-family:"Public Sans",system-ui,san
 }
 /* En la ficha de resultado, la barra inferior ya lleva a WhatsApp: el botón flotante taparía «Copiar». */
 body:has(#app .cta-bar) a.iha-wa{display:none!important}
+
+/* Mientras el menú se prepara, la cabecera de la portada ya tiene su alto final: la página no se mueve al aparecer. */
+@media (scripting:enabled){
+ body:not(.iha-nav-ready)>header.bar{box-sizing:border-box;height:71px;overflow:hidden;animation:iha-cabecera-libre 0s 6s forwards}
+}
+@media (scripting:enabled) and (min-width:1250px){body:not(.iha-nav-ready)>header.bar{height:89px}}
+@media (scripting:enabled) and (min-width:1280px){body:not(.iha-nav-ready)>header.bar{height:73px}}
+@keyframes iha-cabecera-libre{to{height:auto;overflow:visible}}

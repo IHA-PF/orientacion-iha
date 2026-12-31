@@ -9,6 +9,7 @@ const CONTENIDO = [
   ["node", "scripts/check-vivienda-positioning.mjs", "alcance: solo vivienda y alojamiento"],
   ["node", "scripts/check-app-texts.mjs", "traducciones, normas y fuentes de la aplicación"],
   ["node", "scripts/indice-guia.mjs", "índice del buscador de la guía", "--revisar"],
+  ["node", "scripts/cuestionarios.mjs", "cuestionarios que lee el portal", "--revisar"],
   ["node", "scripts/iha-brand-coverage.mjs", "marca y estadísticas en todas las páginas"],
 ];
 const NAVEGADOR = [

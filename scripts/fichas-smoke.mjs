@@ -10,6 +10,7 @@ const navegador = await chromium.launch({ headless: true });
 const mapa = JSON.parse(readFileSync("iha-routes.js", "utf8").match(/var M=(.+);/)[1]).caso.es;
 const casos = Object.keys(mapa).filter((id) => !mapa[id].includes("otras-plataformas"));
 assert.equal(casos.length, 23, "temas de vivienda y alojamiento");
+const cuestionarios = JSON.parse(readFileSync("cuestionarios-v1.json", "utf8"));
 const muestra = ["a-cancelacion", "a-cobros", "h-pot", "h-ph", "p-cuenta", "r-desalojo"];
 const vistas = ["", "consumidor", "alojamiento", "anfitrion", "plataforma", "express", "express-a-cancelacion", "express-h-huesped", "novedades", "como-trabajamos", "anfitrion-en-regla", "semaforo-legal", "carta-de-reclamo", "terminos", "privacidad"];
 
@@ -94,6 +95,13 @@ try {
       const mensaje = new URL(await p.locator("#send a.wa").getAttribute("href")).searchParams.get("text");
       assert.ok(mensaje.includes(folio) && mensaje.split("\n• ").length >= 3, donde + ": mensaje con folio y respuestas");
       assert.ok(!/undefined|\[object|\{[a-z]\}/.test(mensaje), donde + ": mensaje sin huecos");
+      // La última línea lleva las respuestas en clave para el portal: solo opciones de la lista.
+      const [marca, lengua1, flujo, color, claves] = mensaje.trim().split("\n").at(-1).split("|");
+      assert.deepEqual([marca, lengua1, ["red", "orange", "green"].includes(color)], ["IHA-FICHA-V1", lengua, true], donde + ": línea para el portal");
+      for (const [pregunta, respuesta] of claves.split(",").map((x) => x.split("="))) {
+        const opciones = cuestionarios.flujos[flujo].preguntas[pregunta]?.o;
+        assert.ok(opciones === "situaciones" ? respuesta in cuestionarios.situaciones : respuesta in opciones, `${donde}: ${pregunta}=${respuesta} está en cuestionarios-v1.json`);
+      }
       assert.equal(await p.locator("#send a.wa").getAttribute("aria-disabled"), "true", donde + ": nada se envía sin autorización");
     }
     assert.deepEqual(errores, [], lengua + ": errores en la página");

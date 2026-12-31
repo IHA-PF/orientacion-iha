@@ -4,7 +4,6 @@
    tienen página propia (vea iha-routes.js) y no se repiten en este archivo. */
 (() => {
   "use strict";
-  // <stdin>
   var a = {
     brandSub: { es: "Asesoría legal en vivienda turística y plataformas · Medellín" },
     t2: { es: "Especializados en protección al consumidor y plataformas digitales." },
@@ -5347,7 +5346,11 @@
           }
           return (s3.push(Q(a.waRes) + ": " + Q(h[e2.color]), Q(a.waSvc) + ": " + Q(e2.svc.n)), s3.join("\n"));
         })(r);
-        let Y2 = G2;
+        // Última línea del mensaje: las mismas respuestas en clave, para que el portal de IHA las lea en español sea cual sea la
+        // lengua del visitante (cuestionarios-v1.json). Solo lleva las opciones elegidas de la lista, nunca texto libre ni datos personales.
+        const respuestas = ge().filter((e2) => null != N[e2.id]),
+          clave = "\n\n" + ["IHA-FICHA-V1", L, I, r.color, respuestas.map((e2) => e2.id + "=" + N[e2.id]).join(",")].join("|");
+        let Y2 = G2 + clave;
         const _2 = X("p", { class: "sr", "aria-live": "polite" }),
           ae2 = X("div", { class: "copybox", hidden: "" }),
           se = X("pre", {}, Y2);
@@ -5424,7 +5427,7 @@
           });
           const s3 = ke2.filter(([e3]) => e3.checked).map(([, e3]) => e3);
           (s3.length && o2.push(Q(a[xe.evh]) + ": " + s3.join(", ")),
-            (Y2 = o2.length ? G2 + "\n\n" + Q(a.moreMsg) + "\n" + o2.map((e3) => "• " + e3).join("\n") : G2),
+            (Y2 = (o2.length ? G2 + "\n\n" + Q(a.moreMsg) + "\n" + o2.map((e3) => "• " + e3).join("\n") : G2) + clave),
             (se.textContent = Y2),
             ye.forEach((e3) => e3()));
         };
