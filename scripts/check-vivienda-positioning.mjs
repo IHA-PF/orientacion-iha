@@ -56,6 +56,7 @@ console.log("48 priority housing guide headings and related links checked");
 
 for(const lang of langs){const cat=read(lang+"/"+catalogues[lang]+"/index.html"),after=read(routeMap.servicio[lang].viaje.slice(1)+"index.html");for(const html of [cat,after])assert.ok(!/(alojamiento, vuelo, agencia o compra|accommodation, flight, agency or purchase|hébergement, vol, agence ou achat|hospedagem, voo, agência ou compra)/.test(html),lang+" current accommodation-only scope");}
 
+const paises={es:" en Colombia",en:" in Colombia",fr:" en Colombie",pt:" na Colômbia"};
 const additionalGuideKeys=["r-larga","a-quiero-cancelar","h-comprar","h-registros","h-pot","h-lista","h-rnt","h-impuestos","h-finca","h-huesped","h-ph"];
 for(const lang of langs){
  const hub=read(lang+"/index.html"),archive=hub.indexOf('<section id="other-platforms">');
@@ -63,7 +64,8 @@ for(const lang of langs){
  for(const key of [...guideKeys,...additionalGuideKeys]){
   const path=routeMap.caso[lang][key],s=read(path.slice(1)+"index.html");
   const title=s.match(/<h1>([^<]+)<\/h1>/)?.[1];
-  assert.ok(title&&s.includes("<title>"+title+" | IHA</title>"),lang+" "+key+" page title");
+  // El título de la pestaña es el de la ficha; si cabe, añade el país para que se entienda en un buscador.
+  assert.ok(title&&["",paises[lang]].some(pais=>s.includes("<title>"+title+pais+" | IHA</title>")),lang+" "+key+" page title");
   assert.ok(hub.slice(0,archive).includes('href="'+path.slice(4)+'">'+title+'</a>'),lang+" "+key+" matching guide index");
   assert.ok(s.includes("<h2>"+headings[lang]+"</h2>"),lang+" "+key+" legal framework");
  }

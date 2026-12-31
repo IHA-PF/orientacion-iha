@@ -11,17 +11,17 @@ def fetch(path):
     with urlopen(request, timeout=12) as response:
         return response.read()
 
-expected = Path("iha-experience.css").read_bytes()
+expected = Path("iha-app.css").read_bytes()
 digest = hashlib.sha256(expected).hexdigest()[:12]
 for attempt in range(35):
     try:
-        if fetch("/iha-experience.css?release=" + digest) == expected:
+        if fetch("/iha-app.css?release=" + digest) == expected:
             break
     except URLError:
         pass
     time.sleep(8)
 else:
-    raise RuntimeError("Pages has not served the expected catalogue stylesheet")
+    raise RuntimeError("Pages has not served the expected stylesheet")
 
 routes = {"es": ("servicios", "servicios-y-precios", "analisis-de-su-caso"),
           "en": ("services", "services-and-prices", "case-analysis"),
@@ -51,7 +51,9 @@ import re
 route_map = json.loads(re.search(r"var M=(\{[^\n]+\});", Path("iha-routes.js").read_text()).group(1))
 published = {"/": "index.html", "/iha-navigation.js": "iha-navigation.js",
              "/iha-intake.js": "iha-intake.js", "/iha-routes.js": "iha-routes.js",
-             "/iha-app.js": "iha-app.js", "/iha-app.css": "iha-app.css", "/iha-home.css": "iha-home.css"}
+             "/iha-app.js": "iha-app.js", "/iha-app.css": "iha-app.css", "/iha-home.css": "iha-home.css",
+             "/iha-buscar.js": "iha-buscar.js", "/iha-guia.js": "iha-guia.js", "/iha-guia.css": "iha-guia.css",
+             "/iha-guesty-theme.css": "iha-guesty-theme.css"}
 for lang, (_, prices, _) in routes.items():
     for url in ["/" + lang + "/", "/" + lang + "/" + prices + "/",
                 route_map["servicio"][lang]["viaje"], route_map["servicio"][lang]["fraude"],

@@ -5629,8 +5629,6 @@ details.case {
   .brand-t b {
     font-size: 15px;
     line-height: 1.08;
-    max-width: 6.2em;
-    white-space: normal;
   }
   .brand {
     gap: 8px;

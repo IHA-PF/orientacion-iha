@@ -694,7 +694,7 @@
         es: "Una suspensión de cuenta, una retención de pagos o el retiro de un anuncio son, en principio, asuntos del contrato y no penales.",
       },
       cp246: {
-        es: "Código Penal, art. 246, estafa: obtener un provecho ilícito induciendo a otro en error con engaños. Prisión de 32 a 144 meses; si el monto no supera 10 salarios mínimos (unos 17,5 millones de pesos en 2026), de 16 a 36 meses.",
+        es: "Código Penal, art. 246, estafa: obtener un provecho ilícito induciendo a otro en error con engaños. Prisión de 32 a 144 meses; si el monto no supera 10 salarios mínimos (unos 17,5 millones de pesos en 2026 y 19,3 millones en 2027), de 16 a 36 meses.",
       },
       cp269a: {
         es: "Código Penal, art. 269A, acceso abusivo a un sistema informático: entrar a su cuenta sin autorización. Prisión de 48 a 96 meses.",
@@ -707,7 +707,7 @@
       },
       cp239: { es: "Código Penal, art. 239, hurto: apoderarse de una cosa ajena, por ejemplo objetos sacados de su equipaje." },
       quer: {
-        es: "Ley 906 de 2004, arts. 73 y 74: la estafa y el hurto simple de hasta 150 salarios mínimos (unos 262 millones de pesos en 2026) son querellables: la víctima presenta querella dentro de los 6 meses siguientes al hecho, salvo excepciones como la flagrancia. Los delitos informáticos (arts. 269A a 269J) y las estafas mayores se investigan de oficio: basta con denunciar.",
+        es: "Ley 906 de 2004, arts. 73 y 74: la estafa y el hurto simple de hasta 150 salarios mínimos (unos 262 millones de pesos en 2026 y 289 millones en 2027) son querellables: la víctima presenta querella dentro de los 6 meses siguientes al hecho, salvo excepciones como la flagrancia. Los delitos informáticos (arts. 269A a 269J) y las estafas mayores se investigan de oficio: basta con denunciar.",
       },
       den: {
         es: "Dónde denunciar: Fiscalía General de la Nación o CAI Virtual de la Policía Nacional. Guarde el número de la denuncia: el banco o la plataforma pueden pedírselo.",
@@ -790,6 +790,9 @@
       },
       l1480_58: {
         es: "Ley 1480 de 2011, art. 58, num. 3: la demanda ante la SIC se presenta dentro del año siguiente al fin de la garantía, al fin del contrato o, en los demás casos, a que usted conoció los hechos.",
+      },
+      l2068: {
+        es: "Ley 2068 de 2020, arts. 38 y 39: la plataforma de servicios turísticos es prestadora de servicios turísticos, debe tener RNT vigente y retirar a quien no lo tenga; responde ante usted por publicidad engañosa si permite anunciar a prestadores sin RNT activo.",
       },
       d1423: {
         es: "Decreto 1423 de 2026 (sismo del 10 de agosto de 2026): para arrendatarios afectados directamente, suspende 6 meses la ejecución de restituciones, aplaza los reajustes y permite prorrogar 6 meses los contratos que vencían entre el 10 de agosto y el 31 de diciembre de 2026.",
@@ -1170,7 +1173,7 @@
     footSvHost: { es: "Servicios para anfitriones" },
     footG1: { es: "Me cancelaron la reserva" },
     footG2: { es: "Depósito no devuelto" },
-    footG3: { es: "Mi vuelo se retrasó" },
+    footG3: { es: "El alojamiento no era el anunciado" },
     footSvGuest: { es: "Servicios para viajeros" },
     inAiSum: "Resumen automático (IA del navegador del cliente; verificar con el relato):",
     inAiTr: "Traducción automática al español (IA del navegador del cliente; el original prevalece):",
@@ -1285,6 +1288,9 @@
     ],
     rntLeft: { es: "Renovación del RNT: quedan {n} días (hasta el 31 de marzo)." },
     rntOpens: { es: "Renovación del RNT: abre el 1 de enero (faltan {n} días)." },
+    rntTomorrow: { es: "Renovación del RNT: abre mañana, 1 de enero." },
+    rntLast1: { es: "Renovación del RNT: queda un día (hasta mañana, 31 de marzo)." },
+    rntLast: { es: "Renovación del RNT: hoy, 31 de marzo, es el último día." },
     sema: {
       eye: { es: "Herramienta gratuita" },
       t: { es: "Semáforo legal de su vivienda turística" },
@@ -1587,6 +1593,7 @@
       elegir: { es: "¿Es una de estas situaciones?" },
       ninguna: { es: "No encontramos una ficha exacta. Responda unas preguntas y le mostramos sus opciones." },
       otra: { es: "Otra situación: responder unas preguntas" },
+      guia: { es: "Buscar en la guía completa" },
       catalogo: { es: "servicios-y-precios" },
       preparar: { es: "prepare-su-caso" },
       rnt: { es: "Renovación del RNT: hasta el 31 de marzo. {q}." },
@@ -1605,21 +1612,9 @@
   var t = {
     l1480: ["Ley 1480 de 2011, Estatuto del Consumidor", "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=44306"],
     d735: ["Decreto 735 de 2013, garantías", "https://apps.procuraduria.gov.co/normograma/compilacion/docs/decreto_0735_2013.htm"],
-    l2439: [
-      "Ley 2439 de 2024, comercio electrónico (resumen Holland & Knight)",
-      "https://www.hklaw.com/en/insights/publications/2025/01/ley-2439-de-2024-modificaciones-al-estatuto-del-consumidor-en-colombia",
-    ],
-    abcOnline: [
-      "Asuntos Legales: obligaciones de quien vende en línea (sep. 2026)",
-      "https://www.asuntoslegales.com.co/consumidor/abc-de-obligaciones-de-comercios-que-venden-online-4489804",
-    ],
     d587: [
       "Decreto 587 de 2016, reversión del pago (SIC)",
       "https://sedeelectronica.sic.gov.co/sites/default/files/normatividad/Decreto_587_2016.pdf",
-    ],
-    sicFaq: [
-      "SIC: preguntas frecuentes, asuntos jurisdiccionales (2022)",
-      "https://sedeelectronica.sic.gov.co/sites/default/files/preguntas-frecuentes/Delegatura_Asuntos_Jurisdiccionales_2022.pdf",
     ],
     l300: [
       "Ley 300 de 1996 (Ley General de Turismo), arts. 78 y 79: hospedaje por un plazo inferior a 30 días",
@@ -1629,89 +1624,9 @@
       "Blu Radio: la SIC advierte sanciones por cancelar reservas (2026)",
       "https://www.bluradio.com/nacion/sic-advierte-sanciones-a-alojamientos-que-cancelen-reservas-por-concierto-de-bad-bunny-en-medellin-so35",
     ],
-    hotelDanos: [
-      "Asuntos Legales: los hoteles responden por daños a huéspedes (2024)",
-      "https://www.asuntoslegales.com.co/consumidor/los-hoteles-deben-responder-por-danos-que-sean-ocasionados-hacia-sus-huespedes-3982724",
-    ],
-    stAereo: [
-      "Supertransporte: guía de derechos del pasajero aéreo",
-      "https://www.supertransporte.gov.co/documentos/2020/Marzo/Proteccionusuario_09/GUIA_RAPIDA_DEL_SERVICIO_DE_TRANSPORTE_AEREO-DERECHOS_Y_DEBERES_DE_LOS_USUARIOS.pdf",
-    ],
-    alVuelos: [
-      "Asuntos Legales: derechos ante retrasos y cancelaciones (ago. 2026)",
-      "https://www.asuntoslegales.com.co/consumidor/estos-son-los-derechos-de-los-pasajeros-ante-retrasos-y-cancelaciones-de-vuelos-4459621",
-    ],
-    alRetracto: [
-      "Asuntos Legales: el retracto en tiquetes aéreos (2021)",
-      "https://www.asuntoslegales.com.co/consultorio/el-derecho-de-retracto-en-el-caso-de-los-tiquetes-aereos-3278858",
-    ],
-    stTerrestre: [
-      "Supertransporte: guía de derechos en transporte terrestre",
-      "https://www.supertransporte.gov.co/documentos/2020/Diciembre/DelegaturaPU_21/Guia-de-derechos-y-deberes-de-transporte-terrestre_.pdf",
-    ],
-    porAlla: ["Cámara de Representantes: proyecto «Por allá sí voy» (430 de 2026)", "https://www.camara.gov.co/ley-por-alla-si-voy/"],
-    soat: [
-      "El Universal: qué ampara el SOAT (jun. 2026)",
-      "https://www.eluniversal.com.co/colombia/2026/06/19/conoce-en-que-casos-ampara-este-seguro-que-es-obligatorio-para-todos-los-vehiculos-que-circulan-en-el-pais/",
-    ],
-    adres: [
-      "La República: reclamaciones sin SOAT ante la ADRES",
-      "https://www.larepublica.co/economia/nueva-plataforma-de-la-adres-permitira-solicitar-indemnizaciones-por-accidentes-sin-soat-4376035",
-    ],
-    sfcFraude: [
-      "Superfinanciera: qué hacer si es víctima de fraude",
-      "https://www.superfinanciera.gov.co/publicaciones/10115896/que-hacer-si-eres-victima/",
-    ],
-    sfcAccion: [
-      "Superfinanciera: acción de protección al consumidor financiero",
-      "https://www.superfinanciera.gov.co/preguntas-frecuentes/23/23-accion-jurisdiccional-de-proteccion-al-consumidor-financiero/",
-    ],
-    l2300: [
-      "Ley 2300 de 2023, contactos de cobranza y mensajes",
-      "https://normativa.colpensiones.gov.co/colpensiones/compilacion/docs/ley_2300_2023.htm",
-    ],
-    l2157: ["Ley 2157 de 2021, hábeas data financiero", "https://normativa.colpensiones.gov.co/colpensiones/compilacion/docs/ley_2157_2021.htm"],
-    telco: [
-      "Guía de reclamos de internet, móvil y TV (CRC 5111 de 2017)",
-      "https://colombiamove.com/blog/en/reclamar-fallas-internet-fija-hogar-sic-crc-colombia/",
-    ],
-    crcCancel: [
-      "Asuntos Legales: nueva regla de la CRC para cancelar servicios (oct. 2026)",
-      "https://www.asuntoslegales.com.co/consultorio/llego-la-hora-de-los-usuarios-4514352",
-    ],
-    cancelar: [
-      "Infobae: derechos al cancelar un servicio (nov. 2025)",
-      "https://www.infobae.com/colombia/2025/11/05/las-empresas-no-pueden-negarse-estos-son-sus-derechos-al-cancelar-un-servicio-en-colombia/",
-    ],
-    l142: ["Ley 142 de 1994, servicios públicos domiciliarios", "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=2752"],
-    sic004: [
-      "SIC: Circular Externa 004 de 2022, espectáculos",
-      "https://normograma.mintic.gov.co/mintic/compilacion/docs/circular_superindustria_0004_2022.htm",
-    ],
-    propina: [
-      "Asuntos Legales: la propina es voluntaria (2023)",
-      "https://www.asuntoslegales.com.co/consumidor/los-consumidores-no-estan-obligados-a-pagar-propinas-de-las-aplicaciones-de-comida-3542904",
-    ],
-    parqueo: [
-      "RCN: la SIC sobre avisos en parqueaderos (jul. 2026)",
-      "https://newsroom.rcnradio.com/colombia/avisos-en-parqueaderos-de-no-respondemos-por-danos-y-robos-son-clausulas-abusivas-esto-dice-la-sic",
-    ],
-    carros: [
-      "El Carro Colombiano: garantía de vehículos según la SIC (2023)",
-      "https://www.elcarrocolombiano.com/notas-de-interes/asi-puede-reclamar-la-garantia-de-su-carro-en-colombia-lo-que-debe-saber/",
-    ],
     vivienda: ["Notaría 19: protección al comprador de vivienda nueva", "https://www.notaria19bogota.com/proteccion-al-comprador-de-vivienda-nueva/"],
-    eps: ["Colombia Trámita: queja contra una EPS (oct. 2026)", "https://colombiatramita.co/salud/queja-eps-supersalud/"],
     l1581: ["Ley 1581 de 2012, arts. 14 a 16 (resumen)", "https://encolombia.com/derecho/leyes/ley-habeas-data/procedimientos-data/"],
     l2068: ["Ley 2068 de 2020, Ley General de Turismo", "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=104746"],
-    crc: [
-      "CRC: Resolución 5050 de 2016 (compila la Resolución 5111 de 2017)",
-      "https://normograma.crcom.gov.co/crc/compilacion/docs/resolucion_CRC_5050_2016.htm",
-    ],
-    sicPlataforma: [
-      "Ámbito Jurídico: la SIC y la responsabilidad de las plataformas (2026)",
-      "https://www.ambitojuridico.com/noticias/comercial/entre-bots-promociones-y-reclamos-quien-responde-en-plataformas-digitales-ante",
-    ],
     medellin: [
       "Alcaldía de Medellín, requisitos de la vivienda turística (2026)",
       "https://www.medellin.gov.co/es/wp-content/uploads/2026/11/infografico-viviendas-turisticas.pdf",
@@ -1750,14 +1665,6 @@
       "https://fontur.com.co/sites/default/files/2022-04/ABC-RNT-Contribuci%C3%B3n%20Parafiscal_0.pdf",
     ],
     l1575: ["Ley 1575 de 2012, Ley General de Bomberos, art. 42", "https://leyes.co/ley_general_de_bomberos/42.htm"],
-    alFraude: [
-      "Asuntos Legales: cómo actuar frente a un fraude bancario",
-      "https://www.asuntoslegales.com.co/consultorio/proteccion-al-consumidor-financiero-como-actuar-frente-a-un-fraude-bancario-4237863",
-    ],
-    lrFraude: [
-      "La República: cuándo debe un banco devolver el dinero de un fraude (ago. 2026)",
-      "https://www.larepublica.co/finanzas/cuando-esta-obligado-un-banco-a-devolver-dinero-a-un-cliente-por-un-retiro-fraudulento-4451103",
-    ],
     ccoHosp: [
       "Código de Comercio, arts. 1192 a 1199: contrato de hospedaje",
       "https://encolombia.com/derecho/codigos/comercio-colombiano/codcomerciolibro4-7/",
@@ -1793,18 +1700,6 @@
     d1423: [
       "MinVivienda, Decreto 1423 del 17 de septiembre de 2026: medidas de arrendamiento por el sismo",
       "https://minvivienda.gov.co/sites/default/files/normativa/decreto-no.-1423-del-17-de-septiembre-de-2026.pdf",
-    ],
-    cco1882: [
-      "Código de Comercio, arts. 1880 a 1882: transporte aéreo de pasajeros (compilación oficial)",
-      "https://cancilleria.gov.co/sites/default/files/Normograma/docs/codigo_comercio_pr058.htm",
-    ],
-    can619: [
-      "Decisión 619 de la Comunidad Andina: derechos de los usuarios del transporte aéreo",
-      "https://www.comunidadandina.org/StaticFiles/DocOf/DEC619.pdf",
-    ],
-    sic002: [
-      "SIC, Circular Externa 002 de 2024: datos personales en sistemas de inteligencia artificial",
-      "https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf",
     ],
     alcNorm: [
       "Alcaldía de Medellín: normatividad y buenas prácticas para la operación legal de viviendas de renta corta",
@@ -4747,7 +4642,7 @@
           g2 = m2("ab-pay", a.abPay, a.abPayO),
           b2 = X("label", { class: "consent" }),
           y2 = X("input", { type: "checkbox", id: "ab-ok" });
-        (b2.append(y2, X("span", {}, Q(a.abConsent))), b2.append(" ", X("a", { href: "#privacidad" }, Q(a.privacyLink))));
+        b2.append(y2, textoConsentimiento(a.abConsent));
         const q2 = X("a", { class: "btn wa", target: "_blank", rel: "noopener", href: "#", "aria-disabled": "true" });
         q2.append(ee("chat"), X("span", {}, Q(a.abBtn)));
         const w2 = () =>
@@ -4982,7 +4877,7 @@
                   },
                   y2 = X("label", { class: "consent" }),
                   q2 = X("input", { type: "checkbox", id: "ex-ok" });
-                (y2.append(q2, X("span", {}, Q(a.exConsent))), y2.append(" ", X("a", { href: "#privacidad" }, Q(a.privacyLink))));
+                y2.append(q2, textoConsentimiento(a.exConsent));
                 if (
                   (f3.setAttribute("aria-disabled", "true"),
                   q2.addEventListener("change", () => {
@@ -5118,7 +5013,7 @@
           n3.append(p2));
         const v2 = X("label", { class: "consent" }),
           h2 = X("input", { type: "checkbox", id: "in-ok" });
-        (v2.append(h2, X("span", {}, Q(a.svConsent))), v2.append(" ", X("a", { href: "#privacidad" }, Q(a.privacyLink))));
+        v2.append(h2, textoConsentimiento(a.svConsent));
         const f2 = X("a", { class: "btn wa", target: "_blank", rel: "noopener", href: "#", "aria-disabled": "true" });
         f2.append(ee("chat"), X("span", {}, Q(a.svBtn)));
         const g2 = Fa(),
@@ -6122,7 +6017,7 @@
     const p2 = X("input", { type: "text", name: "empresa", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", class: "hp" }),
       m2 = X("label", { class: "consent" }),
       v2 = X("input", { type: "checkbox", id: "al-ok" });
-    (m2.append(v2, X("span", {}, Q(a.alConsent))), m2.append(" ", X("a", { href: "#privacidad" }, Q(a.privacyLink))));
+    m2.append(v2, textoConsentimiento(a.alConsent));
     const h2 = X("button", { type: "button", class: "btn primary" });
     h2.append(ee("check"), X("span", {}, Q(a.alSubmit)));
     const f2 = X("p", { class: "al-status", role: "status", "aria-live": "polite" }),
@@ -6418,10 +6313,17 @@
       t2 = s2(o2, 2, 31);
     if (r >= n2 && r <= t2) {
       const e3 = Math.round((t2 - r) / 864e5);
-      return Q(a.rntLeft).replace("{n}", String(e3));
+      return e3 < 1 ? Q(a.rntLast) : e3 < 2 ? Q(a.rntLast1) : Q(a.rntLeft).replace("{n}", String(e3));
     }
-    const i2 = r > t2 ? s2(o2 + 1, 0, 1) : n2;
-    return Q(a.rntOpens).replace("{n}", String(Math.round((i2 - r) / 864e5)));
+    const i2 = r > t2 ? s2(o2 + 1, 0, 1) : n2,
+      dias = Math.round((i2 - r) / 864e5);
+    return dias < 2 ? Q(a.rntTomorrow) : Q(a.rntOpens).replace("{n}", String(dias));
+  }
+  /* El texto de autorización y su enlace van en el mismo bloque: el enlace no queda en una columna aparte. */
+  function textoConsentimiento(clave) {
+    const texto = X("span", {}, Q(clave) + " ");
+    texto.append(X("a", { href: "#privacidad" }, Q(a.privacyLink)));
+    return texto;
   }
   function Fa() {
     const e2 = X("a", { class: "btn", href: "#", "aria-disabled": "true" });
@@ -6852,28 +6754,17 @@
     const e2 = document.getElementById("foot-mail");
     ((e2.href = "mailto:" + o), (e2.textContent = o));
   }
-  var VACIAS = new Set(
-    "para pero como cuando desde donde porque tengo quiero nada todo esta este estos esas ellos ellas tiene tenia hace hacer sobre entre ahora antes despues mucho algo otra otro mismo pague pago with from that this have what when your about need they them were been dans pour avec mais quand comme leur sont nous vous elle cette mais isso esse essa para como quando minha meu".split(
-      " ",
-    ),
-  );
-  var raices = (q2) => [
-    ...new Set(
-      Ee(q2)
-        .split(/[^a-z0-9]+/)
-        .filter((w2) => w2.length >= 4 && !VACIAS.has(w2))
-        .map((w2) => w2.slice(0, 6)),
-    ),
-  ];
+  // La búsqueda (raíces, sinónimos, puntuación) está en iha-buscar.js, la misma que usa la guía.
   function buscarSituaciones(q2) {
-    const pedidas = raices(q2);
-    if (!pedidas.length) return [];
+    const motor = window.IHA_BUSCAR,
+      grupos = motor ? motor.pregunta(q2, L) : [];
+    if (!grupos.length) return [];
     const filas = c
       .map((caso) => {
-        const cuerpo = [...caso.d, ...caso.p, ...caso.r];
-        const titulo = new Set(raices(Q(caso.t) + " " + caso.t.es)),
-          texto = new Set(raices([...cuerpo, ...cuerpo.map(_)].join(" ")));
-        return [pedidas.reduce((n2, w2) => n2 + (titulo.has(w2) ? 3 : texto.has(w2) ? 1 : 0), 0), caso];
+        const cuerpo = [...caso.d, ...caso.p, ...caso.r],
+          titulo = new Set(motor.raices(Q(caso.t) + " " + caso.t.es)),
+          texto = new Set(motor.raices([...cuerpo, ...cuerpo.map(_)].join(" ")));
+        return [motor.puntuar(grupos, titulo, texto), caso];
       })
       .filter((f2) => f2[0] >= 3)
       .sort((x2, y2) => y2[0] - x2[0]);
@@ -6938,8 +6829,10 @@
         hallado.append(ul);
       } else {
         hallado.append(X("p", { class: "os-matches-h" }, Q(T2.ninguna)));
-        W("busqueda-sin-resultado/" + raices(O).slice(0, 4).join("-"), true);
+        W("busqueda-sin-resultado", true); // Solo se cuenta el hecho: nunca lo que la persona escribió (política de datos).
       }
+      // La parte de la dirección que va después de «#» no se envía a ningún servidor.
+      hallado.append(X("a", { class: "os-matches-other", href: base + "#buscar=" + encodeURIComponent(O.slice(0, 160)) }, Q(T2.guia)));
       hallado.append(X("a", { class: "os-matches-other", href: "#consumidor" }, Q(T2.otra)));
       hallado.querySelector("a").focus();
     });

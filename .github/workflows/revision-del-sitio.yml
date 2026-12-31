@@ -1,0 +1,51 @@
+name: Revisión del sitio
+# Una sola revisión: la misma orden sirve en el computador y aquí (node scripts/revisar.mjs).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contenido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Enlaces, idiomas, textos y alcance
+        run: node scripts/revisar.mjs --sin-navegador
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Instalar Playwright
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - name: Recorrer el sitio en computador y teléfono, en cuatro lenguas
+        run: node scripts/revisar.mjs
+      - name: Guardar las capturas
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: capturas-del-sitio
+          path: test-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
+  publicado:
+    # Después de publicar: lo que sirve el dominio es, byte a byte, lo que hay en main.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Comparar con el sitio publicado
+        run: python3 scripts/check-published-catalog.py

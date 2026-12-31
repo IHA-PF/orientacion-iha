@@ -18,9 +18,9 @@ try {
       page.on("pageerror", error => errors.push(error.message));
       const response = await page.goto(base + "/?lang=" + lang);
       assert.equal(response?.status(), 200);
-      await page.locator("body.iha-nav-ready .home-picker").waitFor({ state: "visible" });
+      await page.locator("body.iha-nav-ready #iha-experience.ihx-home").waitFor({ state: "visible" });
       assert.equal((await page.locator("html").getAttribute("lang"))?.slice(0, 2), lang);
-      assert.equal(await page.locator(".home-option").count(), 3);
+      assert.equal(await page.locator(".ihx-profile").count(), 3);
 
       assert.match(await page.locator("header .iha-nav-start").getAttribute("href") || "", /\/prepare/);
       // Cabecera organizada: tres menús; «Precios» lleva a la página única de servicios y precios.

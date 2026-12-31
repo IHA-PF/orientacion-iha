@@ -37,7 +37,10 @@ ready(()=>{
  if(orient){action.href=orient.getAttribute("href");action.textContent=orient.textContent.trim();
    const prefer=main.querySelector('a[href*="situation=litige&asunto="]');tech.href=prefer?prefer.getAttribute("href"):hrefs.prepare;tech.textContent=t.start;}
  if(main.querySelector("#iha-intake"))action.href="#iha-intake";
- actions.append(action,tech);left.append(actions);
+ actions.append(action,tech);
+ // Portada de la guía: en lugar de los dos botones va el buscador.
+ const buscador=main.querySelector(":scope > .iha-buscador");
+ left.append(buscador||actions);
  top.append(left);main.before(top);
  const strip=document.createElement("div");strip.className="iha-global-trust";
  for(const [ic,label,sub] of [["§",t.host,t.hostSub],["◇",t.conflict,t.conflictSub],["✓",t.consumer,t.consumerSub]]){const d=document.createElement("div");d.className="iha-global-trust-item";const icon=document.createElement("span");icon.className="iha-global-trust-icon";icon.textContent=ic;const txt=document.createElement("div");const strong=document.createElement("strong");strong.textContent=label;const small=document.createElement("small");small.textContent=sub;txt.append(strong,small);d.append(icon,txt);strip.append(d)}
