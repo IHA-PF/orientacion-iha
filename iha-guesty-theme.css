@@ -401,7 +401,7 @@ html body .sv-paths .sv-path:focus-within{
  outline:2px solid #007a67!important;outline-offset:2px!important;
 }
 html body :is(.pill-free,.tag,.status,.note-box,.sv-free,.sv-split) {
- --gold:#007a67!important;--teal-soft:#e7f6ce!important;
+ --gold:#8ee3ff!important;--teal-soft:#12324a!important;
 }
 html body :is(.tabs .tab,.btn,.chip,.fo-go,.pill-free){transition:background-color .2s,color .2s}
 html body #themebtn,html body .themebtn{display:none!important}

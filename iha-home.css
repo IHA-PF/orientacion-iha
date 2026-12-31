@@ -121,3 +121,24 @@ html body #app #iha-experience .ihx-closing .ihx-h2{max-width:28ch}
  html body #app #iha-experience .ihx-closing{flex-direction:column;align-items:stretch;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){html body #app #iha-experience *{transition:none!important}}
+
+/* ── Paleta de la aplicación (31/12/2026) ──
+   Las hojas anteriores definían superficies blancas para un tema claro que ya no existe; con los textos claros del tema actual,
+   la ficha de resultado, la vía express y la lista de control quedaban en blanco sobre blanco. Aquí se fija una sola paleta oscura
+   para todas las vistas de la aplicación. Cualquier color nuevo debe salir de estas variables. */
+html body[data-th][data-th]{
+ --bg:#06101d!important;--surface:#0c1d31!important;--surface-2:#112840!important;
+ --ink:#eef6ff!important;--muted:#cddbea!important;--line:#28506e!important;--line-strong:#4b86a8!important;
+ --navy:#0c1d31!important;--on-navy:#eef6ff!important;--on-navy-muted:#cddbea!important;--on-navy-accent:#8ee3ff!important;
+ --teal:#8ee3ff!important;--teal-soft:#12324a!important;--blue:#8ee3ff!important;--blue-soft:#12324a!important;--plum:#c9b8ff!important;--plum-soft:#2a2350!important;
+ --gold:#f6d55c!important;--gold-soft:#2d2a12!important;--gold-line:#8a782d!important;
+ --green:#86e3b4!important;--green-soft:#0f3328!important;--orange:#ffc27a!important;--orange-soft:#3a2810!important;--red:#ffabab!important;--red-soft:#41191f!important;
+ --primary:#8ee3ff!important;--on-primary:#04111f!important;--focus:#b2f1ff!important;--wa:#0f7a43!important;--on-wa:#ffffff!important;
+ --band-bg:#0c1d31!important;--band-ink:#eef6ff!important;--band-muted:#cddbea!important;--band-chip:#112840!important;--band-chip-line:#28506e!important;
+ --sa:#0c1d31!important;--sb:#0c1d31!important;--ta:#0c1d31!important;--tb:#0c1d31!important;--th:#8ee3ff!important;--th-soft:#12324a!important;
+ --cta:#8ee3ff!important;--cta-hover:#c4f3ff!important;--on-cta:#04111f!important;--cta2:#112840!important;--cta2-hover:#17385a!important;--on-cta2:#eef6ff!important;
+ --link:#8ee3ff!important;--iha-paper:#0c1d31!important;--iha-highlight:#12324a!important;--iha-mist:#112840!important;
+}
+html body[data-th] #app :is(input,select,textarea){color-scheme:dark}
+/* En la ficha de resultado, el botón flotante tapaba «Copiar»: la barra ya lleva a WhatsApp. */
+body:has(#app .cta-bar) a.iha-wa{display:none!important}
