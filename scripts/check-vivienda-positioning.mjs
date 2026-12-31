@@ -36,14 +36,15 @@ console.log("Sector catalogue prices, profile links and professional plans verif
 
 assert.ok(read("index.html").includes("iha-navigation.js?v=20261229-alcance"));
 
-const publicHome=read("index.html");
+const publicHome=read("index.html")+read("iha-app.js")+read("tr-en.js");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
-assert.ok(publicHome.includes('"question":"Descripción de la situación"'));
-assert.ok(publicHome.includes('"question":"Description of the situation"')||publicHome.includes('"question":"Description of your situation"'));
-assert.ok(!publicHome.includes('[["Reservas","alojamiento"],["Viajes","transporte"],["Compras","otros"],["Otras apps","plataforma"]]'));
+assert.ok(publicHome.includes("Exponga su situación")&&publicHome.includes("Set out your situation"));
+// Solo vivienda: los cuestionarios y la carta no ofrecen temas de otros sectores; llevan al asesor.
+assert.ok(!/(Ofrezco en ella: anfitrión o vendedor|Trabajo en ella: conductor o repartidor)/.test(publicHome));
+assert.match(publicHome,/"a-cancelacion", "a-sobreventa", "a-desalojo", "a-anuncio", "a-cobros"\]/);
 console.log("Professional orientation wording and restricted housing shortcuts verified");
 
-assert.ok(publicHome.includes('a.exTypes=a.exTypes.filter(e=>["app","hotel","arriendo","anf"].includes(e.k))'));
+assert.match(publicHome,/a\.exTypes = a\.exTypes\.filter\(\(\w+\) => \["app", "hotel", "arriendo", "anf"\]\.includes\(\w+\.k\)\)/);
 const expressSlugs={es:"via-express-cancelaciones-y-urgencias",en:"express-cancellations-and-emergencies",fr:"voie-express-annulations-et-urgences",pt:"via-expressa-cancelamentos-e-urgencias"};
 for(const [lang,slug] of Object.entries(expressSlugs))assert.ok(!/href="[^"]*#express-(?:t-|o-entrega|p-marketplace|o-evento|o-fraude|o-transferencia)/.test(read(lang+"/"+slug+"/index.html")),lang+" express scope");
 

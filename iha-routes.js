@@ -1,6 +1,6 @@
 /* IHA · una sola versión de cada contenido.
-   Las fichas de casos, servicios, guía de pruebas y preguntas frecuentes viven en sus páginas propias.
-   Si alguien llega a su copia dentro de la aplicación (#caso-…, #servicios…, #pruebas, #preguntas),
+   La guía, las fichas de casos, los servicios, la guía de pruebas y las preguntas frecuentes viven en sus páginas propias.
+   Si alguien llega con una dirección antigua (#guia, #caso-…, #servicios…, #pruebas, #preguntas),
    se le lleva a la página propia. La orientación (#orientar-…) y las herramientas siguen en la aplicación.
    Generado por la revisión de arquitectura del 27/11/2026. */
 (function(){"use strict";
@@ -9,7 +9,8 @@ var LANGS=["es","en","fr","pt"];
 function lang(){var q="";try{q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("iha-lang")||""}catch(e){}return LANGS.indexOf(q)>=0?q:"es"}
 function target(){var h=location.hash.slice(1).split("--")[0],l=lang();try{h=decodeURIComponent(h)}catch(e){}
  if(h.indexOf("caso-")===0)return M.caso[l][h.slice(5)];
- if(["transporte","otros","consumidor","compensacion-vuelo"].includes(h))return M.otras[l];
+ if(["transporte","otros","compensacion-vuelo"].includes(h))return M.otras[l];
+ if(h==="guia")return "/"+l+"/";
  if(h.indexOf("orientar-")===0&&["t-bus","t-app","t-accidente","o-transferencia","t-equipaje","o-telco","o-vehiculo","o-publicidad","o-entrega","p-marketplace","o-parqueadero","o-banco","o-cancelar","o-retracto","t-retraso","t-cancelacion","o-ia","o-evento","o-cobranza","a-paquete","o-servpub","o-vivienda","o-fraude","o-restaurante","o-datos","o-salud","t-tiquete","o-garantia"].includes(h.slice(9)))return M.caso[l][h.slice(9)]||"/"+l+"/";
  if(h.indexOf("express-")===0&&!["a-cancelacion","a-anuncio","a-desalojo","a-cobros","a-sobreventa","a-dano","r-desalojo","o-arriendo","r-inmobiliaria","r-larga","h-huesped","p-cuenta","p-pagos","p-anuncio"].includes(h.slice(8)))return M.caso[l][h.slice(8)]||"/"+l+"/";
  if(h==="servicios")return M.servicios[l];
@@ -18,5 +19,7 @@ function target(){var h=location.hash.slice(1).split("--")[0],l=lang();try{h=dec
  if(h==="preguntas")return M.preguntas[l];
  return null}
 function go(){var t=target();if(t&&location.pathname==="/")location.replace(t)}
+// La aplicación pregunta aquí si una dirección tiene página propia, para no pintar nada mientras se cambia de página.
+window.IHA_RUTA=function(){return location.pathname==="/"?target():null};
 go();window.addEventListener("hashchange",go);
 })();

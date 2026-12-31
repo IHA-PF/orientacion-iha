@@ -5,27 +5,35 @@ import { Script } from "node:vm";
 
 const read = path => readFileSync(path,"utf8");
 const home = read("index.html");
-const css = read("simple-orientation.css");
+const app = read("iha-app.js");
+const css = read("iha-app.css");
 
-assert.ok(home.includes('href="simple-orientation.css"'),"Homepage links responsive CSS");
-assert.ok(home.includes("os-simple-home"),"New orientation hero is the default home");
+// Portada (31/12/2026): el texto en español ya viene en la página; iha-app.js la vuelve interactiva y traduce con tr-xx.js.
+assert.ok(home.includes('href="iha-app.css'),"Homepage links its own stylesheet");
+assert.match(home, /<script src="iha-app\.js[^"]*" defer><\/script>/, "The app is an external, cacheable script");
+assert.ok(home.length<60000,"The homepage document stays light: "+home.length+" bytes");
+assert.match(home, /<main id="app"><section class="os-simple-home ihx-shell">/, "The Spanish homepage is readable without JavaScript");
+assert.equal((home.match(/<article class="ihx-profile"/g)||[]).length,3,"Three profiles in the static homepage");
+for(const href of ["#alojamiento","#anfitrion","/es/prepare-su-caso/?situation=hebergement&amp;profile=professional"])assert.ok(home.includes('class="ihx-button" href="'+href+'"'),"Profile action "+href);
 assert.equal((home.match(/class="os-spotlight"/g)||[]).length,0,"Old technical banner removed");
-// Tarjetas de la portada (27/11/2026): la búsqueda propone las fichas que coinciden y abre su orientación;
-// las categorías abren la orientación de ese sector; la guía completa sigue en «Resolver un problema».
-assert.ok(home.includes('href:"#orientar-"+cs.id')&&home.includes('href:"#"+sector'),"Search and categories lead to the matching orientation");
-assert.ok(home.includes("O=input.value.trim()"),"Search forwards the entered phrase to existing guide");
+assert.ok(app.includes('"#orientar-" + cs.id'),"Search leads to the matching orientation");
+assert.ok(app.includes("O = campo.value.trim()"),"Search keeps the entered phrase");
 assert.ok(home.includes('data-nav="guide"'), "Guide remains in top nav");
 assert.match(home, /<a[^>]*id="iha-offer-nav"[^>]*href="\/es\/servicios-y-precios\/"/, "Pricing menu links to the single services page");
 assert.ok(home.includes('href="#como-trabajamos"'),"How we work is reachable from the homepage");
 assert.ok(home.includes('<script src="/iha-routes.js'),"In-app copies redirect to their single static page");
 assert.ok(home.includes('data-t="navZona"')&&home.includes('data-t="navExpress"'),"Secondary orientation links localized");
 assert.ok(!css.includes("14px/1.2 inherit"),"Valid font declarations");
-assert.ok(css.includes("@media(max-width:700px)"),"Mobile layout defined");
-assert.ok(home.includes('class:"os-two-cards"'),"Two-column layout must exist");
-assert.ok(home.includes('class:"os-host-cta"'),"Professional services must be accessible");
-assert.ok(home.includes('class:"os-host-cta",href:"#anfitrion"'),"Host CTA opens the free host check");
-assert.ok(!home.includes('os-technology-tab')&&!home.includes('os-ai-agents-tab'),"Internal concept tabs removed from the homepage");
-assert.ok(css.includes("grid-template-columns:repeat(2,minmax(0,1fr))"),"Desktop layout should have two columns");
+assert.match(css, /@media \(max-width: ?700px\)/,"Mobile layout defined");
+assert.ok(!(home+app).includes('os-technology-tab')&&!(home+app).includes('os-ai-agents-tab'),"Internal concept tabs removed from the homepage");
+new Script(app,{filename:"iha-app.js"});
+for(const l of ["en","fr","pt"]){
+  // Cada texto visible en español tiene su traducción: las claves deben existir en la aplicación.
+  const sandbox={window:{}};new Script(read("tr-"+l+".js")).runInNewContext(sandbox);
+  const dic=sandbox.window.IHA_LEGAL_TR[l];assert.ok(Object.keys(dic).length>1000,l+" dictionary loaded");
+  const huerfanas=Object.keys(dic).filter(k=>!app.includes(JSON.stringify(k).slice(1,-1))&&!app.includes(k.replace(/'/g,"\\'")));
+  assert.deepEqual(huerfanas.slice(0,5),[],l+": translations whose Spanish text no longer exists in iha-app.js");
+}
 
 const scripts = [...home.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
 const csp = home.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
