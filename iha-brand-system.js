@@ -10,7 +10,7 @@
  const current=document.currentScript;
  const base=current&&current.src?new URL(".",current.src):new URL("/",location.href);
  const path=(f)=>new URL(f,base).href;
- const cssUrl=path("iha-guesty-theme.css?v=20261213-sobre");
+ const cssUrl=path("iha-guesty-theme.css");
  const existing=document.getElementById("iha-brand-theme")||document.querySelector('link[href*="iha-guesty-theme.css"]');
  if(existing)existing.id="iha-brand-theme";
  else {const css=document.createElement("link");css.rel="stylesheet";css.id="iha-brand-theme";css.href=cssUrl;document.head.append(css);}
@@ -18,7 +18,7 @@
    const storeStyles=document.createElement("link");storeStyles.rel="stylesheet";storeStyles.href=path("iha-store.css");document.head.append(storeStyles);
  }
  function apply(){
-   const logo=path("assets/iha-mark.svg?v=20261127-arc");
+   const logo=path("assets/iha-mark.svg");
    const oldFavicon=document.querySelector("link[rel='icon']");
    if(oldFavicon){oldFavicon.href=logo;oldFavicon.type="image/svg+xml";}
    else{const icon=document.createElement("link");icon.rel="icon";icon.type="image/svg+xml";icon.href=logo;document.head.append(icon);}
@@ -46,13 +46,13 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
 
  // Load the new site-wide navigation on all legal guides, landing pages and tools.
- const navCss=path("iha-navigation.css?v=20261207-housing-only");
+ const navCss=path("iha-navigation.css");
  const navStylesheet=document.querySelector('link[href*="iha-navigation.css"]');
  if(!navStylesheet){
    const l=document.createElement("link");l.rel="stylesheet";l.href=navCss;document.head.append(l);
  }
  if(!document.querySelector('script[src*="iha-navigation.js"]')){
-   const scr=document.createElement("script");scr.src=path("iha-navigation.js?v=20261229-alcance");scr.defer=true;document.head.append(scr);
+   const scr=document.createElement("script");scr.src=path("iha-navigation.js");scr.defer=true;document.head.append(scr);
  }
 
 })();
