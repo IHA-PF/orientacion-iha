@@ -31,3 +31,5 @@ html body .wrap #app .chg{color:#fff!important}
 html body:has(#app>:is(.hero,.zone,.top)) .wrap>header.bar{background:#08142b!important;border-bottom:1px solid #8ee3ff59!important}
 html body:has(#app>:is(.hero,.zone,.top)) .wrap>header.bar .brand :is(b,small,span){color:#eef6ff!important}
 html body:has(#app>:is(.hero,.zone,.top)) .wrap>header.bar .lsel{color:#eef6ff!important;background:#12284a!important;border-color:#8ee3ff73!important}
+/* Aviso temporal dentro de una norma */
+.card p.aviso{background:#fff6d6;border-left:4px solid #b98900;border-radius:8px;color:#4a3a05!important;padding:10px 12px;margin:10px 0 12px}
