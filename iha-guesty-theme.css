@@ -1931,12 +1931,12 @@ html body:is(body,#ihax) header .iha-brand-symbol{filter:invert(1) brightness(1.
 /* 8. Primary actions keep dark text on light cyan (13:1); never inherit the link colour. */
 html body:is(body,#ihax) :is(.os-simple-cta,.ihx-button-primary){--holo-accent:#04111f;color:#04111f!important}
 /* 9. Every visible box has room inside, and plain rows are not boxes (31/12/2026). */
-html body:is(body,#ihax) main :is(details.iha-service-question,details.iha-offer-catalog,.iha-offer-catalog details){padding:12px 16px!important;border-radius:12px!important;margin-block:10px!important}
-html body:is(body,#ihax) main :is(details.iha-service-question,details.iha-offer-catalog,.iha-offer-catalog details)>summary{padding:4px 0!important;line-height:1.45!important}
+html body:is(body,#ihax) main :is(details.iha-service-question,details.iha-offer-catalog,.iha-offer-catalog details,.w>details,.iha-service-details>details){padding:12px 16px!important;border-radius:12px!important;margin-block:10px!important}
+html body:is(body,#ihax) main :is(details.iha-service-question,details.iha-offer-catalog,.iha-offer-catalog details,.w>details,.iha-service-details>details)>summary{padding:4px 0!important;line-height:1.45!important}
 html body:is(body,#ihax) main :is(p.sos,p.intake-scope,p.housing-scope-note){padding:12px 16px!important;border-radius:12px!important}
 html body:is(body,#ihax) main.w>p.upd{margin-block:14px 16px!important}
 html body:is(body,#ihax) main .price-choices article{border:0!important;background:none!important;box-shadow:none!important}
 html body:is(body,#ihax) main .iha-service-steps{margin-bottom:22px!important}
 /* Links in lists get at least 24px of height so they are easy to tap. */
-html body:is(body,#ihax) main li>a:only-child{padding-block:3px}
+html body:is(body,#ihax) :is(main li,main p,footer p,footer nav,footer .foot-col,main .store-family li)>a:not([class]){padding-block:4px}
 }

@@ -124,6 +124,8 @@ html body #app #iha-experience .ihx-closing .ihx-h2{max-width:28ch}
 }
 @media (prefers-reduced-motion:reduce){html body #app #iha-experience *{transition:none!important}}
 
+html body #app #iha-experience .ihx-price{padding-block:4px}
+
 /* ── Paleta de la aplicación (31/12/2026) ──
    Las hojas anteriores definían superficies blancas para un tema claro que ya no existe; con los textos claros del tema actual,
    la ficha de resultado, la vía express y la lista de control quedaban en blanco sobre blanco. Aquí se fija una sola paleta oscura
