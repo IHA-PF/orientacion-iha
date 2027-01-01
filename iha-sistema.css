@@ -58,12 +58,14 @@ body.iha-service-premium>header{position:fixed!important;inset:0 0 auto!importan
 }
 @media(max-width:480px){
  body>header .iha-nav-layout>.iha-nav-home,body>header .iha-nav-home{display:none!important}
- body>header .iha-nav-right{gap:2px!important}
+ /* El botón cede sitio antes que el menú: con letra ampliada o de otro ancho pasa a dos líneas y nada se sale de la pantalla. */
+ body>header .iha-nav-right{gap:2px!important;flex:0 1 auto!important;min-width:0!important}
+ body>header .iha-nav-right .iha-nav-start{min-width:0!important;padding:5px 10px!important;white-space:normal!important;text-align:center!important;text-wrap:balance!important;line-height:1.15!important}
  body>header .iha-nav-buscar{display:none!important}
  body>header .iha-nav-groups .iha-nav-buscar-movil{display:flex!important;align-items:center!important;gap:20px!important;width:100%!important;min-height:52px!important;padding:10px 14px!important;border:0!important;border-radius:6px!important;background:rgba(121,228,255,.1)!important;color:var(--luz)!important;font-family:var(--texto)!important;font-weight:600!important;font-size:1.06rem!important;text-align:left!important;cursor:pointer!important}
 }
 @media(max-width:350px){
- body>header .iha-nav-right .iha-nav-start{padding:9px 9px!important;font-size:.86rem!important}
+ body>header .iha-nav-right .iha-nav-start{padding:5px 8px!important;font-size:.86rem!important}
 }
 
 /* Buscador de todo el sitio */

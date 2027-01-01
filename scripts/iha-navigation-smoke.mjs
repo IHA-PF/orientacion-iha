@@ -82,4 +82,16 @@ try{
    await page.close();
   }
  }
+ // Letra más ancha (otro tipo de letra o texto ampliado): el botón pasa a dos líneas y el menú sigue dentro de la pantalla.
+ for(const lang of ["es","en","fr","pt"])for(const width of [390,360,320]){
+  const page=await browser.newPage({viewport:{width,height:844},reducedMotion:"reduce"});
+  await page.goto("http://127.0.0.1:8765/?lang="+lang,{waitUntil:"domcontentloaded"});
+  await page.locator("body.iha-nav-ready > header .iha-nav-mobile-button").waitFor({state:"visible",timeout:13000});
+  const margin=await page.evaluate(()=>{
+   for(const e of document.querySelectorAll("body > header *"))if(!e.closest("svg"))e.style.setProperty("letter-spacing",".06em","important");
+   return Math.round(innerWidth-document.querySelector("header .iha-nav-mobile-button").getBoundingClientRect().right);
+  });
+  assert.ok(margin>=8,lang+" "+width+" px: wider letters push the menu to "+margin+" px from the edge");
+  await page.close();
+ }
 }finally{await browser.close();}
