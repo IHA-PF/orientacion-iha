@@ -59,7 +59,7 @@ body.iha-service-premium>header{position:fixed!important;inset:0 0 auto!importan
  body>header .iha-nav-groups{background:#0a143f!important;border:0!important;border-radius:0 0 12px 12px!important;padding:10px 14px 18px!important}
  body>header .iha-nav-groups :is(.iha-mobile-access,.iha-mobile-langs,.iha-nav-urgent){border-color:var(--filo)!important}
 }
-@media(max-width:480px){
+@media(max-width:620px){
  body>header .iha-nav-layout>.iha-nav-home,body>header .iha-nav-home{display:none!important}
  /* El botón cede sitio antes que el menú: con letra ampliada o de otro ancho pasa a dos líneas y nada se sale de la pantalla. */
  body>header .iha-nav-right{gap:2px!important;flex:0 1 auto!important;min-width:0!important}
