@@ -3,7 +3,7 @@ import {access, mkdir} from "node:fs/promises";
 import {chromium} from "playwright";
 
 // Portada de enero de 2027: la casa que responde, los plazos, tres perfiles, herramientas, método y cierre.
-const CASA=[["Me cancelaron la reserva","a-cancelacion"],["No me devuelven el depósito","a-cobros"],["No era lo anunciado","a-anuncio"],["El huésped no se va","h-huesped"],["El edificio me multó","h-ph"],["¿Mi zona lo permite?","h-pot"],["Impuestos de 2027","h-impuestos"]];
+const CASA=[["Cancelación de una reserva","a-cancelacion"],["Retención del depósito","a-cobros"],["Alojamiento no conforme","a-anuncio"],["Permanencia indebida del huésped","h-huesped"],["Sanción de la copropiedad","h-ph"],["Uso del suelo permitido","h-pot"],["Obligaciones tributarias 2027","h-impuestos"]];
 const browser=await chromium.launch();
 await mkdir("test-artifacts",{recursive:true});
 try{
@@ -16,7 +16,7 @@ try{
   const title=await box(".ihx-hero h1"),form=await box(".ihx-hero .ihx-form"),lead=await box(".ihx-hero .ihx-lead"),header=await box("body > header");
   assert.ok(title&&form&&lead,"hero heading, explanation and form must be visible");
   assert.equal(await page.locator("h1").count(),1,"one headline");
-  assert.equal((await page.locator(".ihx-hero .ihx-form label").textContent()).trim(),"O cuéntelo con sus palabras","form label");
+  assert.equal((await page.locator(".ihx-hero .ihx-form label").textContent()).trim(),"O describa su situación","form label");
   // En el teléfono la primera pantalla enseña el título, la casa y los primeros problemas; en pantallas anchas, también el formulario completo.
   const submit=await box(".ihx-hero .ihx-form button"),primera=await box(".pn-fichas li:first-child button"),alto=page.viewportSize().height;
   assert.ok(title.y>=header.y+header.height-1,"hero starts below the header");
@@ -62,7 +62,7 @@ try{
   assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-huespedes.webp","/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp"]);
   await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>!/vivienda-/.test(img.currentSrc)||img.naturalWidth<200))throw new Error("Housing photo resolution");});
   // Una sola acción cálida por bloque: el formulario, el simulador y el cierre.
-  assert.deepEqual((await page.locator("#app .pn-primario:visible, #app .ihx-form button:visible").allTextContents()).map(t=>t.trim()),["Ver qué hacer","Hacer la cuenta completa","Contar mi situación"],"primary actions");
+  assert.deepEqual((await page.locator("#app .pn-primario:visible, #app .ihx-form button:visible").allTextContents()).map(t=>t.trim()),["Consultar","Realizar la simulación completa","Exponer mi caso"],"primary actions");
   assert.equal(await page.locator("#como-funciona .ihx-step").count(),3,"three steps");
   assert.equal(await page.locator("#holo-about .ihx-trust-list li").count(),3,"three commitments");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
@@ -98,7 +98,7 @@ try{
   await page.close();
  }
  // The four languages render their own copy and links.
- for(const [lang,label,first] of [["en","Or tell us in your own words","/en/my-booking-was-cancelled/"],["fr","Ou dites-le avec vos mots","/fr/ma-reservation-a-ete-annulee/"],["pt","Ou conte com suas palavras","/pt/cancelaram-a-minha-reserva/"]]){
+ for(const [lang,label,first] of [["en","Or describe your situation","/en/my-booking-was-cancelled/"],["fr","Ou décrivez votre situation","/fr/ma-reservation-a-ete-annulee/"],["pt","Ou descreva sua situação","/pt/cancelaram-a-minha-reserva/"]]){
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
   await page.goto("http://127.0.0.1:8765/?lang="+lang);
   await page.locator("body.iha-nav-ready .ihx-hero .ihx-form").waitFor();

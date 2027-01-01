@@ -587,6 +587,12 @@ body:not(.iha-nav-ready) header .brand>b{font-family:"Public Sans",system-ui,san
  html body.iha-nav-ready>header .iha-nav-right{gap:10px!important;margin-left:0!important}
  html body.iha-nav-ready>header a.iha-nav-start{padding-inline:16px!important}
 }
+/* 01/01/2027 · Rótulos más largos: con el botón de inicio, el menú se acerca para no tocar la lupa; en francés, también sin él. */
+@media (min-width:1280px){
+ html body.iha-nav-ready>header>.iha-nav-layout.iha-nav-has-home>.iha-nav-groups.iha-nav-organised>.iha-nav-menu>summary{padding-inline:9px!important}
+ html[lang^="fr"] body.iha-nav-ready>header>.iha-nav-layout>.iha-nav-groups.iha-nav-organised>.iha-nav-menu>summary,html[lang^="fr"] body.iha-nav-ready>header .iha-nav-organised>a.iha-nav-link{padding-inline:8px!important}
+ html[lang^="fr"] body.iha-nav-ready>header .iha-nav-right{gap:8px!important}
+}
 /* En la ficha de resultado, la barra inferior ya lleva a WhatsApp: el botón flotante taparía «Copiar». */
 body:has(#app .cta-bar) a.iha-wa{display:none!important}
 

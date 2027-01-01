@@ -7,16 +7,16 @@
     "perfil": {
      "q": "¿Cuál es su situación?",
      "o": {
-      "propietario": "Alquilo mi inmueble por días",
-      "coanfitrion": "Administro inmuebles de otros (coanfitrión)",
-      "inversionista": "Voy a comprar para alquilar"
+      "propietario": "Ofrezco mi inmueble en alquiler por días",
+      "coanfitrion": "Administro inmuebles de terceros (coanfitrión)",
+      "inversionista": "Proyecto adquirir un inmueble para alquiler turístico"
      }
     },
     "necesidad": {
-     "q": "¿Qué necesita?",
+     "q": "¿Cuál es el objeto de su consulta?",
      "o": {
-      "regla": "Ponerme en regla o revisar que todo esté bien",
-      "problema": "Tengo un problema en curso"
+      "regla": "Regularizar mi actividad o verificar su cumplimiento",
+      "problema": "Conflicto en curso"
      }
     },
     "ciudad": {
@@ -29,11 +29,11 @@
      }
     },
     "zona": {
-     "q": "¿Sabe si el uso del suelo de su zona (POT) permite la vivienda turística?",
+     "q": "¿Permite el uso del suelo de su zona (POT) la vivienda turística?",
      "o": {
       "si": "Sí, lo verifiqué",
-      "no": "Creo que no lo permite",
-      "nose": "No sé"
+      "no": "Considero que no lo permite",
+      "nose": "No dispongo de esa información"
      }
     },
     "rnt": {
@@ -41,7 +41,7 @@
      "o": {
       "si": "Sí",
       "no": "No",
-      "nose": "No sé"
+      "nose": "No dispongo de esa información"
      }
     },
     "ph": {
@@ -49,8 +49,8 @@
      "o": {
       "si": "Sí",
       "no": "No",
-      "nose": "No sé",
-      "casa": "No está en un edificio o conjunto"
+      "nose": "No dispongo de esa información",
+      "casa": "El inmueble no forma parte de un edificio o conjunto"
      }
     },
     "sire": {
@@ -58,19 +58,19 @@
      "o": {
       "si": "Sí",
       "no": "No",
-      "nose": "No sé"
+      "nose": "No dispongo de esa información"
      }
     },
     "canalh": {
-     "q": "¿Cómo alquila o piensa alquilar?",
+     "q": "¿En qué modalidad ofrece o prevé ofrecer el inmueble?",
      "o": {
       "plataforma": "Por plataformas de alojamiento",
       "directo": "Directamente, sin plataforma",
-      "ambos": "De las dos formas"
+      "ambos": "En ambas modalidades"
      }
     },
     "n": {
-     "q": "¿Cuántos inmuebles?",
+     "q": "¿Cuántos inmuebles tiene a su cargo?",
      "o": {
       "1": "Uno",
       "2-5": "De 2 a 5",
@@ -83,28 +83,28 @@
    "tema": "Protección al consumidor",
    "preguntas": {
     "sector": {
-     "q": "¿Sobre qué es su caso?",
+     "q": "¿Sobre qué materia versa su caso?",
      "o": {
       "alojamiento": "Una reserva o un alojamiento por días",
-      "arriendo": "Un arriendo por meses",
-      "_anfitrion": "Soy anfitrión o propietario",
-      "_plataforma": "Mi cuenta, mis pagos o mi anuncio en una plataforma",
+      "arriendo": "Arrendamiento mensual",
+      "_anfitrion": "Anfitrión o propietario",
+      "_plataforma": "Cuenta, pagos o anuncio en una plataforma",
       "_otra": "Otra plataforma o servicio"
      }
     },
     "situacion": {
-     "q": "¿Qué pasó exactamente?",
+     "q": "¿Qué ocurrió exactamente?",
      "o": "situaciones"
     },
     "estancia": {
-     "q": "¿Cuánto duraba la estancia?",
+     "q": "¿Cuál era la duración de la estancia?",
      "o": {
       "corta": "Menos de 30 días",
       "larga": "Un mes o más"
      }
     },
     "canal": {
-     "q": "¿Cómo reservó?",
+     "q": "¿Por qué canal efectuó la reserva?",
      "o": {
       "plataforma": "Por una plataforma o aplicación",
       "agencia": "Por una agencia de viajes",
@@ -112,16 +112,16 @@
      }
     },
     "pago": {
-     "q": "¿Cómo pagó?",
+     "q": "¿Qué medio de pago utilizó?",
      "o": {
       "tarjeta": "Con tarjeta de crédito o débito",
       "transfer": "Por transferencia o billetera digital",
       "efectivo": "En efectivo",
-      "na": "No he pagado o no aplica"
+      "na": "No ha habido pago o no procede"
      }
     },
     "cuando": {
-     "q": "¿Cuándo ocurrió?",
+     "q": "¿Cuándo ocurrieron los hechos?",
      "o": {
       "5d": "Hace menos de 5 días hábiles",
       "1m": "Hace menos de un mes",
@@ -129,15 +129,15 @@
      }
     },
     "reclamo": {
-     "q": "¿Ya reclamó por escrito a la empresa?",
+     "q": "¿Ha presentado ya una reclamación escrita a la empresa?",
      "o": {
-      "no": "Todavía no",
-      "sinresp": "Sí, y no me responden",
-      "negado": "Sí, y me lo negaron"
+      "no": "Aún no",
+      "sinresp": "Sí, sin respuesta",
+      "negado": "Sí, y la solicitud fue denegada"
      }
     },
     "monto": {
-     "q": "¿Cuánto dinero está en juego, más o menos?",
+     "q": "¿Cuál es la cuantía aproximada en disputa?",
      "o": {
       "bajo": "Menos de 100 USD",
       "medio": "Entre 100 y 1.000 USD",
@@ -145,10 +145,10 @@
      }
     },
     "reside": {
-     "q": "¿Vive en Colombia?",
+     "q": "¿Reside en Colombia?",
      "o": {
-      "co": "Vivo en Colombia",
-      "ext": "Estoy de visita o vivo fuera de Colombia"
+      "co": "Resido en Colombia",
+      "ext": "Estoy de visita o resido fuera de Colombia"
      }
     }
    }
@@ -159,30 +159,30 @@
     "rol": {
      "q": "¿Cuál es su relación con la plataforma?",
      "o": {
-      "anfitrion": "Ofrezco alojamiento en ella",
-      "usuario": "La uso como huésped",
-      "_otra": "Es otra plataforma: transporte, reparto o compras"
+      "anfitrion": "Ofrezco alojamiento en la plataforma",
+      "usuario": "Como huésped",
+      "_otra": "Otra plataforma: transporte, domicilios o comercio electrónico"
      }
     },
     "problema": {
-     "q": "¿Cuál es el problema?",
+     "q": "¿Cuál es el objeto del conflicto?",
      "o": {
-      "cuenta": "Mi cuenta fue suspendida o bloqueada",
-      "pagos": "Me retienen pagos",
-      "anuncio": "Retiraron mi anuncio",
-      "reembolso": "Me negaron un reembolso o una compensación",
-      "sancion": "Una sanción o reseña que considero injusta"
+      "cuenta": "Suspensión o bloqueo de la cuenta",
+      "pagos": "Retención de pagos",
+      "anuncio": "Retiro de un anuncio",
+      "reembolso": "Denegación de un reembolso o de una compensación",
+      "sancion": "Sanción o reseña que considero injustificada"
      }
     },
     "explicacion": {
-     "q": "¿La plataforma le dio una explicación por escrito?",
+     "q": "¿La plataforma le comunicó los motivos por escrito?",
      "o": {
       "si": "Sí",
-      "no": "No, o solo un mensaje automático"
+      "no": "No, o únicamente un mensaje automático"
      }
     },
     "monto": {
-     "q": "¿Cuánto dinero está en juego, más o menos?",
+     "q": "¿Cuál es la cuantía aproximada en disputa?",
      "o": {
       "bajo": "Menos de 100 USD",
       "medio": "Entre 100 y 1.000 USD",
@@ -190,44 +190,44 @@
      }
     },
     "reside": {
-     "q": "¿Vive en Colombia?",
+     "q": "¿Reside en Colombia?",
      "o": {
-      "co": "Vivo en Colombia",
-      "ext": "Estoy de visita o vivo fuera de Colombia"
+      "co": "Resido en Colombia",
+      "ext": "Estoy de visita o resido fuera de Colombia"
      }
     }
    }
   }
  },
  "situaciones": {
-  "a-cancelacion": "Me cancelaron la reserva",
-  "a-sobreventa": "Llegué al hotel y no tenían mi habitación (sobreventa)",
-  "a-desalojo": "El anfitrión me canceló durante la estadía o llamó a la policía para sacarme",
-  "a-anuncio": "El alojamiento no era el anunciado",
-  "a-cobros": "Cobros de más o depósito no devuelto",
-  "a-dano": "Daño, accidente o robo en el alojamiento",
-  "a-quiero-cancelar": "Quiero cancelar mi reserva",
-  "h-lista": "Vivienda turística en regla: la lista completa",
-  "h-impuestos": "Impuestos de la vivienda turística: qué declarar y pagar",
-  "h-rnt": "Alquilo por días sin RNT o con el RNT vencido",
-  "h-ph": "El edificio no permite el alquiler por días o me multaron",
-  "h-registros": "Registro de huéspedes: TRA y reporte de extranjeros (SIRE)",
-  "h-huesped": "Un huésped no se quiere ir o incumple las reglas: ¿puedo llamar a la policía?",
-  "h-pot": "¿Mi zona permite la vivienda turística? (Medellín)",
-  "h-comprar": "¿Va a comprar o arrendar un apartamento para alquilar por días en Medellín? Verifique antes",
-  "h-finca": "¿Alquila por días una finca o una casa en un pueblo? Lo que cambia fuera de Medellín",
-  "p-cuenta": "Me suspendieron o bloquearon la cuenta",
-  "p-pagos": "La plataforma me retiene los pagos",
-  "p-anuncio": "Me retiraron un anuncio",
-  "o-arriendo": "Arriendo por meses: depósito, aumento o reparaciones",
-  "r-desalojo": "El arrendador me quiere sacar, cambió la cerradura o me cortó los servicios",
-  "r-inmobiliaria": "La inmobiliaria no me responde, no me devuelve dinero o cobra lo que no debe",
-  "r-larga": "Reservé por una app por un mes o más: ¿qué reglas aplican?"
+  "a-cancelacion": "Cancelación de una reserva",
+  "a-sobreventa": "Sobreventa y falta de disponibilidad de la habitación reservada",
+  "a-desalojo": "Cancelación durante la estancia y expulsión del alojamiento",
+  "a-anuncio": "Alojamiento no conforme con el anuncio",
+  "a-cobros": "Cobros indebidos y restitución de depósitos",
+  "a-dano": "Daños, accidentes o hurtos en el alojamiento",
+  "a-quiero-cancelar": "Cancelación de una reserva por el huésped",
+  "h-lista": "Requisitos de cumplimiento normativo para vivienda turística",
+  "h-impuestos": "Obligaciones tributarias de la vivienda turística",
+  "h-rnt": "Alquiler turístico sin Registro Nacional de Turismo vigente",
+  "h-ph": "Restricciones de propiedad horizontal y sanciones por alquiler turístico",
+  "h-registros": "Registro de huéspedes (TRA) y reporte de extranjeros (SIRE)",
+  "h-huesped": "Incumplimiento de las normas del alojamiento y negativa del huésped a retirarse",
+  "h-pot": "Compatibilidad del uso del suelo para vivienda turística en Medellín",
+  "h-comprar": "Evaluación previa a la adquisición o arrendamiento para alquiler turístico en Medellín",
+  "h-finca": "Requisitos de alquiler turístico de fincas y viviendas rurales",
+  "p-cuenta": "Suspensión de cuentas en plataformas de alojamiento",
+  "p-pagos": "Retención de pagos por plataformas de alojamiento",
+  "p-anuncio": "Retirada de anuncios de alojamiento",
+  "o-arriendo": "Arrendamiento mensual: depósitos, reajustes y reparaciones",
+  "r-desalojo": "Desalojo, cambio de cerraduras o interrupción de servicios",
+  "r-inmobiliaria": "Incumplimientos y cobros indebidos de agencias inmobiliarias",
+  "r-larga": "Reservas de alojamiento de un mes o más: régimen jurídico aplicable"
  },
  "colores": {
-  "green": "Verde: puede avanzar con calma",
-  "orange": "Naranja: hay puntos por revisar pronto",
-  "red": "Rojo: conviene actuar ya"
+  "green": "Verde: sin impedimentos aparentes",
+  "orange": "Naranja: aspectos por verificar a la brevedad",
+  "red": "Rojo: se recomienda una actuación inmediata"
  },
  "ficha": {
   "folio": [
@@ -270,10 +270,10 @@
    "Seu nome"
   ],
   "ciudad": [
-   "Ciudad donde ocurrió",
-   "City where it happened",
-   "Ville où cela s’est passé",
-   "Cidade onde aconteceu"
+   "Ciudad de los hechos",
+   "City where the events took place",
+   "Ville où les faits se sont produits",
+   "Cidade dos fatos"
   ],
   "barrio": [
    "Barrio o sector del inmueble",
@@ -295,60 +295,60 @@
    "Plataformas onde anuncia"
   ],
   "cuenta": [
-   "Nombre de su cuenta o perfil (no la contraseña)",
+   "Nombre de la cuenta o del perfil (no incluya la contraseña)",
    "Your account or profile name (not the password)",
    "Nom de votre compte ou profil (pas le mot de passe)",
    "Nome da conta ou perfil (não a senha)"
   ],
   "inmueble": [
-   "Qué tipo de inmueble (apartamento, casa…)",
+   "Tipo de inmueble (apartamento, casa…)",
    "Type of property (flat, house…)",
    "Type de bien (appartement, maison…)",
    "Tipo de imóvel (apartamento, casa…)"
   ],
   "fecha": [
    "Fecha de los hechos",
-   "Date it happened",
+   "Date of the events",
    "Date des faits",
    "Data dos fatos",
-   "Fecha del bloqueo o del problema",
-   "Date of the block or problem",
-   "Date du blocage ou du problème",
-   "Data do bloqueio ou do problema"
+   "Fecha del bloqueo o del hecho",
+   "Date of the block or event",
+   "Date du blocage ou du fait",
+   "Data do bloqueio ou do fato"
   ],
   "relato": [
    "Descripción de los hechos (2 o 3 líneas)",
    "Description of the facts (2 or 3 lines)",
    "Exposé des faits (2 ou 3 lignes)",
    "Descrição dos fatos (2 ou 3 linhas)",
-   "Qué necesita resolver, en 2 o 3 líneas",
-   "What you need to sort out, in 2 or 3 lines",
-   "Ce que vous devez régler, en 2 ou 3 lignes",
-   "O que precisa resolver, em 2 ou 3 linhas"
+   "Objeto de la consulta, en 2 o 3 líneas",
+   "Subject of the enquiry, in 2 or 3 lines",
+   "Objet de la demande, en 2 ou 3 lignes",
+   "Objeto da consulta, em 2 ou 3 linhas"
   ],
   "pruebas": [
-   "Pruebas que ya tiene",
-   "Evidence you already have",
-   "Preuves que vous avez déjà",
-   "Provas que você já tem",
-   "Lo que ya tiene",
+   "Pruebas de que dispone",
+   "Evidence available to you",
+   "Preuves dont vous disposez",
+   "Provas de que você dispõe",
+   "Elementos de que dispone",
    "What you already have",
-   "Ce que vous avez déjà",
-   "O que você já tem"
+   "Éléments dont vous disposez",
+   "Elementos de que você dispõe"
   ]
  },
  "pruebas": [
   [
    "Mensajes o correos",
    "Messages or emails",
-   "Messages ou e-mails",
+   "Messages ou courriers électroniques",
    "Mensagens ou e-mails"
   ],
   [
-   "Fotos o videos",
-   "Photos or videos",
-   "Photos ou vidéos",
-   "Fotos ou vídeos"
+   "Fotografías o videos",
+   "Photographs or videos",
+   "Photographies ou vidéos",
+   "Fotografias ou vídeos"
   ],
   [
    "Factura o comprobante de pago",
@@ -363,10 +363,10 @@
    "Reserva ou contrato"
   ],
   [
-   "Reclamo escrito y su respuesta",
-   "Written complaint and its answer",
-   "Réclamation écrite et sa réponse",
-   "Reclamação escrita e a resposta"
+   "Reclamación escrita y su respuesta",
+   "Written claim and the reply",
+   "Réclamation écrite et réponse reçue",
+   "Reclamação escrita e sua resposta"
   ],
   [
    "RNT vigente",
@@ -399,15 +399,15 @@
    "Código de conduta contra a exploração sexual de menores"
   ],
   [
-   "Carta de multa o aviso de la plataforma",
-   "Fine letter or platform notice",
-   "Lettre d’amende ou avis de la plateforme",
-   "Carta de multa ou aviso da plataforma"
+   "Comunicación de la sanción o aviso de la plataforma",
+   "Penalty letter or platform notice",
+   "Courrier de sanction ou avis de la plateforme",
+   "Comunicação da sanção ou aviso da plataforma"
   ],
   [
    "Avisos o correos de la plataforma",
    "Platform notices or emails",
-   "Avis ou e-mails de la plateforme",
+   "Avis ou courriers électroniques de la plateforme",
    "Avisos ou e-mails da plataforma"
   ],
   [
@@ -424,7 +424,7 @@
   ],
   [
    "Apelación enviada y su respuesta",
-   "Appeal sent and its answer",
+   "Appeal sent and the reply",
    "Recours envoyé et sa réponse",
    "Recurso enviado e a resposta"
   ],
@@ -437,22 +437,22 @@
  ],
  "servicios": [
   [
-   "Hágalo usted mismo, gratis",
-   "Do it yourself, for free",
-   "Faites-le vous-même, gratuitement",
-   "Faça você mesmo, de graça"
+   "Gestión por cuenta propia, sin costo",
+   "Self-managed, free of charge",
+   "Démarche personnelle, sans frais",
+   "Gestão por conta própria, sem custo"
   ],
   [
-   "Pregunta escrita a una abogada",
-   "Written question to a lawyer",
-   "Question écrite à une avocate",
-   "Pergunta escrita a uma advogada"
+   "Consulta jurídica escrita",
+   "Written legal consultation",
+   "Consultation juridique écrite",
+   "Consulta jurídica escrita"
   ],
   [
-   "Análisis de su caso",
-   "Case analysis",
-   "Analyse de votre dossier",
-   "Análise do seu caso"
+   "Análisis jurídico del caso",
+   "Legal case analysis",
+   "Analyse juridique du dossier",
+   "Análise jurídica do caso"
   ],
   [
    "Reclamación administrativa",
@@ -461,22 +461,22 @@
    "Reclamação administrativa"
   ],
   [
-   "Fraude: denuncia y reclamo",
-   "Fraud: report and claim",
-   "Fraude : plainte et réclamation",
-   "Fraude: denúncia e reclamação"
+   "Asistencia jurídica ante fraudes de alojamiento",
+   "Legal assistance with accommodation fraud",
+   "Assistance juridique en cas de fraude liée à l’hébergement",
+   "Assistência jurídica em casos de fraude de hospedagem"
   ],
   [
-   "Revisión legal en su idioma",
+   "Revisión jurídica en su idioma",
    "Legal review in your language",
-   "Revue juridique dans votre langue",
+   "Examen juridique dans votre langue",
    "Revisão jurídica no seu idioma"
   ],
   [
-   "Reclamo después del viaje",
-   "Claim handled after you leave",
-   "Réclamation après votre départ",
-   "Reclamação depois da viagem"
+   "Gestión de reclamaciones de alojamiento desde el exterior",
+   "Accommodation claims from abroad",
+   "Gestion des réclamations d’hébergement depuis l’étranger",
+   "Gestão de reclamações de hospedagem a partir do exterior"
   ],
   [
    "Alertas Anfitrión",
@@ -491,16 +491,16 @@
    "Plano Anfitrión en regla"
   ],
   [
-   "Revisión: vivienda en regla",
-   "Review: is your rental compliant?",
-   "Vérification : logement en règle",
-   "Revisão: imóvel em dia"
+   "Diagnóstico de cumplimiento: vivienda turística",
+   "Compliance review: short-term rental property",
+   "Diagnostic de conformité : logement touristique",
+   "Diagnóstico de conformidade: imóvel de temporada"
   ],
   [
-   "Revisión: finca en regla",
-   "Review: is your finca compliant?",
-   "Vérification : finca en règle",
-   "Revisão: finca em dia"
+   "Diagnóstico de cumplimiento: finca turística",
+   "Compliance review: finca",
+   "Diagnostic de conformité : finca",
+   "Diagnóstico de conformidade: finca"
   ],
   [
    "Auditoría de transición POT",
@@ -509,22 +509,22 @@
    "Auditoria de transição do POT"
   ],
   [
-   "Respuesta a requerimiento o sanción",
-   "Reply to an official notice or sanction",
-   "Réponse à une mise en demeure ou une sanction",
-   "Resposta a notificação ou sanção"
+   "Respuesta a requerimientos y sanciones",
+   "Response to official notices and sanctions",
+   "Réponse aux mises en demeure et aux sanctions",
+   "Resposta a notificações e sanções"
   ],
   [
-   "Cuenta suspendida o pagos retenidos",
-   "Suspended account or withheld payouts",
-   "Compte suspendu ou paiements bloqués",
-   "Conta suspensa ou pagamentos retidos"
+   "Suspensión de cuentas y retención de pagos",
+   "Account suspension and withheld payouts",
+   "Suspension de compte et retenue de paiements",
+   "Suspensão de contas e retenção de pagamentos"
   ],
   [
-   "Auditoría previa a la compra",
-   "Pre-purchase legal audit",
-   "Audit juridique avant achat",
-   "Auditoria prévia à compra"
+   "Auditoría previa a la adquisición",
+   "Pre-acquisition audit",
+   "Audit préalable à l’acquisition",
+   "Auditoria prévia à aquisição"
   ],
   [
    "Formalización de su vivienda turística",
@@ -534,7 +534,7 @@
   ],
   [
    "Diagnóstico de cumplimiento",
-   "Compliance diagnosis",
+   "Compliance review",
    "Diagnostic de conformité",
    "Diagnóstico de conformidade"
   ],
@@ -545,22 +545,22 @@
    "Plano Anfitrión en regla, de 2 a 5 imóveis"
   ],
   [
-   "Plan a medida para operadores",
-   "Custom plan for operators",
-   "Formule sur mesure pour opérateurs",
+   "Plan a la medida para operadores",
+   "Tailored plan for operators",
+   "Offre sur mesure pour les opérateurs",
    "Plano sob medida para operadores"
   ],
   [
-   "Kit de autonomía",
-   "Self-help kit",
-   "Kit d’autonomie",
-   "Kit de autonomia"
+   "Recursos para la gestión propia",
+   "Self-help resources",
+   "Ressources pour la démarche personnelle",
+   "Recursos para a gestão própria"
   ],
   [
    "Revisión de expediente",
    "Case file review",
-   "Revue du dossier",
-   "Revisão de dossiê"
+   "Examen du dossier",
+   "Exame do expediente"
   ],
   [
    "Paquete de reclamación",
@@ -614,7 +614,7 @@
    "Plataforma de hospedagem"
   ],
   "situacion": [
-   "Situación concreta",
+   "Situación específica",
    "Specific situation",
    "Situation précise",
    "Situação específica"
@@ -634,9 +634,9 @@
   ],
   "resultado": [
    "Resultado que desea obtener",
-   "Desired outcome",
+   "Outcome sought",
    "Résultat recherché",
-   "Resultado pretendido"
+   "Resultado desejado"
   ],
   "fecha": [
    "Fecha aproximada de los hechos (opcional)",
