@@ -27,12 +27,12 @@ body.iha-nav-ready>header:has(.iha-nav-mobile-open){background:#070d2a!important
  html body.iha-nav-ready>header .iha-nav-groups>.iha-nav-menu{position:static!important}
  html body.iha-nav-ready>header .iha-nav-groups>.iha-nav-menu[open]>.iha-nav-mega{left:0!important;right:0!important;top:calc(100% - 4px)!important;width:min(940px,100%)!important;max-width:none!important;margin:0 auto!important;padding:26px 28px!important;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))!important;gap:12px 28px!important}
  html body.iha-nav-ready>header .iha-nav-start{white-space:nowrap!important}
- html body.iha-nav-ready>header .lbtn::before{content:none!important}
 }
 body>header :is(.iha-nav-trigger,.iha-nav-link,.iha-nav-price,.iha-nav-login,.iha-nav-home,.lbtn){font-family:var(--texto)!important;font-weight:500!important;color:var(--luz)!important;background:none!important;border:0!important;border-radius:6px!important;box-shadow:none!important;letter-spacing:0!important;text-decoration:none!important}
 body>header :is(.iha-nav-trigger,.iha-nav-link,.iha-nav-price,.iha-nav-login,.iha-nav-home,.lbtn) span{font-family:inherit!important;font-weight:inherit!important}
 body>header :is(.iha-nav-trigger,.iha-nav-link,.iha-nav-price,.iha-nav-login,.iha-nav-home,.lbtn):hover{color:var(--holo)!important;background:none!important}
 body>header .iha-nav-link[aria-current=page],body>header details[open]>.iha-nav-trigger{color:var(--holo)!important}
+body>header .lbtn::before{content:none!important}
 body>header .iha-nav-start{min-height:46px!important;padding:11px 20px!important;border:1.5px solid var(--ventana)!important;border-radius:6px!important;background:rgba(27,16,41,.35)!important;color:var(--ventana)!important;box-shadow:none!important;font-family:var(--titulo)!important;font-weight:700!important;font-size:1rem!important;letter-spacing:0!important;text-decoration:none!important}
 body>header .iha-nav-start:hover{background:var(--ventana)!important;color:var(--tinta)!important}
 body>header .iha-nav-mobile-button{border:1.5px solid rgba(121,228,255,.5)!important;border-radius:6px!important;background:none!important}

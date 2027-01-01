@@ -7199,7 +7199,7 @@
         puntos,
         alTocar: abrir,
         // A la derecha del texto en pantallas anchas; centrada en el teléfono.
-        centro: (w2, h2) => (w2 > 1100 ? [0.71, 0.55, Math.min(38, w2 / 42)] : w2 > 700 ? [0.72, 0.5, 23] : [0.5, 0.52, w2 / 21]),
+        centro: (w2, h2) => (w2 > 1100 ? [0.71, 0.55, Math.min(38, w2 / 42)] : w2 > 700 ? [0.74, 0.47, Math.min(23, w2 / 44)] : [0.5, 0.52, w2 / 21]),
       });
       escena.classList.add("viva");
     };
