@@ -6,10 +6,10 @@ ready(()=>{
  if(!body||!main||!bar||body.classList.contains("iha-site-surface")||document.getElementById("iha-global-hero"))return;
  const lang=(document.documentElement.lang||"es").toLowerCase().slice(0,2);
  const tr={
- es:{home:"Inicio",services:"Servicios y precios",legal:"Cómo trabajamos",start:"Enviar mi caso",kicker:"IHA · SOLUCIONES LEGALES"},
- en:{home:"Home",services:"Services & prices",legal:"How we work",start:"Send my case",kicker:"IHA · LEGAL SOLUTIONS"},
- fr:{home:"Accueil",services:"Services et tarifs",legal:"Notre méthode",start:"Envoyer mon dossier",kicker:"IHA · SOLUTIONS JURIDIQUES"},
- pt:{home:"Início",services:"Serviços e preços",legal:"Como trabalhamos",start:"Enviar meu caso",kicker:"IHA · SOLUÇÕES JURÍDICAS"}};
+ es:{home:"Inicio",services:"Servicios y honorarios",legal:"Nuestro método",start:"Remitir mi caso",kicker:"IHA · SOLUCIONES LEGALES"},
+ en:{home:"Home",services:"Services and fees",legal:"Our method",start:"Submit my case",kicker:"IHA · LEGAL SOLUTIONS"},
+ fr:{home:"Accueil",services:"Services et honoraires",legal:"Notre méthode",start:"Transmettre mon dossier",kicker:"IHA · SOLUTIONS JURIDIQUES"},
+ pt:{home:"Início",services:"Serviços e honorários",legal:"Nosso método",start:"Enviar meu caso",kicker:"IHA · SOLUÇÕES JURÍDICAS"}};
  const t=tr[lang]||tr.es;
  const pages={es:{services:"servicios-y-precios",prepare:"prepare-su-caso"},en:{services:"services-and-prices",prepare:"prepare-your-case"},fr:{services:"services-et-prix",prepare:"preparez-votre-dossier"},pt:{services:"servicos-e-precos",prepare:"prepare-o-seu-caso"}}[lang]||{services:"servicios-y-precios",prepare:"prepare-su-caso"};
  const hrefs={home:"/"+lang+"/",legal:"/?lang="+lang+"#como-trabajamos",services:"/"+lang+"/"+pages.services+"/",prepare:"/"+lang+"/"+pages.prepare+"/"};
@@ -44,7 +44,7 @@ ready(()=>{
  if(/^\/(es\/servicios|en\/services|fr\/services|pt\/servicos)\/[^/]+\//.test(location.pathname)){
    const primary=main.querySelector(".cta a[href]");
    if(primary){action.href=primary.href;action.textContent=primary.textContent}
-   const faqText={"es":["Preguntas frecuentes","¿Cómo se confirma el alcance?","Antes de contratar, solicite el alcance, el precio y las condiciones por escrito.","Servicios y precios","servicios-y-precios"],"en":["Frequently asked questions","How is the scope confirmed?","Before engaging a service, ask for the scope, price and terms in writing.","Services and prices","services-and-prices"],"fr":["Questions fréquentes","Comment le périmètre est-il confirmé ?","Avant de vous engager, demandez le périmètre, le prix et les conditions par écrit.","Services et prix","services-et-prix"],"pt":["Perguntas frequentes","Como é confirmado o escopo?","Antes de contratar, solicite o escopo, o preço e as condições por escrito.","Serviços e preços","servicos-e-precos"]};
+   const faqText={"es":["Preguntas frecuentes","¿Cómo se confirma el alcance?","Antes de contratar, solicite el alcance, los honorarios y las condiciones por escrito.","Servicios y honorarios","servicios-y-precios"],"en":["Frequently asked questions","How is the scope confirmed?","Before engaging a service, request the scope, fees and terms in writing.","Services and fees","services-and-prices"],"fr":["Questions fréquentes","Comment le périmètre est-il confirmé ?","Avant de souscrire une prestation, demandez par écrit le périmètre, les honoraires et les conditions.","Services et honoraires","services-et-prix"],"pt":["Perguntas frequentes","Como é confirmado o escopo?","Antes de contratar, solicite por escrito o escopo, os honorários e as condições.","Serviços e honorários","servicos-e-precos"]};
    const [title,question,answer,catalogue,slug]=faqText[document.documentElement.lang.slice(0,2)]||faqText.es;
    const faq=document.createElement("section"),heading=document.createElement("h2"),item=document.createElement("details"),summary=document.createElement("summary"),p=document.createElement("p");
    heading.textContent=title;summary.textContent=question;p.textContent=answer;item.append(summary,p);faq.append(heading,item);

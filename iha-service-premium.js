@@ -3,22 +3,22 @@
 (function () {
  "use strict";
  const copy={
-  es:{eyebrow:"IHA · SERVICIOS JURÍDICOS", planned:"En preparación · consulte disponibilidad",
-      steps:[["Describa su necesidad","Explique su situación y el objetivo que busca."],
-             ["Confirme las condiciones","Reciba por escrito el alcance, precio, plazo y exclusiones."],
-             ["Reciba el servicio","Tras acordar la contratación, se realiza la prestación indicada en esta ficha."]]},
+  es:{eyebrow:"IHA · SERVICIOS JURÍDICOS", planned:"En preparación · consulte la disponibilidad",
+      steps:[["Exposición del caso","Indique su situación y el resultado que desea obtener."],
+             ["Confirmación de las condiciones","Recibe por escrito el alcance, los honorarios, el plazo y las exclusiones."],
+             ["Prestación del servicio","Una vez formalizada la contratación, se realiza la prestación descrita en esta ficha."]]},
   en:{eyebrow:"IHA · LEGAL SERVICES",planned:"In preparation · check availability",
-      steps:[["Describe your need","Explain your circumstances and the outcome you seek."],
-             ["Confirm the terms","Receive the scope, price, timing and exclusions in writing."],
-             ["Receive the service","Once engagement is agreed, the service described on this page is provided."]]},
+      steps:[["Statement of the case","Set out your circumstances and the outcome sought."],
+             ["Confirmation of terms","You receive the scope, fees, timing and exclusions in writing."],
+             ["Provision of the service","Once engagement is formalised, the service described on this page is provided."]]},
   fr:{eyebrow:"IHA · SERVICES JURIDIQUES",planned:"En préparation · vérifier la disponibilité",
-      steps:[["Exposez votre besoin","Décrivez votre situation et l'objectif recherché."],
-             ["Validez les conditions","Recevez par écrit le périmètre, le prix, les délais et les exclusions."],
-             ["Recevez la prestation","Après accord, la prestation décrite dans cette fiche est réalisée."]]},
+      steps:[["Exposé du dossier","Indiquez votre situation et le résultat recherché."],
+             ["Confirmation des conditions","Vous recevez par écrit le périmètre, les honoraires, le délai et les exclusions."],
+             ["Réalisation de la prestation","Une fois le contrat conclu, la prestation décrite dans cette fiche est réalisée."]]},
   pt:{eyebrow:"IHA · SERVIÇOS JURÍDICOS",planned:"Em preparação · consulte a disponibilidade",
-      steps:[["Explique sua necessidade","Descreva sua situação e o resultado que busca."],
-             ["Confirme as condições","Receba por escrito o escopo, o preço, o prazo e as exclusões."],
-             ["Receba o serviço","Após o acordo, o serviço descrito nesta página é prestado."]]}
+      steps:[["Exposição do caso","Informe sua situação e o resultado desejado."],
+             ["Confirmação das condições","Você recebe por escrito o escopo, os honorários, o prazo e as exclusões."],
+             ["Prestação do serviço","Uma vez formalizada a contratação, é realizado o serviço descrito nesta página."]]}
  };
  function node(tag, cls, text){
    const el=document.createElement(tag);
@@ -32,7 +32,7 @@
    const heading=main.querySelector(":scope > h1");
    const lead=main.querySelector(":scope > .lead");
    const sections=Array.from(main.querySelectorAll(":scope > section"));
-   const price=sections.find(section=>/^(precio|price|prix|preço)\b/i.test(section.querySelector("h2")?.textContent?.trim()||""));
+   const price=sections.find(section=>/^(honorarios|fees|honoraires|honorários)\b/i.test(section.querySelector("h2")?.textContent?.trim()||""));
    const cta=sections.find(section=>section.classList.contains("cta"));
    if(!heading||!lead||!price||!cta||sections.length<5)return;
    const lang=(document.documentElement.lang||"es").slice(0,2).toLowerCase();
@@ -49,7 +49,7 @@
      link.textContent=editorial.request;
      const paragraph=cta.querySelector("p");
      // Apply the professional wording only to the existing generic request paragraph, never to specific waitlist/payment conditions.
-     if(paragraph&&/^(Elija el servicio|Choose the service|Choisissez le service|Escolha o serviço)/.test(paragraph.textContent.trim()))paragraph.textContent=({"es":"Describa su situación y prepare la solicitud para enviarla por WhatsApp o correo electrónico. Antes de contratar, le confirmaremos por escrito el alcance de la prestación y las modalidades de pago. No adjunte documentos en esta primera solicitud.","en":"Describe your situation and prepare your request for submission via WhatsApp or email. Before engagement, we will confirm the scope of service and payment arrangements in writing. Do not attach documents to this initial request.","fr":"Décrivez votre situation et préparez votre demande pour la transmettre par WhatsApp ou courrier électronique. Avant tout engagement, nous vous confirmerons par écrit le périmètre de la prestation et les modalités de paiement. Ne joignez pas de documents à cette première demande.","pt":"Descreva sua situação e prepare sua solicitação para envio por WhatsApp ou e-mail. Antes da contratação, confirmaremos por escrito o escopo da prestação e as condições de pagamento. Não anexe documentos a esta primeira solicitação."})[lang]||({"es":"Describa su situación y prepare la solicitud para enviarla por WhatsApp o correo electrónico. Antes de contratar, le confirmaremos por escrito el alcance de la prestación y las modalidades de pago. No adjunte documentos en esta primera solicitud.","en":"Describe your situation and prepare your request for submission via WhatsApp or email. Before engagement, we will confirm the scope of service and payment arrangements in writing. Do not attach documents to this initial request.","fr":"Décrivez votre situation et préparez votre demande pour la transmettre par WhatsApp ou courrier électronique. Avant tout engagement, nous vous confirmerons par écrit le périmètre de la prestation et les modalités de paiement. Ne joignez pas de documents à cette première demande.","pt":"Descreva sua situação e prepare sua solicitação para envio por WhatsApp ou e-mail. Antes da contratação, confirmaremos por escrito o escopo da prestação e as condições de pagamento. Não anexe documentos a esta primeira solicitação."}).es;
+     if(paragraph&&/^(Seleccione el servicio|Select the service|Sélectionnez la prestation|Selecione o serviço)/.test(paragraph.textContent.trim()))paragraph.textContent=({"es":"Describa su situación y prepare la solicitud para enviarla por WhatsApp o correo electrónico. Antes de contratar, le confirmaremos por escrito el alcance de la prestación y las modalidades de pago. No adjunte documentos en esta primera solicitud.","en":"Describe your situation and prepare your request for submission via WhatsApp or email. Before engagement, we will confirm the scope of service and payment arrangements in writing. Do not attach documents to this initial request.","fr":"Décrivez votre situation et préparez votre demande pour la transmettre par WhatsApp ou courrier électronique. Avant tout engagement, nous vous confirmerons par écrit le périmètre de la prestation et les modalités de paiement. Ne joignez pas de documents à cette première demande.","pt":"Descreva sua situação e prepare sua solicitação para envio por WhatsApp ou e-mail. Antes da contratação, confirmaremos por escrito o escopo da prestação e as condições de pagamento. Não anexe documentos a esta primeira solicitação."})[lang]||({"es":"Describa su situación y prepare la solicitud para enviarla por WhatsApp o correo electrónico. Antes de contratar, le confirmaremos por escrito el alcance de la prestación y las modalidades de pago. No adjunte documentos en esta primera solicitud.","en":"Describe your situation and prepare your request for submission via WhatsApp or email. Before engagement, we will confirm the scope of service and payment arrangements in writing. Do not attach documents to this initial request.","fr":"Décrivez votre situation et préparez votre demande pour la transmettre par WhatsApp ou courrier électronique. Avant tout engagement, nous vous confirmerons par écrit le périmètre de la prestation et les modalités de paiement. Ne joignez pas de documents à cette première demande.","pt":"Descreva sua situação e prepare sua solicitação para envio por WhatsApp ou e-mail. Antes da contratação, confirmaremos por escrito o escopo da prestação e as condições de pagamento. Não anexe documentos a esta primeira solicitação."}).es;
    }
    const hero=node("div","iha-service-hero");
    hero.setAttribute("aria-label",heading.textContent.trim());
@@ -99,8 +99,8 @@
      if(s===price||s===cta)sidebar.append(s);
      else{
        const t=(s.querySelector("h2")?.textContent||"").trim().toLowerCase();
-       if(/^(incluye|includes|comprend|inclui|qué incluye|what.s included|ce qui est inclus|o que está incluído)/i.test(t))s.classList.add("iha-service-scope");
-       if(/^(no incluye|qué no incluye|not included|what.s not included|ne comprend pas|ce qui n|não inclui|o que não)/i.test(t))s.classList.add("iha-service-exclusions");
+       if(/^(incluye|includes|comprend|inclui|alcance|scope|périmètre|escopo)/i.test(t))s.classList.add("iha-service-scope");
+       if(/^(no incluye|not included|ne comprend pas|não inclui|exclusiones|exclusions|exclusões)/i.test(t))s.classList.add("iha-service-exclusions");
        details.append(s);
      }
    }
@@ -108,11 +108,11 @@
    // FAQ answers are taken from the exact current page's contractual text.
    // No new prices, guarantees or services are asserted.
    const faqLabels={
-    es:["Preguntas frecuentes","¿Cómo se solicita el servicio?","¿Qué no está incluido?","¿Qué condiciones se confirman antes de empezar?"],
-    en:["Frequently asked questions","How do I request this service?","What is excluded?","Which terms are confirmed before work starts?"],
-    fr:["Questions fréquentes","Comment demander cette prestation ?","Qu'est-ce qui est exclu ?","Quelles conditions sont confirmées avant de commencer ?"],
-    pt:["Perguntas frequentes","Como solicitar este serviço?","O que não está incluído?","Quais condições são confirmadas antes de começar?"]
-   }[lang]||["Preguntas frecuentes","¿Cómo se solicita el servicio?","¿Qué no está incluido?","¿Qué condiciones se confirman antes de empezar?"];
+    es:["Preguntas frecuentes","¿Cómo se solicita el servicio?","¿Qué exclusiones se aplican?","¿Qué condiciones se confirman antes de iniciar?"],
+    en:["Frequently asked questions","How is the service requested?","Which exclusions apply?","Which terms are confirmed before work begins?"],
+    fr:["Questions fréquentes","Comment demander cette prestation ?","Quelles exclusions s’appliquent ?","Quelles conditions sont confirmées avant de commencer ?"],
+    pt:["Perguntas frequentes","Como solicitar este serviço?","Quais exclusões se aplicam?","Quais condições são confirmadas antes do início?"]
+   }[lang]||["Preguntas frecuentes","¿Cómo se solicita el servicio?","¿Qué exclusiones se aplican?","¿Qué condiciones se confirman antes de iniciar?"];
    const faq=node("section","iha-service-faq");
    faq.append(node("h2","",faqLabels[0]));
    const addQuestion=(question,answer)=>{

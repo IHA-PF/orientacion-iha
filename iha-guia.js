@@ -11,10 +11,10 @@
   const motor = window.IHA_BUSCAR;
   if (!forma || !campo || !estado || !salida || !motor) return;
   const T = {
-    es: { una: "1 ficha", varias: "{n} fichas", nada: "No hay una ficha con esas palabras.", ayuda: "Cuéntenos su caso y una abogada le responde en 2 días hábiles, sin costo.", caso: "Preparar mi caso", opciones: "Ver mis opciones", asesor: "Es otro tema: hablar con un asesor" },
-    en: { una: "1 guide", varias: "{n} guides", nada: "No guide matches those words.", ayuda: "Tell us about your case and a lawyer replies within 2 business days, free of charge.", caso: "Prepare my case", opciones: "See my options", asesor: "It’s another topic: talk to an adviser" },
-    fr: { una: "1 fiche", varias: "{n} fiches", nada: "Aucune fiche ne correspond à ces mots.", ayuda: "Décrivez votre cas : une avocate vous répond sous 2 jours ouvrables, sans frais.", caso: "Préparer mon dossier", opciones: "Voir mes options", asesor: "C’est un autre sujet : parler à un conseiller" },
-    pt: { una: "1 ficha", varias: "{n} fichas", nada: "Nenhuma ficha corresponde a essas palavras.", ayuda: "Conte o seu caso e uma advogada responde em 2 dias úteis, sem custo.", caso: "Preparar meu caso", opciones: "Ver minhas opções", asesor: "É outro assunto: falar com um assessor" },
+    es: { una: "1 ficha", varias: "{n} fichas", nada: "No se han encontrado fichas para esos términos.", ayuda: "Exponga su caso: una abogada le responderá en 2 días hábiles, sin costo.", caso: "Preparar mi caso", opciones: "Consultar mis opciones", asesor: "Otro asunto: contactar a un asesor" },
+    en: { una: "1 guide", varias: "{n} guides", nada: "No guides were found for those terms.", ayuda: "Set out your case: a lawyer will reply within 2 business days, free of charge.", caso: "Prepare my case", opciones: "View my options", asesor: "Another matter: contact an adviser" },
+    fr: { una: "1 fiche", varias: "{n} fiches", nada: "Aucune fiche ne correspond à ces termes.", ayuda: "Exposez votre cas : une avocate vous répondra sous 2 jours ouvrables, sans frais.", caso: "Préparer mon dossier", opciones: "Consulter mes options", asesor: "Autre sujet : contacter un conseiller" },
+    pt: { una: "1 ficha", varias: "{n} fichas", nada: "Nenhuma ficha corresponde a esses termos.", ayuda: "Exponha seu caso: uma advogada responderá em 2 dias úteis, sem custo.", caso: "Preparar meu caso", opciones: "Consultar minhas opções", asesor: "Outro assunto: contatar um consultor" },
   }[lengua];
   const asesor = document.querySelector("#other-platforms a")?.getAttribute("href");
   const preparar = document.querySelector('#herramientas a[href*="prepar"]')?.getAttribute("href") || "#herramientas";
