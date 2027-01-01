@@ -419,4 +419,9 @@ body[data-th] #app .sim-topes li.pasa>span:last-child{color:var(--ventana)!impor
  body[data-th] #app .sim-topes li{grid-template-columns:minmax(0,1fr)!important}
  body[data-th] #app .sim-topes li>span:last-child{text-align:left!important}
 }
+@media(max-width:360px){
+ /* Pantallas muy angostas: la dirección de correo y las palabras largas de un título caben en la línea. */
+ html body a[href^="mailto:"]{overflow-wrap:anywhere}
+ html body h1{-webkit-hyphens:auto;hyphens:auto}
+}
 }
