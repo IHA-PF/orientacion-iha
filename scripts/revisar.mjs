@@ -23,6 +23,7 @@ const NAVEGADOR = [
   ["node", "scripts/platform-catalog-smoke.mjs", "catálogo"],
   ["node", "scripts/iha-brand-smoke.mjs", "marca"],
   ["node", "scripts/iha-navigation-smoke.mjs", "menú"],
+  ["node", "scripts/cabecera-anchos.mjs", "cabecera en todos los anchos y lenguas"],
   ["node", "scripts/vivienda-intake-smoke.mjs", "preparación del caso"],
   ["node", "scripts/housing-express-smoke.mjs", "vía express"],
 ];
