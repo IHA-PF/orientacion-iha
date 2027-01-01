@@ -10,7 +10,7 @@
    const state={es:"En preparación",en:"In preparation",fr:"En préparation",pt:"Em preparação"}[lang]||"En preparación";
    for(const card of main.querySelectorAll(".store-family .store-card")){
      const href=card.querySelector("a[href]")?.getAttribute("href")||"";
-     if(!/(?:curso-en-linea|online-course|cours-en-ligne|curso-on-line|auditoria-de-trans|audit-de-transition|zoning-plan-pot|auditoria-de-transicao)/i.test(href))continue;
+     if(!/(?:curso-en-linea|online-course|cours-en-ligne|curso-on-line)/i.test(href))continue;
      card.classList.add("iha-catalog-upcoming");
      const tag=document.createElement("span");
      tag.className="iha-catalog-tag";tag.textContent=state;

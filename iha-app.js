@@ -1031,7 +1031,6 @@
         id: "pot",
         g: "anf",
         v: 689500,
-        wait: 1,
         n: { es: "Auditoría de transición POT" },
         per: { es: "por vivienda" },
         alt: { es: "$628.000 COP si tiene el plan Anfitrión en regla; $389.800 COP por cada vivienda adicional en el mismo edificio." },
@@ -1047,7 +1046,7 @@
         exc: { es: ["Hacer los trámites (RNT, licencia), la defensa y la visita al inmueble."] },
         t: { es: "Informe en 7 días hábiles después de recibir los documentos." },
         note: {
-          es: "El nuevo POT de Medellín ya rige. Inscríbase en la lista de espera sin pagar: le confirmamos la fecha y solo paga cuando empecemos.",
+          es: "El nuevo POT de Medellín ya rige y esta auditoría ya está disponible. Le confirmamos por escrito el alcance, el precio y el plazo antes de que pague.",
         },
         hook: { es: "El uso del suelo de su zona decide si puede seguir operando, y el nuevo POT de Medellín ya rige." },
       },

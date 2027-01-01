@@ -202,7 +202,7 @@ body .iha-service-hero h1{margin:0 0 16px!important;max-width:min(640px,58%)!imp
 .iha-service-art-inner{width:100%!important;margin:0!important;justify-content:flex-start!important;align-content:flex-start!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:4px 14px!important;padding:0!important;text-align:left!important}
 .iha-service-hero-art:not(:has(.iha-service-art-price)){display:none!important}
 .iha-service-art-price{font-family:var(--titulo)!important;font-weight:700!important;font-size:clamp(1.9rem,3vw,2.6rem)!important;letter-spacing:-.01em!important;color:var(--ventana)!important}
-.iha-service-art-text{font-size:1rem!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;max-width:none!important;color:var(--bruma)!important}
+.iha-service-art-text{font-size:1rem!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;max-width:none!important;color:var(--bruma)!important;text-align:left!important}
 .iha-service-state{border:0!important;border-radius:4px!important;background:#3a2810!important;color:var(--ventana)!important;font-size:.98rem!important;padding:6px 12px!important}
 .iha-service-layout{gap:clamp(30px,5vw,72px)!important}
 .iha-service-steps{counter-reset:p!important;gap:0!important;margin:0 0 clamp(26px,3vw,40px)!important}
@@ -281,7 +281,7 @@ body>footer .foot-col a{padding:7px 0!important}
  .bt-cabeza input{font-size:1.06rem!important;min-height:60px!important;padding:14px 16px!important}
  :is(.iha-global-hero,.iha-service-hero,.band.compact,.wrap>#app>.hero){background:linear-gradient(180deg,var(--noche) 0,#0c1850 74%,#101f66)!important}
  .iha-global-hero,body.iha-global-page .iha-global-hero{min-height:0!important;padding:calc(var(--iha-glass-h,72px) + 16px) 0 50vw!important}
- .iha-service-hero{min-height:0!important;padding:calc(var(--iha-glass-h,72px) + 16px) 0 50vw!important}
+ .iha-service-hero{min-height:0!important;padding:calc(var(--iha-glass-h,72px) + 16px) 0 56vw!important}
  .wrap>#app>.hero{min-height:0!important;padding:96px 18px 50vw!important}
  :is(main,#app,.iha-global-hero) :is(a.go,.btn,.iha-global-primary,.iha-global-secondary,.iha-service-hero-action):not([hidden]){width:100%!important}
  .band.compact{padding:22px 0 50vw!important}
