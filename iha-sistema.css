@@ -17,12 +17,13 @@ body.iha-nav-ready.iha-glass-scrolled>header,body.iha-nav-ready.iha-glass-scroll
 body.iha-nav-ready>header:has(.iha-nav-mobile-open){background:#070d2a!important}
 @media(min-width:1280px){
  html body.iha-nav-ready>header>.iha-nav-layout{display:flex!important;width:min(1240px,calc(100% - 48px))!important;max-width:none!important;padding:12px 0!important;gap:14px!important}
- html body.iha-nav-ready>header .iha-nav-groups{flex:1 1 auto!important;justify-content:center!important;gap:clamp(8px,1.1vw,24px)!important;margin:0!important}
+ html body.iha-nav-ready>header .iha-nav-groups{flex:1 1 auto!important;justify-content:center!important;gap:clamp(8px,1.1vw,16px)!important;margin:0!important}
  html body.iha-nav-ready>header a.iha-nav-home{justify-content:center!important;width:40px!important;height:44px!important;padding:0!important;gap:0!important}
  html body.iha-nav-ready>header .iha-nav-home-text{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
  html body.iha-nav-ready>header .iha-nav-groups>*{margin:0!important;padding-inline:0!important}
- html body.iha-nav-ready>header :is(.iha-nav-trigger,.iha-nav-link,.iha-nav-price,.iha-nav-login){font-size:clamp(.98rem,1.12vw,1.06rem)!important;white-space:nowrap!important}
+ html body.iha-nav-ready>header :is(.iha-nav-trigger,.iha-nav-link,.iha-nav-price,.iha-nav-login){font-size:clamp(.98rem,1.12vw,1rem)!important;white-space:nowrap!important}
  html body.iha-nav-ready>header .iha-nav-right{flex:none!important;gap:6px!important;margin:0!important}
+ html body.iha-nav-ready>header .iha-nav-access{margin:0 10px 0 4px!important}
  html body.iha-nav-ready>header .iha-nav-trigger{gap:8px!important}
  html body.iha-nav-ready>header .iha-nav-groups>.iha-nav-menu{position:static!important}
  html body.iha-nav-ready>header .iha-nav-groups>.iha-nav-menu[open]>.iha-nav-mega{left:0!important;right:0!important;top:calc(100% - 4px)!important;width:min(940px,100%)!important;max-width:none!important;margin:0 auto!important;padding:26px 28px!important;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))!important;gap:12px 28px!important}
