@@ -1638,8 +1638,12 @@
       "https://colombiamove.com/blog/es/sire-migracion-colombia-foreign-guest-reporting-guide/",
     ],
     pot80: [
-      "Acuerdo 80 de 2026: texto oficial del nuevo POT de Medellín (arts. 326, 330, 334 y 335)",
+      "Acuerdo 80 de 2026: texto oficial del nuevo POT de Medellín (arts. 326, 330, 332, 334 y 335)",
       "https://www.medellin.gov.co/es/wp-content/uploads/2026/12/Acuerdo-80-de-2026.pdf",
+    ],
+    potDts: [
+      "Alcaldía de Medellín: documento técnico del POT, hospedaje en la vivienda y uso establecido (págs. 590 a 592)",
+      "https://www.medellin.gov.co/es/wp-content/uploads/2026/12/Formulacion_TomoB1_SO.pdf",
     ],
     potAlc: [
       "Alcaldía de Medellín: página del POT, planos y consulta por predio",
@@ -2179,8 +2183,10 @@
       d: [
         "Además del RNT, el uso del suelo de la zona debe permitir el alojamiento turístico según el Plan de Ordenamiento Territorial (POT).",
         "En Medellín rige desde el 5 de diciembre de 2026 el nuevo POT (Acuerdo 80 de 2026), que reemplazó el Acuerdo 48 de 2014. Clasifica la vivienda turística como hospedaje, es decir, estancias de menos de 30 días (art. 326).",
-        "La zona decide (art. 330). Baja mixtura: prohibida, salvo habitaciones anexas a la vivienda en algunas áreas. Media mixtura: permitida hasta 600 m² y solo en las áreas que el POT señala; fuera de ellas, solo habitaciones en la casa donde vive el residente. Alta mixtura: permitida. Quien alquila habitaciones en su casa no puede destinar a ello más del 45 % del inmueble (art. 334).",
-        "El «uso establecido» (art. 335) permite continuar a quien ya operaba legalmente, aunque la zona ahora lo prohíba y aunque cambie el propietario o el operador. Debe probar que la actividad estaba permitida cuando empezó, que ha funcionado sin interrupción y que el inmueble cumple las normas de construcción. No protege a quien abrió en una zona donde ya estaba prohibida. Reúna sus pruebas: certificado del RNT, registro mercantil, declaraciones al FONTUR, registros de la TRA, historial de reservas de la plataforma, licencia de construcción y autorización de la copropiedad.",
+        "La zona decide (art. 330). Baja mixtura: prohibida, salvo habitaciones anexas a la vivienda en algunas áreas. Media mixtura: permitida hasta 600 m² y solo en las áreas que el POT señala; fuera de ellas, solo habitaciones en la casa donde vive el residente. Alta mixtura: permitida. Quien alquila habitaciones en su casa no puede destinar a ello más del 45 % del área construida y debe conservar al menos una habitación para vivir (art. 334).",
+        "El «uso establecido» (art. 335) permite continuar a quien ya operaba legalmente, aunque la zona ahora lo prohíba y aunque cambie el propietario o el operador. No protege a quien abrió en una zona donde ya estaba prohibida.",
+        "Para conservarlo debe probar tres cosas: que la actividad estaba permitida cuando empezó, que ha funcionado sin interrupción y que el inmueble cumple las normas de construcción, con licencia o acto de reconocimiento. Una suspensión por obras acreditadas no corta la continuidad; el cierre definitivo sí. Si solo le falta la licencia, puede pedir el reconocimiento de la edificación.",
+        "Reúna sus pruebas: certificado del RNT, registro mercantil, declaraciones al FONTUR, registros de la TRA, historial de reservas de la plataforma, licencia de construcción y autorización de la copropiedad.",
       ],
       p: [
         "Verifique el uso del suelo antes de comprar o de publicar un anuncio.",
@@ -2197,7 +2203,7 @@
         "Reglamento de propiedad horizontal",
         "Certificado del RNT, declaraciones al FONTUR e historial de reservas",
       ],
-      src: ["medellin", "pot80", "potAlc", "potConsulta"],
+      src: ["medellin", "pot80", "potDts", "potAlc", "potConsulta"],
     },
     {
       id: "h-comprar",
@@ -2207,7 +2213,7 @@
         "«Listo para Airbnb» no basta. Para alquilar por días (estancias de menos de 30 días: Ley 300 de 1996, art. 79) en Medellín necesita a la vez: un uso del suelo que lo permita, un reglamento del edificio que lo autorice expresamente, una licencia de construcción con uso compatible y el RNT antes de empezar.",
         "Si el reglamento del edificio solo permite estancias de 30 días o más, no podrá alquilar por noches, aunque el anuncio de venta diga lo contrario. Pregunte al vendedor dónde dice el reglamento que se permiten estancias de menos de 30 días, y pida el documento.",
         "El nuevo POT (Acuerdo 80 de 2026) rige desde el 5 de diciembre de 2026: prohíbe el hospedaje en baja mixtura, salvo habitaciones anexas a la vivienda en algunas áreas; en media mixtura lo permite hasta 600 m² y solo en las áreas que señala; en alta mixtura lo permite (art. 330). Un anuncio de venta o un concepto de uso del suelo anterior a esa fecha puede estar desactualizado.",
-        "La protección del «uso establecido» (art. 335) puede mantenerse aunque cambie el propietario, pero hay que probarla: que la actividad estaba permitida cuando empezó, que ha operado sin interrupción y que el inmueble cumple las normas de construcción. No sirve si la vivienda operaba sin RNT o abrió en una zona no permitida. Pida esas pruebas al vendedor antes de firmar.",
+        "La protección del «uso establecido» (art. 335) puede mantenerse aunque cambie el propietario, pero hay que probarla: que la actividad estaba permitida cuando empezó, que ha operado sin interrupción y que el inmueble cumple las normas de construcción. No sirve si la actividad ya cesó, si la vivienda operaba sin RNT o si abrió en una zona no permitida. Pida esas pruebas al vendedor antes de firmar.",
         "Si va a tomar un apartamento en arriendo para subarrendarlo por días, necesita además la autorización escrita del propietario (Ley 820 de 2003, art. 17), y se aplican las mismas reglas de zona y de edificio.",
         "Si una constructora o una inmobiliaria le vendió el inmueble como «apto para Airbnb» y no lo es, guarde el anuncio: puede ser publicidad engañosa (Ley 1480 de 2011, art. 30).",
       ],
