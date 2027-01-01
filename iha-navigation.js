@@ -302,7 +302,7 @@ function init(){
  if(caseArchive){const observer=new MutationObserver(enforceHousingScope);observer.observe(document.body,{childList:true,subtree:true});}
 }
 // Encabezado de las páginas interiores: la misma casa de la portada, quieta, con la parte del tema encendida.
-// Se dibuja cuando la página ya se puede leer; sin JavaScript queda la banda azul.
+// Se dibuja cuando la página ya se puede leer, como mucho a los 1,5 s aunque el equipo esté ocupado; sin JavaScript queda la banda azul.
 function casa(){
  const orientador=document.querySelector(".wrap>#app"),banda=()=>document.querySelector(".iha-global-hero,.iha-service-hero,.wrap>#app>.hero");
  if(!orientador&&!banda())return;
@@ -316,6 +316,6 @@ function casa(){
  document.head.append(dibujo);
 }
 // Último paso de cada página: hasta aquí el contenido espera oculto para no saltar de un aspecto a otro.
-function arrancar(){try{init()}finally{document.documentElement.setAttribute("data-iha-lista","")}(window.requestIdleCallback||setTimeout)(casa)}
+function arrancar(){try{init()}finally{document.documentElement.setAttribute("data-iha-lista","")}window.requestIdleCallback?requestIdleCallback(casa,{timeout:1500}):setTimeout(casa)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrancar,{once:true});else arrancar();
 })();
