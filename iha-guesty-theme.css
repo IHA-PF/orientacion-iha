@@ -106,7 +106,7 @@ html body:has(.os-simple-home){background:#fff!important;color:#101010!important
 html body:has(.os-simple-home) .os-simple-home.os-premium{
  color:#101010!important;
  background-color:#fff!important;
- background-image:linear-gradient(180deg,rgba(255,255,255,.49) 0%,rgba(255,255,255,.86) 250px,#fff 520px),url('/assets/iha-premium-host.svg?v=20261123-v2')!important;
+ background-image:linear-gradient(180deg,rgba(255,255,255,.49) 0%,rgba(255,255,255,.86) 250px,#fff 520px),url('/assets/iha-premium-host.svg')!important;
 }
 html body:has(.os-simple-home) :is(.os-premium h1,.os-card-top h2,.os-card-description,.os-premium-lead){
  color:#101010!important;
@@ -226,7 +226,7 @@ html body:has(#app>.hero):not(:has(.os-simple-home)) .bar{
 }
 html body:has(#app>.hero):not(:has(.os-simple-home)) #app>.hero{
  background-color:#f5faf8!important;color:#101010!important;
- background-image:linear-gradient(90deg,rgba(255,255,255,.98),rgba(255,255,255,.76)),url('/assets/iha-premium-host.svg?v=20261123-v2')!important;
+ background-image:linear-gradient(90deg,rgba(255,255,255,.98),rgba(255,255,255,.76)),url('/assets/iha-premium-host.svg')!important;
 }
 html body:has(#app>.hero):not(:has(.os-simple-home)) #app>.hero :is(h1,.lead,.eye,.priv){
  color:#101010!important;
@@ -401,7 +401,7 @@ html body .sv-paths .sv-path:focus-within{
  outline:2px solid #007a67!important;outline-offset:2px!important;
 }
 html body :is(.pill-free,.tag,.status,.note-box,.sv-free,.sv-split) {
- --gold:#007a67!important;--teal-soft:#e7f6ce!important;
+ --gold:#8ee3ff!important;--teal-soft:#12324a!important;
 }
 html body :is(.tabs .tab,.btn,.chip,.fo-go,.pill-free){transition:background-color .2s,color .2s}
 html body #themebtn,html body .themebtn{display:none!important}
@@ -582,7 +582,7 @@ html body #app > .hero button.btn{
     }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 470px) {
     :root a.iha-nav-start {
       --iha-action-padding: 10px;
       max-inline-size: min(120px, 32vw);
@@ -1249,7 +1249,7 @@ html body:is(body) :is(main.w,main.store-wrap,main.page,#app,.os-simple-home.os-
  background:transparent!important;color:var(--holo-ink)!important;
 }
 html body:is(body) :is(.os-simple-home.os-premium){background-image:none!important}
-html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.sheet,.sheet-head,.sheet-body,.modal,.modal-content,.dialog,.drawer,.chat,.chat-panel,.chat-gate,.iha-intake,.iha-intake-draft,.price-row,.price-choices,.housing-segment-intro,.housing-professional-plan,.housing-wait,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel){
+html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.sheet,.sheet-head,.sheet-body,.modal,.modal-content,.dialog,.drawer,.chat,.chat-panel,.chat-gate,.iha-intake,.iha-intake-draft,.housing-professional-plan,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel){
  background:var(--holo-glass)!important;color:var(--holo-ink)!important;
  border-color:var(--holo-edge)!important;box-shadow:var(--holo-shadow)!important;
  -webkit-backdrop-filter:blur(14px) saturate(125%)!important;backdrop-filter:blur(14px) saturate(125%)!important;
@@ -1497,7 +1497,7 @@ html body #app .os-premium-intro.home-masthead .home-picker,
 html body #iha-experience :is(.editorial-choice,.profile-banner,.store-card,.legal360-diagram,.legal360-role){
  background:var(--holo-glass)!important;backdrop-filter:blur(5px) saturate(130%)!important;
 }
-html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.iha-intake,.iha-intake-draft,.price-row,.price-choices,.housing-segment-intro,.housing-professional-plan,.housing-wait,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel){
+html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.iha-intake,.iha-intake-draft,.housing-professional-plan,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel){
  background:var(--holo-glass)!important;
  backdrop-filter:blur(5px) saturate(130%)!important;
 }
@@ -1552,7 +1552,7 @@ html body:is(body),html body:has(#app .home-masthead){
 html body:is(body) :is(#app,main.w,main.page,main.store-wrap,.os-simple-home.os-premium,.iha-store,.iha-subpage-experience,.iha-experience,.wrap,.store-wrap,.iha-sub-inner,.iha-global-related,.store-family,.store-section,.store-panel,.housing-platform-strip){
  background:transparent!important;
 }
-html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.iha-intake,.iha-intake-draft,.price-row,.price-choices,.housing-segment-intro,.housing-professional-plan,.housing-wait,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel),
+html body:is(body) :is(.iha-global-hero,.iha-service-hero,.iha-service-hero-art,.store-hero,.hero,.band,.iha-global-feature-card,.iha-global-trust-item,.iha-global-steps article,.iha-global-final,.iha-sub-card,.iha-mini-feature,.iha-sub-process,.iha-sub-steps article,.iha-sub-cta,.iha-photo-card,.iha-step,.iha-trust,.iha-process,.iha-final,.module,.step,.audience,.card,.dj-node,.dj-hub,.closing,.quote,.os-audience-card,.os-simple-form,.door,.act,.blk,.psec,.iha-intake,.iha-intake-draft,.housing-professional-plan,.iha-service-scope,.iha-service-exclusions,.iha-service-details section,main.w>section,main.w>article,main.w details,.cta,.rel),
 html body #app .os-premium-intro.home-masthead .home-picker,
 html body #iha-experience :is(.editorial-choice,.profile-banner,.store-card,.legal360-diagram,.legal360-role){
  background:var(--holo-glass)!important;backdrop-filter:blur(1.8px) saturate(124%)!important;
@@ -1835,7 +1835,7 @@ html body #app .holo-research-item small{font-size:clamp(10px,.75vw,12px)!import
       --holo-edge:#87d8ff85;
       --holo-shadow:inset 0 1px 1px #dcfaff66,inset 0 -1px 9px #66baf326,0 0 16px #6abfff15;
     }
-    html[data-iha-feedback] body:not(:has(.holo-scene)) :is(main article,main details,main.w>section,.price-row,.iha-service-details section,.module,.iha-sub-card,.store-card,.card) {
+    html[data-iha-feedback] body:not(:has(.holo-scene)) :is(main article,main details,main.w>section,.iha-service-details section,.module,.iha-sub-card,.store-card,.card) {
       background:var(--holo-glass)!important; color:var(--holo-ink)!important; border:1px solid var(--holo-edge)!important; box-shadow:var(--holo-shadow)!important;
     }
   }
@@ -1877,13 +1877,13 @@ html body:is(body,#ihax) :is(
   .iha-offer-catalog section,.iha-service-step,.iha-service-aside section,
   .qcard,.qcard .qhead,.qbody .opts .opt,.exopts .ex-col,.exopts .opt,.casechip,
   .gcol,.notice,.novcard,.alertbox,ul.plans>li.plan,#general-library details>section,
-  .iha-sub-trust,main.w>nav.langs,main.w>nav.langs a
+  .iha-sub-trust,main.w>nav.langs a
 ){
  background:var(--c-surface)!important;background-image:none!important;color:var(--c-text)!important;
  border-color:var(--c-line)!important;box-shadow:none!important;
 }
 html body:is(body,#ihax) :is(.qbody .opts .opt,.exopts .opt,.novcard):hover{background:var(--c-surface-2)!important;border-color:var(--c-line-strong)!important}
-html body:is(body,#ihax) :is(main.w>nav.langs){border:0!important;padding-inline:0!important}
+html body:is(body,#ihax) :is(main.w>nav.langs){background:transparent!important;border:0!important;padding-inline:0!important;display:flex;flex-wrap:wrap;gap:8px}
 html body:is(body,#ihax) :is(main.w>nav.langs a){border:1px solid var(--c-line)!important;border-radius:999px;padding:6px 14px!important;color:var(--c-accent)!important}
 
 /* Status and dated notes: a calm gold accent instead of a pale lime box. */
@@ -1930,4 +1930,13 @@ html body:is(body,#ihax) header .iha-brand-symbol{filter:invert(1) brightness(1.
 
 /* 8. Primary actions keep dark text on light cyan (13:1); never inherit the link colour. */
 html body:is(body,#ihax) :is(.os-simple-cta,.ihx-button-primary){--holo-accent:#04111f;color:#04111f!important}
+/* 9. Every visible box has room inside, and plain rows are not boxes (31/12/2026). */
+html body:is(body,#ihax) main :is(details.iha-service-question,details.iha-offer-catalog,.iha-offer-catalog details,.w>details,.iha-service-details>details){padding:12px 16px!important;border-radius:12px!important;margin-block:10px!important}
+html body:is(body,#ihax) main :is(details.iha-service-question,details.iha-offer-catalog,.iha-offer-catalog details,.w>details,.iha-service-details>details)>summary{padding:4px 0!important;line-height:1.45!important}
+html body:is(body,#ihax) main :is(p.sos,p.intake-scope,p.housing-scope-note){padding:12px 16px!important;border-radius:12px!important}
+html body:is(body,#ihax) main.w>p.upd{margin-block:14px 16px!important}
+html body:is(body,#ihax) main .price-choices article{border:0!important;background:none!important;box-shadow:none!important}
+html body:is(body,#ihax) main .iha-service-steps{margin-bottom:22px!important}
+/* Links in lists get at least 24px of height so they are easy to tap. */
+html body:is(body,#ihax) :is(main li,main p,footer p,footer nav,footer .foot-col,main .store-family li)>a:not([class]){padding-block:4px}
 }

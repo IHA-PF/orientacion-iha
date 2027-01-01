@@ -75,11 +75,17 @@ button{font:inherit;cursor:pointer}
 .ic{width:22px;height:22px}
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="iha-orientador-premium.css?v=20261229-contraste">
+<link rel="stylesheet" href="iha-orientador-premium.css">
+<link rel="stylesheet" id="iha-brand-theme" href="/iha-guesty-theme.css">
+<link rel="stylesheet" href="/iha-store.css">
+<link rel="stylesheet" href="/iha-navigation.css">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/chakra-regular.woff2" crossorigin>
+<style>html:not([data-iha-lista]) body{visibility:hidden;animation:iha-ver 0s 3s forwards}@keyframes iha-ver{to{visibility:visible}}</style>
+<noscript><style>html:not([data-iha-lista]) body{visibility:visible}</style></noscript>
 </head>
 <body>
 <div class="wrap">
-  <header class="bar"><a class="brand" href="/"><img src="../monograma-iha-144.webp" width="52" height="38" alt="IHA"><b>Soluciones Legales</b></a><span class="sp"></span><select id="lsel" class="lsel" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="pt">PT</option></select><a class="pill sos" href="tel:123" aria-label="Emergencias: llamar al 123"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>123</a></header>
+  <header class="bar"><a class="brand" href="/"><img class="iha-brand-symbol" src="../assets/iha-mark.svg" width="41" height="41" alt="" decoding="async"><span class="iha-wordmark-text">IHA</span><b>Soluciones Legales</b></a><span class="sp"></span><select id="lsel" class="lsel" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="pt">PT</option></select><a class="pill sos" href="tel:123" aria-label="Emergencias: llamar al 123"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>123</a></header>
   <main id="app"></main>
 </div>
 <script>
@@ -153,14 +159,17 @@ const PYP_T={es:"Pico y placa",en:"Pico y placa (driving restrictions)",fr:"Pico
 const CITIES={
  medellin:{name:"Medellín",group:"va",note:NOTE("Medellín"),rules:[
   {id:"MED1",i:"home",t:USO_T,
-   p:{es:"El POT define en qué sectores se permite el alquiler por días. Antes de alquilar o comprar para renta corta, consulte el uso del suelo del predio. El Concejo aprobó la revisión del POT el 5 de noviembre de 2026; hasta que sea sancionada y entre en vigencia, rige el Acuerdo 48 de 2014.",
-      en:"The land-use plan (POT) defines in which areas renting by the night is allowed. Before renting out or buying for short-term rental, check the property's land use. The City Council approved the revised POT on November 5, 2026; until it is signed and takes effect, Acuerdo 48 of 2014 applies.",
-      fr:"Le POT (plan d'urbanisme) définit dans quels secteurs la location à la nuitée est permise. Avant de louer ou d'acheter pour la location courte, vérifiez l'usage du sol du bien. Le Concejo a approuvé la révision du POT le 5 novembre 2026 ; tant qu'elle n'est pas signée et en vigueur, l'Acuerdo 48 de 2014 s'applique.",
-      pt:"O POT (plano de ordenamento) define em quais setores o aluguel por diária é permitido. Antes de alugar ou comprar para aluguel de curta duração, consulte o uso do solo do imóvel. O Concejo aprovou a revisão do POT em 5 de novembro de 2026; até que seja sancionada e entre em vigor, vale o Acuerdo 48 de 2014."},
-   s:[[{es:"Consulta de uso del suelo (MapGIS)",en:"Land-use lookup (MapGIS)",fr:"Consultation de l'usage du sol (MapGIS)",pt:"Consulta de uso do solo (MapGIS)"},"https://www.medellin.gov.co/mapgis9/tools/UsoSuelos.html",1],
-      [{es:"Alcaldía: aprobación del POT",en:"City hall: POT approval",fr:"Mairie : approbation du POT",pt:"Prefeitura: aprovação do POT"},"https://www.medellin.gov.co/es/sala-de-prensa/noticias/el-concejo-de-medellin-aprobo-el-proyecto-de-acuerdo-para-la-revision-del-pot/",1],
+   p:{es:"El POT define en qué sectores se permite el alquiler por días. Antes de alquilar o comprar para renta corta, consulte el uso del suelo del predio. El nuevo POT (Acuerdo 80 de 2026) rige desde el 5 de diciembre de 2026 y reemplazó el Acuerdo 48 de 2014: prohíbe la vivienda turística en baja mixtura, con pocas excepciones; la limita en media mixtura, y la permite en alta mixtura. Un concepto de uso del suelo anterior a esa fecha puede estar desactualizado: pida uno nuevo.",
+      en:"The land-use plan (POT) defines in which areas renting by the night is allowed. Before renting out or buying for short-term rental, check the property's land use. The new POT (Acuerdo 80 of 2026) has been in force since December 5, 2026 and replaced Acuerdo 48 of 2014: it bans short-term rentals in low-mixed-use zones, with few exceptions; limits them in medium-mixed-use zones; and allows them in high-mixed-use zones. A land-use statement issued before that date may be out of date: request a new one.",
+      fr:"Le POT (plan d'urbanisme) définit dans quels secteurs la location à la nuitée est permise. Avant de louer ou d'acheter pour la location courte, vérifiez l'usage du sol du bien. Le nouveau POT (Acuerdo 80 de 2026) est en vigueur depuis le 5 décembre 2026 et a remplacé l'Acuerdo 48 de 2014 : il interdit la location touristique en faible mixité, à quelques exceptions près ; il la limite en mixité moyenne et l'autorise en forte mixité. Un avis d'usage du sol antérieur à cette date peut être périmé : demandez-en un nouveau.",
+      pt:"O POT (plano de ordenamento) define em quais setores o aluguel por diária é permitido. Antes de alugar ou comprar para aluguel de curta duração, consulte o uso do solo do imóvel. O novo POT (Acuerdo 80 de 2026) vale desde 5 de dezembro de 2026 e substituiu o Acuerdo 48 de 2014: proíbe a moradia turística em baixa mistura, com poucas exceções; limita em média mistura e permite em alta mistura. Um parecer de uso do solo anterior a essa data pode estar desatualizado: peça um novo."},
+   s:[[{es:"Alcaldía: consulta por predio (Acuerdo 80 de 2026)",en:"City hall: lookup by property (Acuerdo 80 of 2026)",fr:"Mairie : consultation par bien (Acuerdo 80 de 2026)",pt:"Prefeitura: consulta por imóvel (Acuerdo 80 de 2026)"},"https://www.medellin.gov.co/statements/herramientas/consulta-pot",1],
+      [{es:"Alcaldía: texto y planos del nuevo POT",en:"City hall: text and maps of the new POT",fr:"Mairie : texte et plans du nouveau POT",pt:"Prefeitura: texto e mapas do novo POT"},"https://www.medellin.gov.co/es/transparencia/plan-de-ordenamiento-territorial-de-medellin/",1],
       [{es:"Ficha: ¿mi zona lo permite?",en:"Guide: does my area allow it?",fr:"Fiche : mon quartier l'autorise-t-il ?",pt:"Ficha: minha zona permite?"},"@zona"]]},
-  {id:"MED2",...PYP_VA}]},
+  {id:"MED2",...PYP_VA,aviso:{hasta:"2027-01-11",p:{es:"En Medellín, la medida está suspendida del 23 de diciembre de 2026 al 11 de enero de 2027. Vuelve el 12 de enero con la misma rotación.",
+      en:"In Medellín, the restriction is suspended from December 23, 2026 to January 11, 2027. It returns on January 12 with the same rotation.",
+      fr:"À Medellín, la mesure est suspendue du 23 décembre 2026 au 11 janvier 2027. Elle reprend le 12 janvier avec la même rotation.",
+      pt:"Em Medellín, a medida está suspensa de 23 de dezembro de 2026 a 11 de janeiro de 2027. Volta em 12 de janeiro com o mesmo rodízio."}}}]},
  envigado:{name:"Envigado",group:"va",note:NOTE("Envigado"),rules:[{id:"ENV1",...usoMun("Envigado","https://www.envigado.gov.co/")},{id:"ENV2",...PYP_VA}]},
  sabaneta:{name:"Sabaneta",group:"va",note:NOTE("Sabaneta"),rules:[{id:"SAB1",...usoMun("Sabaneta","https://www.sabaneta.gov.co/")},{id:"SAB2",...PYP_VA}]},
  itagui:{name:"Itagüí",group:"va",note:NOTE("Itagüí"),rules:[{id:"ITA1",...usoMun("Itagüí","https://www.itagui.gov.co/")},{id:"ITA2",...PYP_VA}]},
@@ -188,12 +197,16 @@ const CITIES={
    s:[[{es:"Alcaldía de Bogotá: ABC de la medida",en:"Bogotá city hall: about the measure",fr:"Mairie de Bogotá : la mesure en bref",pt:"Prefeitura de Bogotá: entenda a medida"},"https://bogota.gov.co/mi-ciudad/gobierno/abc-ampliacion-de-horarios-de-rumba-en-19-zonas-de-bogota-2026",1]]}]},
  cartagena:{name:"Cartagena",note:NOTE("Cartagena"),rules:[
   {id:"CTG1",i:"home",t:USO_T,
-   p:{es:"El POT define los usos permitidos en cada sector. En el Centro Histórico, además, rige el Plan Especial de Manejo y Protección (PEMP), que regula los usos de los inmuebles. Consulte el uso del suelo antes de alquilar o comprar para renta corta.",
-      en:"The land-use plan (POT) defines the uses allowed in each area. In the Historic Centre, the Special Management and Protection Plan (PEMP) also regulates how buildings may be used. Check the land use before renting out or buying for short-term rental.",
-      fr:"Le POT définit les usages permis dans chaque secteur. Dans le Centre historique s'applique en plus le Plan spécial de gestion et de protection (PEMP), qui encadre l'usage des immeubles. Vérifiez l'usage du sol avant de louer ou d'acheter pour la location courte.",
-      pt:"O POT define os usos permitidos em cada setor. No Centro Histórico vale, além disso, o Plano Especial de Manejo e Proteção (PEMP), que regula o uso dos imóveis. Consulte o uso do solo antes de alugar ou comprar para aluguel de curta duração."},
+   p:{es:"El POT define los usos permitidos en cada sector. En el Centro Histórico, además, rige el Plan Especial de Manejo y Protección (PEMP), que regula los usos de los inmuebles. El Concejo estudia un nuevo POT (Proyecto de Acuerdo 132 de 2026); aún no es norma vigente. Consulte el uso del suelo antes de alquilar o comprar para renta corta.",
+      en:"The land-use plan (POT) defines the uses allowed in each area. In the Historic Centre, the Special Management and Protection Plan (PEMP) also regulates how buildings may be used. The City Council is reviewing a new land-use plan (Proyecto de Acuerdo 132 of 2026); it is not yet in force. Check the land use before renting out or buying for short-term rental.",
+      fr:"Le POT définit les usages permis dans chaque secteur. Dans le Centre historique s'applique en plus le Plan spécial de gestion et de protection (PEMP), qui encadre l'usage des immeubles. Le Concejo examine un nouveau POT (Proyecto de Acuerdo 132 de 2026) ; il n'est pas encore en vigueur. Vérifiez l'usage du sol avant de louer ou d'acheter pour la location courte.",
+      pt:"O POT define os usos permitidos em cada setor. No Centro Histórico vale, além disso, o Plano Especial de Manejo e Proteção (PEMP), que regula o uso dos imóveis. O Concejo analisa um novo POT (Proyecto de Acuerdo 132 de 2026); ainda não está em vigor. Consulte o uso do solo antes de alugar ou comprar para aluguel de curta duração."},
    s:[[{es:"Cartagena: opciones de usos en el Centro Histórico (PDF)",en:"Cartagena: permitted uses in the Historic Centre (PDF, Spanish)",fr:"Cartagena : usages possibles dans le Centre historique (PDF, espagnol)",pt:"Cartagena: usos no Centro Histórico (PDF, espanhol)"},"https://seguimientopot.cartagena.gov.co/sites/default/files/2024-10/3.%20Opciones%20de%20Usos-%20Centro%20Historico.pdf"]]},
   {id:"CTG2",i:"car",t:PYP_T,
+   aviso:{hasta:"2027-01-15",p:{es:"Del 14 de diciembre de 2026 al 15 de enero de 2027, la medida es de 24 horas (de 6:00 a. m. a 6:00 a. m.) en 13 barrios, entre ellos Centro, Getsemaní, Bocagrande, Manga y Crespo (Decreto 0593 de 2026).",
+      en:"From December 14, 2026 to January 15, 2027, the restriction runs 24 hours (6:00 a.m. to 6:00 a.m.) in 13 neighbourhoods, including Centro, Getsemaní, Bocagrande, Manga and Crespo (Decreto 0593 of 2026).",
+      fr:"Du 14 décembre 2026 au 15 janvier 2027, la mesure s'applique 24 heures sur 24 (de 6 h à 6 h) dans 13 quartiers, dont Centro, Getsemaní, Bocagrande, Manga et Crespo (Decreto 0593 de 2026).",
+      pt:"De 14 de dezembro de 2026 a 15 de janeiro de 2027, a medida vale 24 horas (das 6h às 6h) em 13 bairros, entre eles Centro, Getsemaní, Bocagrande, Manga e Crespo (Decreto 0593 de 2026)."}},
    p:{es:"Para carros particulares, de 7:00 a 9:00 a. m. y de 6:00 a 8:00 p. m., con dígitos que rotan cada día. Para motos, de 5:00 a. m. a 11:00 p. m., salvo las que tienen permiso. La sanción es una multa de 15 salarios mínimos diarios y, en algunos casos, la inmovilización del vehículo. Verifique los dígitos del día antes de conducir.",
       en:"For private cars, 7:00 to 9:00 a.m. and 6:00 to 8:00 p.m., with digits that rotate every day. For motorbikes, 5:00 a.m. to 11:00 p.m., except those with a permit. The penalty is a fine of 15 daily minimum wages and, in some cases, impoundment of the vehicle. Check the day's digits before driving.",
       fr:"Pour les voitures particulières, de 7 h à 9 h et de 18 h à 20 h, avec des chiffres qui changent chaque jour. Pour les motos, de 5 h à 23 h, sauf celles qui ont une autorisation. La sanction est une amende de 15 salaires minimums journaliers et, dans certains cas, l'immobilisation du véhicule. Vérifiez les chiffres du jour avant de conduire.",
@@ -201,11 +214,11 @@ const CITIES={
    s:[[{es:"El Universal: pico y placa (octubre de 2026)",en:"El Universal: pico y placa (October 2026)",fr:"El Universal : pico y placa (octobre 2026)",pt:"El Universal: pico y placa (outubro de 2026)"},"https://www.eluniversal.com.co/cartagena/2026/10/28/pico-y-placa-en-cartagena-digitos-y-horarios-del-jueves-29-de-octubre-de-2026/",1]]}]},
  santamarta:{name:"Santa Marta",note:NOTE("Santa Marta"),rules:[
   {id:"SMR1",i:"car",t:PYP_T,
-   p:{es:"Desde mayo de 2025 (Decreto 160), para carros particulares de lunes a viernes, de 7:00 a 9:00 a. m., de 11:30 a. m. a 2:00 p. m. y de 5:00 a 8:00 p. m., dentro del anillo vial: lunes 1 y 2, martes 3 y 4, miércoles 5 y 6, jueves 7 y 8, viernes 9 y 0. La Alcaldía puede modificar la medida; verifique antes de conducir.",
-      en:"Since May 2025 (Decreto 160), for private cars Monday to Friday, 7:00–9:00 a.m., 11:30 a.m.–2:00 p.m. and 5:00–8:00 p.m., inside the ring road: Monday 1 and 2, Tuesday 3 and 4, Wednesday 5 and 6, Thursday 7 and 8, Friday 9 and 0. The city hall may change the measure; check before driving.",
-      fr:"Depuis mai 2025 (Decreto 160), pour les voitures particulières du lundi au vendredi, de 7 h à 9 h, de 11 h 30 à 14 h et de 17 h à 20 h, à l'intérieur de l'anneau routier : lundi 1 et 2, mardi 3 et 4, mercredi 5 et 6, jeudi 7 et 8, vendredi 9 et 0. La mairie peut modifier la mesure ; vérifiez avant de conduire.",
-      pt:"Desde maio de 2025 (Decreto 160), para carros particulares de segunda a sexta, das 7h às 9h, das 11h30 às 14h e das 17h às 20h, dentro do anel viário: segunda 1 e 2, terça 3 e 4, quarta 5 e 6, quinta 7 e 8, sexta 9 e 0. A prefeitura pode alterar a medida; verifique antes de dirigir."},
-   s:[[{es:"Noticias Caracol: decreto de 2025",en:"Noticias Caracol: 2025 decree",fr:"Noticias Caracol : décret de 2025",pt:"Noticias Caracol: decreto de 2025"},"https://www.noticiascaracol.com/colombia/santa-marta-implementa-nuevo-pico-y-placa-asi-seran-las-restricciones-desde-mayo-de-2025-so35",1]]},
+   p:{es:"La norma de 2026 (Decretos 213 y 542) va de lunes a viernes no festivos: lunes 1 y 2, martes 3 y 4, miércoles 5 y 6, jueves 7 y 8, viernes 9 y 0. Carros matriculados en Santa Marta: de 7:00 a 9:00 a. m., de 11:30 a. m. a 2:00 p. m. y de 5:00 a 8:00 p. m. Carros matriculados en otra ciudad: de 7:00 a. m. a 8:00 p. m. Vence el 31 de diciembre de 2026: verifique la de 2027 antes de conducir.",
+      en:"The 2026 rule (Decretos 213 and 542) runs Monday to Friday except holidays: Monday 1 and 2, Tuesday 3 and 4, Wednesday 5 and 6, Thursday 7 and 8, Friday 9 and 0. Cars registered in Santa Marta: 7:00–9:00 a.m., 11:30 a.m.–2:00 p.m. and 5:00–8:00 p.m. Cars registered elsewhere: 7:00 a.m. to 8:00 p.m. It expires on December 31, 2026: check the 2027 rule before driving.",
+      fr:"La règle de 2026 (Decretos 213 et 542) va du lundi au vendredi hors jours fériés : lundi 1 et 2, mardi 3 et 4, mercredi 5 et 6, jeudi 7 et 8, vendredi 9 et 0. Voitures immatriculées à Santa Marta : de 7 h à 9 h, de 11 h 30 à 14 h et de 17 h à 20 h. Immatriculées ailleurs : de 7 h à 20 h. Elle expire le 31 décembre 2026 : vérifiez celle de 2027 avant de conduire.",
+      pt:"A regra de 2026 (Decretos 213 e 542) vale de segunda a sexta, exceto feriados: segunda 1 e 2, terça 3 e 4, quarta 5 e 6, quinta 7 e 8, sexta 9 e 0. Carros registrados em Santa Marta: das 7h às 9h, das 11h30 às 14h e das 17h às 20h. Registrados em outra cidade: das 7h às 20h. Vence em 31 de dezembro de 2026: verifique a de 2027 antes de dirigir."},
+   s:[[{es:"Radio Nacional: pico y placa en Santa Marta",en:"Radio Nacional: pico y placa in Santa Marta (Spanish)",fr:"Radio Nacional : pico y placa à Santa Marta (espagnol)",pt:"Radio Nacional: pico y placa em Santa Marta (espanhol)"},"https://www.radionacional.co/noticia/santa-marta-pico-y-placa",1]]},
   {id:"SMR2",i:"map",
    t:{es:"Parque Tayrona",en:"Tayrona National Park",fr:"Parc Tayrona",pt:"Parque Tayrona"},
    p:{es:"Parques Nacionales cierra el Parque Tayrona en algunas épocas del año para su recuperación ambiental, y en 2026 también lo cerró temporalmente por razones de seguridad. Antes de ir, verifique que esté abierto y compre la entrada solo por los canales oficiales.",
@@ -296,7 +309,7 @@ const UI={
  sosH:{es:"Si algo pasa",en:"If something happens",fr:"Si quelque chose arrive",pt:"Se algo acontecer"},
  lawH:{es:"Lo que dice la ley",en:"What the law says",fr:"Ce que dit la loi",pt:"O que diz a lei"},
  cta:{es:"Hablar con una abogada",en:"Talk to a lawyer",fr:"Parler à une avocate",pt:"Falar com uma advogada"},
- disc:{es:"Información general con fuentes oficiales, actualizada en noviembre de 2026; no reemplaza la revisión de su caso.",en:"General information from official sources, updated November 2026; it does not replace a review of your case.",fr:"Information générale issue de sources officielles, mise à jour en novembre 2026 ; elle ne remplace pas l'examen de votre cas.",pt:"Informação geral com fontes oficiais, atualizada em novembro de 2026; não substitui a análise do seu caso."},
+ disc:{es:"Información general con fuentes oficiales, actualizada en diciembre de 2026; no reemplaza la revisión de su caso.",en:"General information from official sources, updated December 2026; it does not replace a review of your case.",fr:"Information générale issue de sources officielles, mise à jour en décembre 2026 ; elle ne remplace pas l'examen de votre cas.",pt:"Informação geral com fontes oficiais, atualizada em dezembro de 2026; não substitui a análise do seu caso."},
  otherT:{es:"¿Su caso es sobre otra plataforma digital?",en:"Is your case about another digital platform?",fr:"Votre dossier porte sur une autre plateforme numérique ?",pt:"O seu caso é sobre outra plataforma digital?"},
  otherP:{es:"Escríbanos por WhatsApp y uno de nuestros asesores le atenderá.",en:"Message us on WhatsApp and one of our advisers will assist you.",fr:"Écrivez-nous sur WhatsApp et l’un de nos conseillers vous répondra.",pt:"Escreva para nós no WhatsApp e um de nossos assessores vai atendê-lo."},
  otherL:{es:"Hablar con un asesor",en:"Talk to an adviser",fr:"Parler à un conseiller",pt:"Falar com um assessor"},
@@ -349,7 +362,9 @@ function vHome(){
   <p class="sub">${esc(L(UI.va))}</p><div class="chips">${VA.map(k=>chip(k,CITIES[k].name)).join("")}</div>
   <p class="sub" style="margin-top:14px">${esc(L(UI.others))}</p><div class="chips">${["bogota","cartagena","santamarta"].map(k=>chip(k,CITIES[k].name)).join("")}${chip("colombia",L(UI.otherCo))}</div></section>`;
 }
-const card=r=>`<article class="card"><span class="i">${ic(r.i)}</span><div><b>${esc(L(r.t))}</b><p>${esc(L(r.p))}</p>${r.s&&r.s.length?`<div class="src">${src(r.s)}</div>`:""}</div></article>`;
+// Un aviso con fecha («hasta») se muestra solo mientras está vigente, en hora de Colombia.
+const avisoDe=r=>r.aviso&&Date.now()<=Date.parse(r.aviso.hasta+"T23:59:59-05:00")?`<p class="aviso">${esc(L(r.aviso.p))}</p>`:"";
+const card=r=>`<article class="card"><span class="i">${ic(r.i)}</span><div><b>${esc(L(r.t))}</b>${avisoDe(r)}<p>${esc(L(r.p))}</p>${r.s&&r.s.length?`<div class="src">${src(r.s)}</div>`:""}</div></article>`;
 function vZone(){
   const c=CITIES[state.zone];
   const name=c?c.name:state.zone==="fuera"?L(UI.outside):L(UI.colombia);
@@ -395,6 +410,7 @@ document.getElementById("lsel").addEventListener("change",e=>{
 });
 render();
 </script>
-<script src="/iha-brand-system.js?v=20261128-grid" defer></script>
+<script src="/iha-brand-system.js" defer></script>
+<script src="/iha-navigation.js" defer></script>
 </body>
 </html>

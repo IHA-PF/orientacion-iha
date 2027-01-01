@@ -1,29 +1,67 @@
 # Orientación legal IHA
 
-Plataforma de orientación legal gratuita para consumidores, anfitriones y conflictos con plataformas digitales en Colombia.
+Sitio público de IHA Soluciones Legales: orientación gratuita sobre vivienda y alojamiento en Colombia, en español, inglés, francés y portugués, y servicios con abogada a precio publicado.
 
-Editada por IHA GROUP S.A.S. (nombre comercial: IHA Soluciones Legales) · NIT 900.365.039-8 · Medellín, Colombia.
+Editado por IHA GROUP S.A.S. (nombre comercial: IHA Soluciones Legales) · NIT 900.365.039-8 · Medellín, Colombia.
 
-- `index.html`: la herramienta de orientación (4 idiomas, modo claro y oscuro, líneas de emergencia 123, 155, 165, 141).
-- `es/`, `en/`, `fr/`, `pt/`: las fichas de derechos en páginas indexables, la guía de pruebas, las preguntas frecuentes y el plan para anfitriones, con un índice por idioma.
-- `sitemap.xml`: para enviar a Google Search Console.
-- `fonts/`: tipografías alojadas con el sitio (SIL Open Font License).
-- `count.js`: script del contador de visitas GoatCounter (licencia ISC), alojado con el sitio.
+Publicado con GitHub Pages en https://ihasolucioneslegales.com.co/. **Todo lo que llega a `main` se publica**: trabaje en una rama y revise antes de unir.
 
-Publicada con GitHub Pages: https://ihasolucioneslegales.com.co/
+## Alcance
+
+Solo vivienda y alojamiento: huéspedes, arrendatarios, anfitriones y profesionales. Los demás temas llevan a la página de un asesor (`/es/otras-plataformas-digitales/` y sus tres versiones).
+
+## Qué hay en cada parte
+
+| Archivo o carpeta | Qué contiene |
+| --- | --- |
+| `index.html` | La portada en español, legible sin JavaScript, y la entrada a la aplicación |
+| `iha-app.js` | La aplicación: cuestionarios, ficha de resultado, vía express, semáforo, carta de reclamo. Los textos están aquí en español |
+| `tr-en.js`, `tr-fr.js`, `tr-pt.js` | Traducciones de la aplicación, una por renglón. La clave es el texto español exacto |
+| `iha-app.css`, `iha-home.css` | Estilos de la aplicación y de la portada. La paleta está al final de `iha-home.css` |
+| `iha-routes.js` | Direcciones antiguas (`#caso-…`, `#guia`) hacia su página actual |
+| `es/`, `en/`, `fr/`, `pt/` | La guía: 23 fichas por lengua, servicios, precios, plan, pruebas, preguntas y novedades |
+| `iha-guia.js`, `iha-buscar.js`, `iha-guia.css` | Buscador de la guía. `iha-buscar.js` (raíces de palabras y sinónimos) lo usa también la portada |
+| `iha-guia-es.js` y sus tres versiones | Índice del buscador. Lo escribe `scripts/indice-guia.mjs`: no se edita a mano |
+| `cuestionarios-v1.json` | Los cuestionarios en datos, para que el portal IHA 360 lea los mensajes. Lo escribe `scripts/cuestionarios.mjs` |
+| `iha-global-legacy.*`, `iha-guesty-theme.css`, `iha-store.css` | Presentación común de las páginas de la guía |
+| `iha-navigation.*`, `iha-brand-system.js` | Cabecera, menú, idioma y botón de WhatsApp de todas las páginas |
+| `iha-intake.*`, `iha-prices.*`, `iha-service-*` | «Prepare su caso», precios y páginas de servicio |
+| `orientador/` | Orientador legal por zona |
+| `chat-kb.json`, `llms.txt`, `sitemap.xml` | Textos del asistente, resumen para buscadores con IA y mapa del sitio |
+| `count.js` | Contador de visitas GoatCounter (licencia ISC), alojado con el sitio |
+
+## Cambiar algo
+
+**Un texto de la aplicación.** Cámbielo en `iha-app.js` y cambie la misma clave en los tres `tr-*.js`. La revisión avisa si falta una traducción.
+
+**Una ficha.** Edite las cuatro versiones, ponga la fecha en «Actualizado el…» y en `dateModified`, y ejecute `node scripts/indice-guia.mjs`.
+
+**Una pregunta, una opción o un tema del cuestionario.** Ejecute `node scripts/cuestionarios.mjs` y copie `cuestionarios-v1.json` al portal (`lib/site-orientation.json`).
+
+**Un precio.** Está en `iha-app.js` (`offers`), en la página de precios y en la página del servicio, en las cuatro lenguas. Cámbielos en la misma entrega.
+
+**Un script dentro de `index.html`.** Su huella SHA-256 va en la política de seguridad de la misma página. La revisión dice cuál falta.
+
+Los archivos se enlazan sin `?v=`: GitHub Pages los renueva en diez minutos.
+
+## Revisar antes de publicar
+
+```
+node scripts/revisar.mjs --sin-navegador   # enlaces, idiomas, normas citadas, índices: unos segundos
+node scripts/revisar.mjs                   # además recorre el sitio en computador y teléfono; necesita «playwright»
+```
+
+La misma orden corre en GitHub Actions (`.github/workflows/revision-del-sitio.yml`) en cada solicitud de cambio. Después de publicar, compara el dominio con `main`.
+
+## Avisos con fecha
+
+La portada muestra la renovación del RNT solo de enero a marzo. En el orientador, los avisos con `aviso:{hasta:…}` desaparecen al pasar su fecha. Las fichas de impuestos, zona y novedades llevan valores de 2026 y 2027: revíselas cada enero.
 
 ## Datos y seguridad
 
-- La página no usa cookies y no guarda las respuestas de los visitantes: la ficha se arma en el navegador y solo sale si la persona la envía por WhatsApp o correo.
-- Las visitas se cuentan de forma anónima con GoatCounter (sin cookies, sin guardar la dirección IP).
-- Cada página declara una política de seguridad del contenido: solo se ejecutan los scripts del propio sitio y solo se contacta al contador de visitas.
-- Los términos y la política de tratamiento de datos están publicados en la herramienta (#terminos y #privacidad).
-
-## IHA Digital Justice OS — en desarrollo
-
-La web presenta un proyecto de inteligencia jurídica **especializado en plataformas digitales** (no un sistema legal generalista). Abarca análisis de hechos y normas, contradicciones verificables, vigilancia de cambios legislativos y comparación del derecho escrito con su aplicación real. No se anuncian las funcionalidades IA como servicios actualmente disponibles.
-
-- `es/digital-justice-os/index.html`, `en/digital-justice-os/index.html`, `fr/digital-justice-os/index.html`, `pt/digital-justice-os/index.html`: páginas públicas de presentación multilingüe.
-- `digital-justice-os/index.html` y `digital-justice-os-redirect.js`: acceso por idioma con alternativa accesible sin JavaScript.
-- La portada y los índices por idioma enlazan a la nueva página; las páginas LEGAL 360 mantienen las ofertas jurídicas existentes.
-- Cambios en una rama de trabajo antes de publicar en GitHub Pages.
+- El sitio no usa cookies y no guarda respuestas: la ficha se arma en el navegador y solo sale si la persona la envía por WhatsApp o correo. La excepción es la inscripción a las alertas, que se guarda con autorización.
+- La búsqueda ocurre en el navegador. Si no hay resultado se cuenta el hecho, nunca lo que la persona escribió.
+- El mensaje que se envía a IHA termina con una línea en clave (`IHA-FICHA-V1` o `IHA-INTAKE-V1`). Solo lleva las opciones elegidas de una lista, sin nombre, contacto ni texto libre.
+- Las visitas se cuentan de forma anónima con GoatCounter, sin cookies y sin guardar la dirección IP.
+- Cada página declara su política de seguridad: solo se ejecutan los scripts del sitio y solo se contacta al contador de visitas. No se cargan fotos de otros dominios.
+- Los términos y la política de datos están en la aplicación (`#terminos`, `#privacidad`) y en `/es/politica-de-datos/`.

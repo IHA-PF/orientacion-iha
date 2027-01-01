@@ -35,3 +35,5 @@ html body.iha-global-page main.w .iha-prices .price-choices button{background:rg
 html body.iha-global-page main.w .iha-prices .price-choices button[aria-pressed=true]{background:#9ceaff!important;color:#04111f!important}
 html body.iha-global-page main.w>.langs{background:transparent!important;border:0!important;box-shadow:none!important}
 @media(max-width:650px){html body.iha-global-page main.w .iha-prices .price-row>strong{white-space:normal}}
+html body.iha-global-page main.w .iha-prices .price-row h3{margin:0 0 4px!important}
+html body.iha-global-page main.w .iha-prices .price-row h3 a{padding-block:4px}

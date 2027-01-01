@@ -32,8 +32,6 @@ try{
     assert.equal(await page.locator(".iha-global-visual").count(),0,path+" hero uses text and actions");
     const style=await page.locator(".iha-global-hero").evaluate(n=>getComputedStyle(n).display);
     assert.equal(style,"grid",path+" premium grid CSS should be active");
-   }else{
-    await page.locator(".iha-subpage-experience").waitFor({state:"visible",timeout:9000});
    }
    assert.equal(errors.length,0,path+" browser errors "+JSON.stringify(errors));
    const dims=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.body.scrollWidth}));

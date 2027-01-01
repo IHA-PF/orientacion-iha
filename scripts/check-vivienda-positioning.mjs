@@ -34,16 +34,17 @@ for(const [lang,path] of Object.entries(catalogues)){
 }
 console.log("Sector catalogue prices, profile links and professional plans verified");
 
-assert.ok(read("index.html").includes("iha-navigation.js?v=20261229-alcance"));
+assert.match(read("index.html"),/<script src="\/iha-navigation\.js[^"]*" defer>/);
 
-const publicHome=read("index.html");
+const publicHome=read("index.html")+read("iha-app.js")+read("tr-en.js");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
-assert.ok(publicHome.includes('"question":"Descripción de la situación"'));
-assert.ok(publicHome.includes('"question":"Description of the situation"')||publicHome.includes('"question":"Description of your situation"'));
-assert.ok(!publicHome.includes('[["Reservas","alojamiento"],["Viajes","transporte"],["Compras","otros"],["Otras apps","plataforma"]]'));
+assert.ok(publicHome.includes("Exponga su situación")&&publicHome.includes("Set out your situation"));
+// Solo vivienda: los cuestionarios y la carta no ofrecen temas de otros sectores; llevan al asesor.
+assert.ok(!/(Ofrezco en ella: anfitrión o vendedor|Trabajo en ella: conductor o repartidor)/.test(publicHome));
+assert.match(publicHome,/"a-cancelacion", "a-sobreventa", "a-desalojo", "a-anuncio", "a-cobros"\]/);
 console.log("Professional orientation wording and restricted housing shortcuts verified");
 
-assert.ok(publicHome.includes('a.exTypes=a.exTypes.filter(e=>["app","hotel","arriendo","anf"].includes(e.k))'));
+assert.match(publicHome,/a\.exTypes = a\.exTypes\.filter\(\(\w+\) => \["app", "hotel", "arriendo", "anf"\]\.includes\(\w+\.k\)\)/);
 const expressSlugs={es:"via-express-cancelaciones-y-urgencias",en:"express-cancellations-and-emergencies",fr:"voie-express-annulations-et-urgences",pt:"via-expressa-cancelamentos-e-urgencias"};
 for(const [lang,slug] of Object.entries(expressSlugs))assert.ok(!/href="[^"]*#express-(?:t-|o-entrega|p-marketplace|o-evento|o-fraude|o-transferencia)/.test(read(lang+"/"+slug+"/index.html")),lang+" express scope");
 
@@ -55,6 +56,7 @@ console.log("48 priority housing guide headings and related links checked");
 
 for(const lang of langs){const cat=read(lang+"/"+catalogues[lang]+"/index.html"),after=read(routeMap.servicio[lang].viaje.slice(1)+"index.html");for(const html of [cat,after])assert.ok(!/(alojamiento, vuelo, agencia o compra|accommodation, flight, agency or purchase|hébergement, vol, agence ou achat|hospedagem, voo, agência ou compra)/.test(html),lang+" current accommodation-only scope");}
 
+const paises={es:" en Colombia",en:" in Colombia",fr:" en Colombie",pt:" na Colômbia"};
 const additionalGuideKeys=["r-larga","a-quiero-cancelar","h-comprar","h-registros","h-pot","h-lista","h-rnt","h-impuestos","h-finca","h-huesped","h-ph"];
 for(const lang of langs){
  const hub=read(lang+"/index.html"),archive=hub.indexOf('<section id="other-platforms">');
@@ -62,7 +64,8 @@ for(const lang of langs){
  for(const key of [...guideKeys,...additionalGuideKeys]){
   const path=routeMap.caso[lang][key],s=read(path.slice(1)+"index.html");
   const title=s.match(/<h1>([^<]+)<\/h1>/)?.[1];
-  assert.ok(title&&s.includes("<title>"+title+" | IHA</title>"),lang+" "+key+" page title");
+  // El título de la pestaña es el de la ficha; si cabe, añade el país para que se entienda en un buscador.
+  assert.ok(title&&["",paises[lang]].some(pais=>s.includes("<title>"+title+pais+" | IHA</title>")),lang+" "+key+" page title");
   assert.ok(hub.slice(0,archive).includes('href="'+path.slice(4)+'">'+title+'</a>'),lang+" "+key+" matching guide index");
   assert.ok(s.includes("<h2>"+headings[lang]+"</h2>"),lang+" "+key+" legal framework");
  }

@@ -285,5 +285,7 @@ function init(){
  enforceHousingScope();
  if(caseArchive){const observer=new MutationObserver(enforceHousingScope);observer.observe(document.body,{childList:true,subtree:true});}
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+// Último paso de cada página: hasta aquí el contenido espera oculto para no saltar de un aspecto a otro.
+function arrancar(){try{init()}finally{document.documentElement.setAttribute("data-iha-lista","")}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrancar,{once:true});else arrancar();
 })();

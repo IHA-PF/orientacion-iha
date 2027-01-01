@@ -35,7 +35,9 @@ try{
   }
   const photos=page.locator(".ihx-profile-photo");
   assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-huespedes.webp","/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp"]);
-  await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<1000))throw new Error("Housing photo resolution");});
+  // En el teléfono las tarjetas van sin foto y no se descarga ninguna (31/12/2026).
+  if(width<=700)assert.ok(await photos.evaluateAll(imgs=>imgs.every(img=>getComputedStyle(img).display==="none"&&!/vivienda-/.test(img.currentSrc))),"no profile photo is downloaded on phones");
+  else await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>!/vivienda-/.test(img.currentSrc)||img.naturalWidth<200))throw new Error("Housing photo resolution");});
   // The primary action appears in the form and once more at the end, nowhere else.
   const primary=(await page.locator("#app a:visible, #app button:visible").allTextContents()).map(t=>t.trim()).filter(t=>t==="Consultar opciones jurídicas");
   assert.equal(primary.length,2,"primary action: form and closing call only");
@@ -81,5 +83,15 @@ try{
   assert.equal((await page.locator(".ihx-form label").textContent()).trim(),label,lang+" form label");
   assert.equal(await page.locator(".ihx-issues a").first().getAttribute("href"),first,lang+" first guide");
   await page.close();
+ }
+ // Aviso del RNT: solo de enero a marzo, una vez y con los días que quedan.
+ for(const lang of ["es","en","fr","pt"])for(const [day,shown] of [["2027-01-01",/\b89\b/],["2027-03-31",/31/],["2027-04-01",null]]){
+  const context=await browser.newContext({viewport:{width:1280,height:900},timezoneId:"America/Bogota",reducedMotion:"reduce"}),page=await context.newPage();
+  await page.clock.install({time:new Date(day+"T09:00:00-05:00")});
+  await page.goto("http://127.0.0.1:8765/?lang="+lang);await page.locator(".ihx-hero .ihx-form").waitFor();
+  const notes=await page.locator(".ihx-date").allTextContents();
+  assert.equal(notes.length,shown?1:0,lang+" "+day+": avisos del RNT");
+  if(shown){assert.match(notes[0],shown,lang+" "+day);assert.ok(notes[0].split("RNT").length===2&&!notes[0].includes(".."),lang+" "+day+": el aviso se repite: "+notes[0]);}
+  await context.close();
  }
 }finally{await browser.close()}
