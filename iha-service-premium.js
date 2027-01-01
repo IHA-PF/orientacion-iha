@@ -56,6 +56,8 @@
    const intro=node("div","iha-service-hero-copy");
    intro.append(node("span","iha-service-eyebrow",l.eyebrow));
    if(planned)intro.append(node("span","iha-service-state",l.planned));
+   const crumb=main.querySelector(":scope > .crumb");
+   if(crumb)intro.prepend(crumb);
    intro.append(heading,lead);
    const primary=link.cloneNode(true);
    primary.className="iha-service-hero-action";

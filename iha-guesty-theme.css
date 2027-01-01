@@ -1,5 +1,5 @@
-/* The first layer owns important font-family declarations across legacy templates. */
-@layer iha-typography;
+/* Con !important manda la primera capa declarada: el sistema de 2027, luego la tipografía y por último los temas anteriores. */
+@layer iha-2027,iha-typography;
 @font-face {
   font-family:"Orbitron"; src:url("/fonts/orbitron-variable.woff2") format("woff2"),url("/fonts/orbitron-variable.ttf") format("truetype");
   font-style:normal; font-weight:400 900; font-display:swap;
@@ -13,14 +13,14 @@
   font-style:normal; font-weight:600 900; font-display:swap;
 }
 @layer iha-typography {
-  html body,html body :where(*:not(svg,svg *,pre,code,kbd,samp)),
+  html body,html body :where(*:not(svg,svg *,pre,code,kbd,samp)) {
+    font-family:"IHA Public Sans","Public Sans",system-ui,sans-serif!important;
+  }
+  /* Títulos, botones y cifras en Chakra Petch; el texto corrido, en Public Sans, que se lee mejor (enero de 2027). */
+  html body :is(h1,h2,h3,h4,h5,h6,button,time,dt,summary,.btn,.pn-primario,.pn-secundario,.ihx-button,.pn-cifra,.pn-otras strong,.pn-punto span,.holo-window-title strong),
+  html body :is(h1,h2,h3,h4,h5,h6,button,summary,.btn) :is(span,em,strong,a,b),
   html body .iha-nav-login::after {
     font-family:"Chakra Petch",system-ui,sans-serif!important;
-  }
-  /* Headings: a sober, legible sans (13/12/2026). Orbitron stays for the wordmark only. */
-  html body :is(h1,h2,h3,h4,h5,h6,.holo-window-title strong),
-  html body :is(h1,h2,h3,h4,h5,h6) :is(span,em,strong,a,b) {
-    font-family:"IHA Public Sans","Chakra Petch",system-ui,sans-serif!important;
     letter-spacing:-.005em!important;
   }
   html body :is(.holo-brand,.holo-wordmark strong) {

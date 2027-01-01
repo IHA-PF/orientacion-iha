@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import {access, mkdir} from "node:fs/promises";
 import {chromium} from "playwright";
 
-// Homepage in four blocks (13/12/2026): situation form, three profiles, how it works, one closing call.
+// Portada de enero de 2027: la casa que responde, los plazos, tres perfiles, herramientas, método y cierre.
+const CASA=[["Me cancelaron la reserva","a-cancelacion"],["No me devuelven el depósito","a-cobros"],["No era lo anunciado","a-anuncio"],["El huésped no se va","h-huesped"],["El edificio me multó","h-ph"],["¿Mi zona lo permite?","h-pot"],["Impuestos de 2027","h-impuestos"]];
 const browser=await chromium.launch();
 await mkdir("test-artifacts",{recursive:true});
 try{
@@ -15,11 +16,35 @@ try{
   const title=await box(".ihx-hero h1"),form=await box(".ihx-hero .ihx-form"),lead=await box(".ihx-hero .ihx-lead"),header=await box("body > header");
   assert.ok(title&&form&&lead,"hero heading, explanation and form must be visible");
   assert.equal(await page.locator("h1").count(),1,"one headline");
-  assert.equal((await page.locator(".ihx-hero .ihx-form label").textContent()).trim(),"Exponga su situación","formal form label");
-  // The first screen holds the whole form, below the fixed header.
-  const submit=await box(".ihx-hero .ihx-form button");
+  assert.equal((await page.locator(".ihx-hero .ihx-form label").textContent()).trim(),"O cuéntelo con sus palabras","form label");
+  // En el teléfono la primera pantalla enseña el título, la casa y los primeros problemas; en pantallas anchas, también el formulario completo.
+  const submit=await box(".ihx-hero .ihx-form button"),primera=await box(".pn-fichas li:first-child button"),alto=page.viewportSize().height;
   assert.ok(title.y>=header.y+header.height-1,"hero starts below the header");
-  assert.ok(submit.y+submit.height<=page.viewportSize().height,"the form is complete on the first screen");
+  assert.ok(primera.y+primera.height<=alto,"the first problem can be opened without scrolling");
+  if(width>700)assert.ok(submit.y+submit.height<=alto,"the form is complete on the first screen");
+  // La casa: siete problemas, cada uno con su ficha; el elegido se marca y la vuelta devuelve el foco.
+  await page.locator(".pn-escena.viva").waitFor();
+  assert.deepEqual((await page.locator(".pn-fichas button").allTextContents()).map(t=>t.trim()),CASA.map(x=>x[0]),"seven problems");
+  for(const [texto,id] of width===1440?CASA:CASA.slice(0,1)){
+   const boton=page.locator(".pn-fichas button",{hasText:texto});
+   await boton.click();
+   const panel=page.locator(".pn-respuesta:visible");
+   assert.equal((await panel.locator("h2").textContent()).trim(),texto,"answer title");
+   assert.equal(await boton.getAttribute("aria-pressed"),"true","chosen problem is marked");
+   assert.equal(await panel.locator(".pn-pasos li").count(),3,texto+": three steps for today");
+   assert.ok(await panel.locator(".pn-plazo").count()>=1,texto+": deadline or warning");
+   assert.equal(await panel.locator(".pn-primario").getAttribute("href"),"#orientar-"+id);
+   assert.equal(await panel.locator(".pn-secundario").getAttribute("href"),"#caso-"+id);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),texto+": horizontal overflow");
+   await panel.locator(".pn-volver").click();
+   assert.ok(await page.evaluate(t=>document.activeElement?.textContent.trim()===t,texto),"focus returns to the chosen problem");
+  }
+  // Plazos: las fechas salen de las reglas de las fichas y se pueden guardar en el calendario.
+  await page.selectOption("#pn-tipo","3");await page.fill("#pn-dia",await page.evaluate(()=>document.querySelector("#pn-dia").max));
+  assert.equal(await page.locator(".pn-linea li").count(),2,"guest who stays: one deadline after the day itself");
+  const descarga=page.waitForEvent("download");await page.locator(".pn-plazos .pn-secundario").click();
+  assert.equal((await descarga).suggestedFilename(),"plazos-iha.ics");
+  await page.evaluate(()=>scrollTo(0,0));
   // No concept panels, glyph text or duplicated profile pickers.
   assert.equal(await page.locator(".holo-scene, .holo-window, .home-picker, .profile-banner, .editorial-choice").count(),0,"former hero and duplicate pickers are gone");
   assert.ok(!(await page.evaluate(()=>/λヨ|ネΔ|ΞΞ/.test(document.body.innerText))),"decorative glyphs are not page text");
@@ -35,12 +60,9 @@ try{
   }
   const photos=page.locator(".ihx-profile-photo");
   assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>new URL(img.src).pathname)),["/assets/vivienda-huespedes.webp","/assets/vivienda-anfitriones.webp","/assets/vivienda-profesionales.webp"]);
-  // En el teléfono las tarjetas van sin foto y no se descarga ninguna (31/12/2026).
-  if(width<=700)assert.ok(await photos.evaluateAll(imgs=>imgs.every(img=>getComputedStyle(img).display==="none"&&!/vivienda-/.test(img.currentSrc))),"no profile photo is downloaded on phones");
-  else await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>!/vivienda-/.test(img.currentSrc)||img.naturalWidth<200))throw new Error("Housing photo resolution");});
-  // The primary action appears in the form and once more at the end, nowhere else.
-  const primary=(await page.locator("#app a:visible, #app button:visible").allTextContents()).map(t=>t.trim()).filter(t=>t==="Consultar opciones jurídicas");
-  assert.equal(primary.length,2,"primary action: form and closing call only");
+  await photos.evaluateAll(async imgs=>{for(const img of imgs)img.loading="eager";await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>!/vivienda-/.test(img.currentSrc)||img.naturalWidth<200))throw new Error("Housing photo resolution");});
+  // Una sola acción cálida por bloque: el formulario, el simulador y el cierre.
+  assert.deepEqual((await page.locator("#app .pn-primario:visible, #app .ihx-form button:visible").allTextContents()).map(t=>t.trim()),["Ver qué hacer","Hacer la cuenta completa","Contar mi situación"],"primary actions");
   assert.equal(await page.locator("#como-funciona .ihx-step").count(),3,"three steps");
   assert.equal(await page.locator("#holo-about .ihx-trust-list li").count(),3,"three commitments");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
@@ -76,7 +98,7 @@ try{
   await page.close();
  }
  // The four languages render their own copy and links.
- for(const [lang,label,first] of [["en","Set out your situation","/en/my-booking-was-cancelled/"],["fr","Exposez votre situation","/fr/ma-reservation-a-ete-annulee/"],["pt","Exponha sua situação","/pt/cancelaram-a-minha-reserva/"]]){
+ for(const [lang,label,first] of [["en","Or tell us in your own words","/en/my-booking-was-cancelled/"],["fr","Ou dites-le avec vos mots","/fr/ma-reservation-a-ete-annulee/"],["pt","Ou conte com suas palavras","/pt/cancelaram-a-minha-reserva/"]]){
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
   await page.goto("http://127.0.0.1:8765/?lang="+lang);
   await page.locator("body.iha-nav-ready .ihx-hero .ihx-form").waitFor();

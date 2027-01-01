@@ -1520,17 +1520,107 @@
       you: { es: "Usted" },
       bot: { es: "Asistente" },
     },
-    inicio: {
-      eyebrow: { es: "IHA Soluciones Legales · Medellín, Colombia" },
-      title: { es: "Orientación jurídica especializada en vivienda y alojamiento digital" },
+    sim: {
+      eye: { es: "Herramienta gratuita" },
+      h: { es: "Su vivienda turística en 2027, en números" },
       lead: {
-        es: "Asistimos a huéspedes, arrendatarios, anfitriones y profesionales del alojamiento en Colombia. La orientación inicial es gratuita y los honorarios se publican antes de cualquier contratación.",
+        es: "Mueva los valores: verá qué paga el huésped, cuánto reúne usted en un año y qué tope se acerca. Se calcula en su navegador y no guardamos nada.",
       },
-      ask: { es: "Exponga su situación" },
+      datos: { es: "Sus datos" },
+      noche: { es: "Precio por noche, con limpieza y cargos obligatorios" },
+      noches: { es: "Noches ocupadas al mes" },
+      dian: { es: "¿Cómo está ante la DIAN?" },
+      dianO: { es: ["Persona natural, no responsable de IVA", "Responsable de IVA", "No lo sé"] },
+      paga: { es: "Lo que paga el huésped por noche" },
+      hoy: { es: "Hoy" },
+      luego: { es: "Desde el 1 de julio de 2027" },
+      conIncat: { es: "Con el INCAT del 16 %, que se suma a su tarifa." },
+      conIva: { es: "Con el IVA del 19 %. El INCAT no se suma si usted responde por IVA." },
+      mismo: { es: "Para que el huésped siga pagando {h}, su tarifa tendría que bajar a {t} por noche." },
+      ano: { es: "Lo que usted reúne en un año" },
+      renta: { es: "Tope para declarar renta por los ingresos de 2027 (1.040 UVT)" },
+      iva: { es: "Tope para seguir como no responsable de IVA (3.500 UVT)" },
+      pasa: { es: "Lo supera" },
+      falta: { es: "Le faltan {v}" },
+      otros: { es: "Otras cuentas del año" },
+      incat: { es: "INCAT que pagarán sus huéspedes de julio a diciembre de 2027" },
+      fontur: { es: "Contribución al FONTUR, cada trimestre (2,5 por mil)" },
+      reglas: { es: "Las reglas detrás de estas cuentas" },
+      fechas: { es: "Guardar las fechas de 2027" },
+      fRnt: { es: "Último día para renovar el RNT" },
+      fIncat: { es: "Empieza a cobrarse el INCAT del 16 %" },
+      semaforo: { es: "Revisar si mi vivienda está en regla" },
+    },
+    inicio: {
+      title: { es: ["Toque el problema.", "Le mostramos qué hacer hoy."] },
+      lead: {
+        es: "Abogados colombianos para huéspedes, arrendatarios y anfitriones. La orientación es gratuita y los honorarios están publicados.",
+      },
+      casaAria: { es: "Problemas más frecuentes" },
+      casa: { es: ["La reserva", "El depósito", "El anuncio", "El huésped", "El edificio", "La zona", "Impuestos 2027"] },
+      casaFichas: {
+        es: [
+          "Me cancelaron la reserva",
+          "No me devuelven el depósito",
+          "No era lo anunciado",
+          "El huésped no se va",
+          "El edificio me multó",
+          "¿Mi zona lo permite?",
+          "Impuestos de 2027",
+        ],
+      },
+      hoy: { es: "Haga esto hoy" },
+      volver: { es: "Volver a la casa" },
+      opciones: { es: "Ver mis opciones en 2 minutos" },
+      plTitulo: { es: "¿Hasta cuándo tiene plazo?" },
+      plTexto: { es: "Indique qué pasó y qué día. Las fechas se calculan en su navegador, con los festivos de Colombia." },
+      plQue: { es: "¿Qué pasó?" },
+      plDia: { es: "¿Qué día lo supo?" },
+      plTipos: {
+        es: [
+          "Cancelaron o incumplieron mi reserva",
+          "Me cobraron algo que no reconozco",
+          "Reservé en línea y quiero cancelar",
+          "El huésped no se va",
+        ],
+      },
+      plNombres: {
+        es: [
+          "El día que lo supo",
+          "Deben responder su reclamo, si lo envía hoy",
+          "Último día para demandar ante la SIC",
+          "Último día para el retracto, si aplica a su reserva",
+          "Último día para pedir la reversión del pago",
+          "Último día para la querella ante el inspector de policía",
+        ],
+      },
+      plFaltan: { es: "faltan {n} días" },
+      plPaso: { es: "ya pasó: escríbanos, puede haber otras vías" },
+      agenda: { es: "Guardar en mi calendario" },
+      tallerTitulo: { es: "Herramientas gratuitas" },
+      taTitulo: { es: "Su tarifa en 2027" },
+      taTexto: {
+        es: "Si usted es persona natural, no responde por IVA y alquila por una plataforma, desde el 1 de julio de 2027 el huésped paga un 16 % más (INCAT).",
+      },
+      taNoche: { es: "Precio por noche:" },
+      taHoy: { es: "El huésped paga hoy" },
+      taLuego: { es: "Desde julio de 2027" },
+      taBoton: { es: "Hacer la cuenta completa" },
+      otras: {
+        es: [
+          ["Semáforo de su vivienda", "Seis preguntas para saber si puede alquilar por días en Medellín."],
+          ["Carta de reclamo", "Elija su situación, complete los datos y copie la carta."],
+          ["Reglas por zona", "Qué exige cada municipio y a quién acudir."],
+          ["Guía con buscador", "Escriba con sus palabras y encuentre la ficha."],
+          ["Vía express", "Para una cancelación o una urgencia de hoy."],
+        ],
+      },
+      cierreBoton: { es: "Contar mi situación" },
+      ask: { es: "O cuéntelo con sus palabras" },
       placeholder: { es: "Ej.: reserva cancelada sin reembolso" },
-      go: { es: "Consultar opciones jurídicas" },
-      note: { es: "Orientación inicial gratuita, sin registro previo." },
-      profilesTitle: { es: "Atención según su perfil" },
+      go: { es: "Ver qué hacer" },
+      note: { es: "Gratis y sin registrarse." },
+      profilesTitle: { es: "¿De qué lado de la puerta está?" },
       profiles: {
         es: [
           {
@@ -4378,7 +4468,26 @@
       i2 = X("div", { class: "bg-head" }),
       l = X("div", { class: "bg-rest" });
     (e2.forEach((e3) => i2.append(e3)), a2.forEach((e3) => l.append(e3)));
-    return (t2.append(i2, l), n2.append(t2), r.append(n2), { band: r });
+    (t2.append(i2, l), n2.append(t2), r.append(n2));
+    const lienzo = X("canvas", { class: "sis-casa", "aria-hidden": "true" });
+    r.prepend(lienzo);
+    const dibujar = () => lienzo.isConnected && window.IHA_CASA && window.IHA_CASA.montar(lienzo, { fija: true, centro: window.IHA_CASA.enBanda }).elegir(parteDeLaCasa());
+    window.IHA_CASA ? requestAnimationFrame(dibujar) : addEventListener("iha-casa", dibujar, { once: true });
+    return { band: r };
+  }
+  // Qué parte de la casa se enciende según lo que la persona está mirando.
+  const PARTES = {
+    reserva: ["a-cancelacion", "a-sobreventa", "a-quiero-cancelar", "r-larga"],
+    deposito: ["a-cobros", "a-dano", "p-pagos", "o-arriendo", "r-inmobiliaria"],
+    anuncio: ["a-anuncio", "p-anuncio", "p-cuenta"],
+    huesped: ["h-huesped", "h-registros", "a-desalojo", "r-desalojo"],
+    edificio: ["h-ph"],
+    zona: ["h-pot", "h-comprar", "h-finca"],
+    impuestos: ["h-impuestos", "h-rnt", "h-lista"],
+  };
+  function parteDeLaCasa() {
+    const id = "caso" === E ? D : "express" === E ? ma : "borrador" === E ? H : "";
+    return Object.keys(PARTES).find((k2) => PARTES[k2].includes(id)) || { semaforo: "zona", simulador: "impuestos", novedades: "impuestos", abono: "edificio" }[E] || "";
   }
   function ge() {
     return v[I].qs.filter((e2) => !e2.when || e2.when(N));
@@ -5216,6 +5325,7 @@
         const f2 = X("div", { class: "cta-row" });
         (f2.append(v2, h2), d.append(f2), l(), r.append(t2, i2, d), Z.append(s2, r));
       })();
+    if ("simulador" === E) return simulador();
     if (!I) return portada();
     const n2 = ge();
     if (j >= n2.length)
@@ -5985,6 +6095,7 @@
     privacidad: "privacidad",
     "prepare-su-caso": "intake",
     "semaforo-legal": "semaforo",
+    "simulador-2027": "simulador",
   };
   var ta = (e2, a2) => Object.prototype.hasOwnProperty.call(e2, a2);
   function ia(e2) {
@@ -6781,27 +6892,200 @@
       .slice(0, 3)
       .map((f2) => f2[1]);
   }
-  // En el teléfono las tarjetas van sin foto: el navegador tampoco la descarga.
+  /* Simulador de 2027 para anfitriones. Las cuentas salen de la ficha de impuestos; sus frases se muestran tal cual están allí. */
+  const UVT_2027 = 55673;
+  function simulador() {
+    const S2 = a.sim,
+      ficha = c.find((x2) => "h-impuestos" === x2.id),
+      { band: banda } = fe([X("p", { class: "eyebrow" }, Q(S2.eye)), X("h1", { id: "view-title" }, Q(S2.h))], [X("p", { class: "lead" }, Q(S2.lead))]),
+      cuerpo = X("div", { class: "in sim" }),
+      datos = X("section", { class: "sim-datos", "aria-labelledby": "sim-d" }),
+      cuentas = X("div", { class: "sim-cuentas" });
+    const desliza = (id, texto, min, max, paso, valor, formato) => {
+      const campo = X("div", { class: "sim-campo" }),
+        barra = X("input", { type: "range", id, min, max, step: paso, value: valor }),
+        cifra = X("output", { for: id }),
+        pinta = () => {
+          cifra.textContent = formato(+barra.value);
+          barra.setAttribute("aria-valuetext", cifra.textContent);
+          barra.style.setProperty("--v", ((barra.value - min) / (max - min)) * 100 + "%");
+        };
+      barra.addEventListener("input", () => (pinta(), contar()));
+      pinta();
+      campo.append(X("label", { for: id }, texto), cifra, barra);
+      datos.append(campo);
+      return barra;
+    };
+    datos.append(X("h2", { id: "sim-d" }, Q(S2.datos)));
+    const noche = desliza("sim-noche", Q(S2.noche), 60000, 1500000, 10000, 250000, pesos),
+      noches = desliza("sim-noches", Q(S2.noches), 1, 30, 1, 15, String),
+      grupo = X("fieldset", { class: "sim-dian" });
+    grupo.append(X("legend", {}, Q(S2.dian)));
+    Q(S2.dianO).forEach((texto, i2) => {
+      const et = X("label", { class: "sema-o" }),
+        bt = X("input", { type: "radio", name: "sim-dian", value: String(i2) });
+      bt.checked = 0 === i2;
+      bt.addEventListener("change", () => contar());
+      et.append(bt, X("span", {}, texto));
+      grupo.append(et);
+    });
+    datos.append(grupo);
+    const parte = (titulo, ...resto) => {
+      const se = X("section", { class: "sim-parte" });
+      se.append(X("h2", {}, titulo), ...resto);
+      cuentas.append(se);
+      return se;
+    };
+    const celda = (texto) => {
+      const dv = X("div"),
+        dd = X("dd");
+      dv.append(X("dt", {}, texto), dd);
+      return [dv, dd];
+    };
+    const [hoyC, hoy] = celda(Q(S2.hoy)),
+      [luegoC, luego] = celda(Q(S2.luego)),
+      par = X("dl", { class: "sim-par" }),
+      porque = nota("sim-nota", ""),
+      mismo = nota("sim-nota", "");
+    par.append(hoyC, luegoC);
+    parte(Q(S2.paga), par, porque, mismo);
+    const total = nota("sim-total", ""),
+      regla = X("div", { class: "sim-regla", "aria-hidden": "true" }),
+      topes = X("ul", { class: "sim-topes" });
+    const TOPES = [
+      [1040 * UVT_2027, Q(S2.renta)],
+      [3500 * UVT_2027, Q(S2.iva)],
+    ].map(([v2, texto]) => {
+      const marca = X("i"),
+        li = X("li"),
+        estado = X("span"),
+        fin = X("b", {}, pesos(v2));
+      marca.style.left = (v2 / (4200 * UVT_2027)) * 100 + "%";
+      regla.append(marca);
+      li.append(fin, X("span", {}, texto), estado);
+      topes.append(li);
+      return [v2, li, estado];
+    });
+    parte(Q(S2.ano), total, regla, topes);
+    const [incC, inc] = celda(Q(S2.incat)),
+      [fonC, fon] = celda(Q(S2.fontur)),
+      par2 = X("dl", { class: "sim-par" });
+    par2.append(incC, fonC);
+    parte(Q(S2.otros), par2);
+    function contar() {
+      const p2 = +noche.value,
+        conIva = "1" === grupo.querySelector("input:checked").value,
+        ano = p2 * +noches.value * 12,
+        antes = conIva ? p2 * 1.19 : p2,
+        despues = conIva ? p2 * 1.19 : p2 * 1.16;
+      hoy.textContent = pesos(antes);
+      luego.textContent = pesos(despues);
+      porque.textContent = Q(conIva ? S2.conIva : S2.conIncat) + ("2" === grupo.querySelector("input:checked").value ? " " + _(ficha.d[1]) : "");
+      mismo.textContent = conIva ? "" : Q(S2.mismo).replace("{h}", pesos(p2)).replace("{t}", pesos(p2 / 1.16));
+      mismo.hidden = conIva;
+      total.textContent = pesos(ano);
+      regla.style.setProperty("--v", Math.min(100, (ano / (4200 * UVT_2027)) * 100) + "%");
+      TOPES.forEach(([v2, li, estado]) => {
+        const pasa = ano >= v2;
+        li.classList.toggle("pasa", pasa);
+        estado.textContent = pasa ? Q(S2.pasa) : Q(S2.falta).replace("{v}", pesos(v2 - ano));
+      });
+      inc.textContent = conIva ? pesos(0) : pesos((ano / 2) * 0.16);
+      fon.textContent = pesos((ano / 4) * 0.0025);
+    }
+    contar();
+    const reglas = X("section", { class: "psec sim-reglas" }),
+      lista = X("ul"),
+      botones = X("div", { class: "cta-row" }),
+      fechas = X("button", { type: "button", class: "btn primary" }, Q(S2.fechas));
+    [3, 1, 4, 6].forEach((i2) => lista.append(X("li", {}, _(ficha.d[i2]))));
+    fechas.addEventListener("click", () => {
+      agenda(
+        [
+          [Q(S2.fRnt), "2027-03-31"],
+          [Q(S2.fIncat), "2027-07-01"],
+        ],
+        "fechas-2027-iha.ics",
+      );
+      W("simulador/agenda", true);
+    });
+    botones.append(fechas, X("a", { class: "btn", href: "#semaforo-legal" }, Q(S2.semaforo)), X("a", { class: "btn", href: "#caso-h-impuestos" }, Q(a.exFull)));
+    reglas.append(X("h2", {}, Q(S2.reglas)), lista, nota("upd", _(ficha.r[2])), botones);
+    const arriba = X("div", { class: "sim-dos" });
+    arriba.append(datos, cuentas);
+    cuerpo.append(arriba, reglas);
+    Z.append(banda, cuerpo);
+  }
+
+  // ───── Portada (enero de 2027): la casa holográfica, los plazos, el simulador y los tres perfiles ─────
+  // Cada punto de la casa abre un problema de la guía. Los textos de derecho son los de sus fichas: aquí no se escribe ninguno nuevo.
+  const CASA = [
+    ["reserva", "a-cancelacion"],
+    ["deposito", "a-cobros"],
+    ["anuncio", "a-anuncio"],
+    ["huesped", "h-huesped"],
+    ["edificio", "h-ph"],
+    ["zona", "h-pot"],
+    ["impuestos", "h-impuestos"],
+  ];
   function foto(nombre) {
     const marco = X("picture", { class: "ihx-foto" }),
       base = "/assets/" + nombre;
     marco.append(
-      X("source", { media: "(max-width: 700px)", srcset: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" }),
-      X("source", { type: "image/webp", srcset: base + "-720.webp 720w, " + base + ".webp 1200w", sizes: "(min-width: 981px) 380px, 220px" }),
+      X("source", { type: "image/webp", srcset: base + "-720.webp 720w, " + base + ".webp 1200w", sizes: "(min-width: 981px) 420px, 92vw" }),
       X("img", { class: "ihx-profile-photo", src: base + ".webp", alt: "", width: "1200", height: "650", loading: "lazy", decoding: "async" }),
     );
     return marco;
   }
+  const pesos = (n2) => "$" + Math.round(n2).toLocaleString({ en: "en-US", fr: "fr-FR" }[L] || "es-CO");
+  const nota = (clase, texto) => X("p", { class: clase }, texto);
+  /** Un mes o más después de una fecha, sin pasarse del último día del mes. */
+  const masMeses = (d2, m2) => {
+    const [y2, mo2, di] = d2.split("-").map(Number),
+      fin = new Date(Date.UTC(y2, mo2 + m2, 0)).getUTCDate();
+    return new Date(Date.UTC(y2, mo2 - 1 + m2, Math.min(di, fin))).toISOString().slice(0, 10);
+  };
+  /** Archivo de calendario con las fechas pedidas: se arma en el navegador. */
+  function agenda(filas, nombre) {
+    const limpio = (s2) => s2.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n"),
+      sello = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+    const texto = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//IHA Soluciones Legales//Plazos//ES"]
+      .concat(
+        ...filas.map(([titulo, dia], i2) => [
+          "BEGIN:VEVENT",
+          "UID:iha-" + sello + "-" + i2 + "@ihasolucioneslegales.com.co",
+          "DTSTAMP:" + sello,
+          "DTSTART;VALUE=DATE:" + dia.replace(/-/g, ""),
+          "SUMMARY:" + limpio(titulo),
+          "BEGIN:VALARM",
+          "ACTION:DISPLAY",
+          "DESCRIPTION:" + limpio(titulo),
+          "TRIGGER:-P2D",
+          "END:VALARM",
+          "END:VEVENT",
+        ]),
+        ["END:VCALENDAR"],
+      )
+      .join("\r\n");
+    const enlace = X("a", { href: URL.createObjectURL(new Blob([texto], { type: "text/calendar" })), download: nombre });
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(enlace.href), 4000);
+  }
+
   function portada() {
     const T2 = a.inicio,
       base = "/" + L + "/",
       catalogo = base + Q(T2.catalogo) + "/";
-    const nota = (clase, texto) => X("p", { class: clase }, texto);
     const inicio = X("section", { class: "os-simple-home ihx-shell" }),
-      raiz = X("div", { class: "ihx-home", id: "iha-experience" });
-    const heroe = X("section", { class: "ihx-hero", id: "holo-orientation", "aria-labelledby": "view-title" }),
-      cuerpo = X("div", { class: "ihx-hero-copy" });
-    const form = X("form", { class: "os-simple-form ihx-form", role: "search" }),
+      raiz = X("div", { class: "ihx-home pn", id: "iha-experience" });
+
+    /* 1. La casa */
+    const heroe = X("section", { class: "ihx-hero pn-hero", id: "holo-orientation", "aria-labelledby": "view-title" }),
+      escena = X("div", { class: "pn-escena", "aria-hidden": "true" }),
+      lienzo = X("canvas", { class: "pn-lienzo" }),
+      cuerpo = X("div", { class: "ihx-hero-copy pn-copia" }),
+      respuesta = X("div", { class: "pn-respuesta", "aria-live": "polite", hidden: "" });
+    const form = X("form", { class: "os-simple-form ihx-form pn-form", role: "search" }),
       controles = X("div", { class: "os-simple-controls" });
     const campo = X("input", {
       id: "os-situation",
@@ -6844,17 +7128,148 @@
       hallado.append(X("a", { class: "os-matches-other", href: "#consumidor" }, Q(T2.otra)));
       hallado.querySelector("a").focus();
     });
+    const h1 = X("h1", { id: "view-title", class: "ihx-title" });
+    Q(T2.title).forEach((x2) => h1.append(X("span", {}, x2), " "));
     cuerpo.append(
-      nota("ihx-eyebrow", Q(T2.eyebrow)),
-      X("h1", { id: "view-title", class: "ihx-title" }, Q(T2.title)),
+      h1,
       nota("ihx-lead", Q(T2.lead)),
       form,
       hallado,
       nota("ihx-note", Q(T2.note)),
     );
-    heroe.append(cuerpo);
-    const perfiles = X("section", { class: "ihx-profiles", id: "perfiles", "aria-labelledby": "ihx-profiles-title" }),
-      rejilla = X("div", { class: "ihx-profile-grid" });
+    const fichas = X("ul", { class: "pn-fichas", "aria-label": Q(T2.casaAria) }),
+      botones = {},
+      puntos = {};
+    let casa = null;
+    const abrir = (k2) => {
+      const par = CASA.find((x2) => x2[0] === k2),
+        caso = par && c.find((x2) => x2.id === par[1]);
+      for (const z2 in botones) botones[z2].setAttribute("aria-pressed", String(z2 === k2));
+      for (const z2 in puntos) puntos[z2].classList.toggle("on", z2 === k2);
+      casa && casa.elegir(k2);
+      heroe.classList.toggle("pn-abierta", !!caso);
+      if (!caso) {
+        respuesta.hidden = true;
+        cuerpo.hidden = false;
+        return;
+      }
+      const titulo = X("h2", { tabindex: "-1" }, Q(T2.casaFichas)[CASA.indexOf(par)]),
+        pasos = X("ol", { class: "pn-pasos" }),
+        cerrar = X("button", { type: "button", class: "pn-volver" }, Q(T2.volver)),
+        botonera = X("div", { class: "pn-botones" }),
+        plazo = ga.includes(caso.id) ? Q(a.exRes.resp).replace("{d}", Aa(wa(Ca(), 15, 2))) : caso.urgentMsg ? "" : _(caso.p[0]);
+      caso.r.slice(0, 3).forEach((x2) => pasos.append(X("li", {}, _(x2))));
+      cerrar.addEventListener("click", () => {
+        abrir("");
+        botones[k2].focus({ preventScroll: true });
+      });
+      botonera.append(
+        X("a", { class: "pn-primario", href: "#orientar-" + caso.id }, Q(T2.opciones)),
+        X("a", { class: "pn-secundario", href: "#caso-" + caso.id }, Q(a.exFull)),
+      );
+      respuesta.replaceChildren(cerrar, titulo);
+      if (caso.urgentMsg) respuesta.append(nota("pn-plazo", _(caso.urgentMsg)));
+      respuesta.append(nota("pn-hoy", Q(T2.hoy)), pasos);
+      if (plazo) respuesta.append(nota("pn-plazo", plazo));
+      respuesta.append(botonera);
+      cuerpo.hidden = true;
+      respuesta.hidden = false;
+      titulo.focus({ preventScroll: true });
+      W("casa/" + caso.id, true);
+    };
+    CASA.forEach(([k2, id2], i2) => {
+      const caso = c.find((x2) => x2.id === id2),
+        li = X("li"),
+        bt = X("button", { type: "button", "aria-pressed": "false" }, Q(T2.casaFichas)[i2] || Q(caso.t));
+      bt.addEventListener("click", () => abrir("true" === bt.getAttribute("aria-pressed") ? "" : k2));
+      botones[k2] = bt;
+      li.append(bt);
+      fichas.append(li);
+      // El punto sobre el dibujo es un atajo para el ratón y el dedo; el teclado usa la lista.
+      const pt = X("button", { type: "button", class: "pn-punto pn-" + k2, tabindex: "-1" });
+      pt.append(X("span", {}, Q(T2.casa)[i2]));
+      puntos[k2] = pt;
+      escena.append(pt);
+    });
+    escena.prepend(lienzo);
+    heroe.append(escena, cuerpo, respuesta, fichas);
+    const encender = () => {
+      if (!window.IHA_CASA || !lienzo.isConnected) return;
+      casa = window.IHA_CASA.montar(lienzo, {
+        puntos,
+        alTocar: abrir,
+        // A la derecha del texto en pantallas anchas; centrada en el teléfono.
+        centro: (w2, h2) => (w2 > 1100 ? [0.71, 0.55, Math.min(38, w2 / 42)] : w2 > 700 ? [0.72, 0.5, 23] : [0.5, 0.52, w2 / 21]),
+      });
+      escena.classList.add("viva");
+    };
+    window.IHA_CASA ? requestAnimationFrame(encender) : addEventListener("iha-casa", encender, { once: true });
+
+    /* 2. Hasta cuándo */
+    const plazos = X("section", { class: "pn-plazos", id: "plazos", "aria-labelledby": "pn-plazos-t" }),
+      pl = X("div", { class: "pn-plazos-form" }),
+      linea = X("ol", { class: "pn-linea", "aria-live": "polite" }),
+      tipo = X("select", { id: "pn-tipo" }),
+      dia = X("input", { type: "date", id: "pn-dia", value: Ca(), max: Ca() }),
+      guardar = X("button", { type: "button", class: "pn-secundario" }, Q(T2.agenda));
+    // Las reglas son las de las fichas: respuesta en 15 días hábiles, un año ante la SIC, retracto y reversión en 5 días hábiles, querella en 4 meses.
+    const REGLAS = [
+      (d2) => [
+        ["p1", wa(Ca(), 15, 2)],
+        ["p2", masMeses(d2, 12)],
+      ],
+      (d2) => [
+        ["p4", wa(d2, 5, 1)],
+        ["p1", wa(Ca(), 15, 2)],
+      ],
+      (d2) => [["p3", wa(d2, 5, 1)]],
+      (d2) => [["p5", masMeses(d2, 4)]],
+    ];
+    Q(T2.plTipos).forEach((x2, i2) => tipo.append(X("option", { value: String(i2) }, x2)));
+    let filas = [];
+    const contar = () => {
+      linea.replaceChildren();
+      filas = [];
+      const d2 = dia.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d2) || d2 > Ca()) return;
+      const hoy = Ca(),
+        todas = [["p0", d2], ...REGLAS[+tipo.value](d2)].sort((x2, y2) => (x2[1] < y2[1] ? -1 : 1));
+      todas.forEach(([k2, f2]) => {
+        const li = X("li", { class: "p0" === k2 ? "pn-hecho" : f2 < hoy ? "pn-pasado" : "" }),
+          dias = Math.round((Date.parse(f2) - Date.parse(hoy)) / 864e5);
+        li.append(
+          X("time", { datetime: f2 }, J(f2)),
+          X("strong", {}, Q(T2.plNombres)[+k2[1]]),
+          X("span", {}, "p0" === k2 ? "" : f2 < hoy ? Q(T2.plPaso) : 0 === dias ? Q(a.exToday) : Q(T2.plFaltan).replace("{n}", dias)),
+        );
+        linea.append(li);
+        if ("p0" !== k2 && f2 >= hoy) filas.push([Q(T2.plNombres)[+k2[1]], f2]);
+      });
+      guardar.hidden = !filas.length;
+    };
+    tipo.addEventListener("change", contar);
+    for (const ev of ["change", "input"]) dia.addEventListener(ev, contar);
+    guardar.addEventListener("click", () => {
+      agenda(filas, "plazos-iha.ics");
+      W("plazos/agenda", true);
+    });
+    const c1 = X("p", { class: "pn-campo" }),
+      c2 = X("p", { class: "pn-campo" });
+    c1.append(X("label", { for: "pn-tipo" }, Q(T2.plQue)), tipo);
+    c2.append(X("label", { for: "pn-dia" }, Q(T2.plDia)), dia);
+    pl.append(c1, c2, guardar);
+    const plTexto = X("div", { class: "pn-plazos-txt" });
+    plTexto.append(X("h2", { class: "ihx-h2", id: "pn-plazos-t" }, Q(T2.plTitulo)), nota("", Q(T2.plTexto)), pl);
+    const plCaja = X("div", { class: "pn-ancho pn-plazos-in" });
+    const plDer = X("div", { class: "pn-linea-caja" });
+    plDer.append(linea, nota("pn-pie", Q(a.exCalcNote)));
+    plCaja.append(plTexto, plDer);
+    plazos.append(plCaja);
+    contar();
+
+    /* 3. Los tres perfiles */
+    const perfiles = X("section", { class: "ihx-profiles pn-ancho", id: "perfiles", "aria-labelledby": "ihx-profiles-title" }),
+      rejilla = X("div", { class: "ihx-profile-grid pn-puertas" });
     const fotos = ["vivienda-huespedes", "vivienda-anfitriones", "vivienda-profesionales"],
       destinos = ["#alojamiento", "#anfitrion", base + Q(T2.preparar) + "/?situation=hebergement&profile=professional"],
       anclas = ["#guests", "#hosts", "#professionals"];
@@ -6870,14 +7285,60 @@
       dentro.append(X("h3", { id: "ihx-profile-" + n2 }, p2.name), nota("ihx-profile-text", p2.text), lista);
       if (1 === n2 && temporadaRnt()) dentro.append(nota("ihx-date", Ua()));
       dentro.append(
-        X("a", { class: "ihx-price", href: catalogo + anclas[n2] }, p2.price),
         X("a", { class: "ihx-button", href: destinos[n2] }, p2.action),
+        X("a", { class: "ihx-price", href: catalogo + anclas[n2] }, p2.price),
       );
       ficha.append(foto(fotos[n2]), dentro);
       rejilla.append(ficha);
     });
     perfiles.append(X("h2", { class: "ihx-h2", id: "ihx-profiles-title" }, Q(T2.profilesTitle)), rejilla);
+
+    /* 4. Herramientas: la tarifa de 2027, en vivo, y las demás */
+    const taller = X("section", { class: "pn-taller pn-ancho", id: "herramientas", "aria-labelledby": "pn-taller-t" }),
+      tarifa = X("div", { class: "pn-tarifa" }),
+      barra = X("input", { type: "range", id: "pn-noche", min: "60000", max: "900000", step: "10000", value: "250000" }),
+      hoyP = X("b", { class: "pn-cifra" }),
+      luegoP = X("b", { class: "pn-cifra pn-cifra-luz" }),
+      noche = X("output", { for: "pn-noche" });
+    const tarifar = () => {
+      const v2 = +barra.value;
+      noche.textContent = pesos(v2);
+      hoyP.textContent = pesos(v2);
+      luegoP.textContent = pesos(v2 * 1.16);
+      barra.style.setProperty("--v", ((v2 - 60000) / 840000) * 100 + "%");
+    };
+    barra.addEventListener("input", tarifar);
+    const rot = X("label", { for: "pn-noche" }, Q(T2.taNoche)),
+      par = X("dl", { class: "pn-par" });
+    for (const [t2, n2] of [
+      [Q(T2.taHoy), hoyP],
+      [Q(T2.taLuego), luegoP],
+    ]) {
+      const dv = X("div"),
+        dd = X("dd");
+      dd.append(n2);
+      dv.append(X("dt", {}, t2), dd);
+      par.append(dv);
+    }
+    rot.append(" ", noche);
+    tarifa.append(X("h3", {}, Q(T2.taTitulo)), nota("", Q(T2.taTexto)), rot, barra, par, X("a", { class: "pn-primario", href: "#simulador-2027" }, Q(T2.taBoton)));
+    tarifar();
+    const otras = X("ul", { class: "pn-otras" }),
+      rutas = ["#semaforo-legal", "#carta-de-reclamo", "/orientador/", base, "#express"];
+    Q(T2.otras).forEach(([t2, x2], i2) => {
+      const li = X("li"),
+        en = X("a", { href: rutas[i2] });
+      en.append(X("strong", {}, t2), X("span", {}, x2));
+      li.append(en);
+      otras.append(li);
+    });
+    const tallerIn = X("div", { class: "pn-taller-in" });
+    tallerIn.append(tarifa, otras);
+    taller.append(X("h2", { class: "ihx-h2", id: "pn-taller-t" }, Q(T2.tallerTitulo)), tallerIn);
+
+    /* 5. Cómo funciona y compromisos */
     const metodo = X("section", { class: "ihx-method", id: "como-funciona", "aria-labelledby": "ihx-how-title" }),
+      metodoIn = X("div", { class: "pn-ancho" }),
       pasos = X("ol", { class: "ihx-steps" }),
       fe_ = X("div", { class: "ihx-trust", id: "holo-about" }),
       compromisos = X("ul", { class: "ihx-trust-list" });
@@ -6888,18 +7349,25 @@
     });
     Q(T2.trust).forEach((x2) => compromisos.append(X("li", {}, x2)));
     fe_.append(X("h3", {}, Q(T2.trustTitle)), compromisos, nota("ihx-disclaimer", Q(T2.disclaimer)));
-    metodo.append(X("h2", { class: "ihx-h2", id: "ihx-how-title" }, Q(T2.howTitle)), pasos, fe_);
+    metodoIn.append(X("h2", { class: "ihx-h2", id: "ihx-how-title" }, Q(T2.howTitle)), pasos, fe_);
+    metodo.append(metodoIn);
+
+    /* 6. Cierre */
     const cierre = X("section", { class: "ihx-closing", "aria-labelledby": "ihx-closing-title" }),
-      otra = X("a", { class: "ihx-button ihx-button-primary", href: "#holo-orientation" }, Q(T2.go));
+      otra = X("a", { class: "ihx-button ihx-button-primary pn-primario", href: "#holo-orientation" }, Q(T2.cierreBoton));
     otra.addEventListener("click", (e2) => {
       e2.preventDefault();
+      abrir("");
       heroe.scrollIntoView({ block: "start", behavior: ue ? "instant" : "smooth" });
       campo.focus({ preventScroll: true });
     });
     cierre.append(X("h2", { class: "ihx-h2", id: "ihx-closing-title" }, Q(T2.closing)), otra);
-    raiz.append(heroe, perfiles, metodo, cierre);
+    raiz.append(heroe, plazos, perfiles, taller, metodo, cierre);
     inicio.append(raiz);
     Z.append(inicio);
+    // Enlaces como /?lang=es#plazos: la portada se abre en esa parte.
+    const parte = ["plazos", "perfiles", "herramientas", "como-funciona"].includes(U().route) && document.getElementById(U().route);
+    if (parte) setTimeout(() => parte.scrollIntoView({ block: "start" }), 60);
   }
   var temporadaRnt = () => new Date(Date.now() - 18e6).getUTCMonth() < 3;
   {

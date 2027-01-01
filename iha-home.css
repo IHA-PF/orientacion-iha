@@ -1,146 +1,209 @@
-/* IHA homepage, four blocks (13/12/2026). Scoped to .ihx-home so other pages are untouched. */
-html body #app .os-simple-home.ihx-shell{display:block!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;min-height:0!important}
-html body #app #iha-experience.ihx-home{
- --ihx-ink:#edf7ff;--ihx-muted:#c5d7e9;--ihx-accent:#9ceaff;--ihx-edge:rgba(155,223,255,.38);
- --ihx-card:linear-gradient(150deg,rgba(28,58,92,.55),rgba(10,24,44,.72));
- width:min(1180px,calc(100% - 40px));background:transparent!important;border:0!important;box-shadow:none!important;margin:0 auto;padding:0 0 64px;color:var(--ihx-ink)!important;box-sizing:border-box;
-}
-html body #app #iha-experience *{box-sizing:border-box}
-html body #app #iha-experience :is(section[id],[id]){scroll-margin-top:calc(var(--iha-glass-h,72px) + 16px)}
-html body #app #iha-experience :is(h1,h2,h3){color:var(--ihx-ink)!important;letter-spacing:0!important;text-transform:none!important;margin:0!important;text-shadow:none!important}
-html body #app #iha-experience p{margin:0;color:var(--ihx-muted)!important}
-html body #app #iha-experience a{text-decoration:none}
-html body #app #iha-experience a:focus-visible,html body #app #iha-experience input:focus-visible,html body #app #iha-experience button:focus-visible{outline:3px solid #f6d55c!important;outline-offset:3px}
-html body #app #iha-experience .ihx-h2{font-size:clamp(1.45rem,2.3vw,2.05rem)!important;line-height:1.2!important;font-weight:600!important}
+/* Portada de IHA (enero de 2027): la casa holográfica sobre Medellín de noche.
+   Una sola luz cálida en la página: la de la ventana encendida, reservada para lo elegido y para la acción principal. */
+@layer iha-2027{
+.pn{--noche:#050a1f;--valle:#0b1743;--luz:#eef4ff;--bruma:#b6c4ea;--holo:#79e4ff;--violeta:#a497ff;--ventana:#ffc27a;--tinta:#1b1029;--filo:rgba(121,228,255,.28);--aire:clamp(72px,9vw,132px);width:100%!important;max-width:none!important;padding:0!important;color:var(--luz)!important;background:none!important}
+.ihx-shell{display:block!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;min-height:0!important;max-width:none!important}
+.pn *{box-sizing:border-box!important}
+.pn :is(section[id],[id]){scroll-margin-top:calc(var(--iha-glass-h,72px) + 16px)!important}
+.pn .pn-ancho{width:min(1240px,calc(100% - 48px))!important;margin-inline:auto!important}
+.pn :is(h1,h2,h3){font-family:"Chakra Petch",system-ui,sans-serif!important;color:var(--luz)!important;letter-spacing:-.012em!important;text-transform:none!important;text-shadow:none!important;margin:0!important;text-wrap:balance!important}
+.pn p{margin:0!important;color:var(--bruma)!important;font-size:1.06rem!important;line-height:1.6!important}
+.pn :is(p,li,a,span,label,button,input,select,dt,dd,time,output){font-family:"IHA Public Sans","Public Sans",system-ui,sans-serif!important;letter-spacing:0!important}
+.pn :is(strong,b,time,.pn-cifra,.pn-primario,.pn-secundario,.ihx-button,button){font-family:"Chakra Petch",system-ui,sans-serif!important}
+.pn a{text-decoration:none!important}
+.pn :is(a,input,button,select):focus-visible{outline:3px solid var(--ventana)!important;outline-offset:3px!important}
+.pn .ihx-h2{font-size:clamp(1.9rem,3.7vw,3.05rem)!important;line-height:1.06!important;font-weight:700!important;max-width:20ch!important}
+.pn :is(.pn-primario,.ihx-form button){--iha-coherence-button-background:#ffc27a;--iha-coherence-button-ink:#1b1029;--holo-accent:#1b1029;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;width:auto!important;padding:14px 26px!important;border:0!important;border-radius:6px!important;background:var(--ventana)!important;color:var(--tinta)!important;font-weight:700!important;font-size:1.06rem!important;line-height:1.15!important;cursor:pointer!important;box-shadow:0 0 0 0 rgba(255,194,122,.0)!important;transition:box-shadow .25s,background-color .2s!important;text-align:center!important}
+.pn :is(.pn-primario,.ihx-form button):hover{--iha-coherence-button-background:#ffd7a6;background:#ffd7a6!important;box-shadow:0 0 44px 2px rgba(255,194,122,.42)!important}
+.pn :is(.pn-secundario,.ihx-button:not(.pn-primario)){--iha-coherence-button-background:transparent;--iha-coherence-button-ink:#eef4ff;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;width:auto!important;padding:14px 22px!important;border:1.5px solid rgba(121,228,255,.55)!important;border-radius:6px!important;background:rgba(9,20,58,.55)!important;color:var(--luz)!important;font-weight:600!important;font-size:1.02rem!important;line-height:1.2!important;cursor:pointer!important;box-shadow:none!important;text-align:center!important}
+.pn :is(.pn-secundario,.ihx-button:not(.pn-primario)):hover{background:rgba(121,228,255,.16)!important;border-color:var(--holo)!important}
+.pn [hidden][hidden][hidden]{display:none!important}
 
-/* 1. Hero: the photograph sits behind the text, darkened on the reading side. */
-html body #app #iha-experience .ihx-hero{
- position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
- min-height:clamp(460px,60vh,600px);margin:calc(var(--iha-glass-h,72px) + 18px) 0 0;padding:clamp(36px,5vw,64px) clamp(22px,5vw,60px);
- border:1px solid var(--ihx-edge);border-radius:26px;background:#06101d;
-}
-html body #app #iha-experience .ihx-hero::before{
- content:"";position:absolute;z-index:-2;inset:0;
- background:url("/assets/iha-housing-observatory.webp") 70% center/cover no-repeat;opacity:.9;
-}
-html body #app #iha-experience .ihx-hero::after{
- content:"";position:absolute;z-index:-1;inset:0;
- background:linear-gradient(90deg,#050d19 0%,#050d19f2 34%,#050d19b8 55%,#050d1933 80%,transparent 100%),linear-gradient(0deg,#050d19cc 0%,transparent 30%);
-}
-html body #app #iha-experience .ihx-hero-copy{max-width:680px;display:flex;flex-direction:column;gap:16px}
-html body #app #iha-experience .ihx-eyebrow{font-size:.82rem!important;font-weight:700;letter-spacing:.08em!important;text-transform:uppercase;color:var(--ihx-accent)!important}
-html body #app #iha-experience h1.ihx-title{font-size:clamp(1.75rem,3.1vw,2.75rem)!important;line-height:1.16!important;font-weight:600!important;max-width:26ch}
-html body #app #iha-experience .ihx-lead{font-size:clamp(1rem,1.25vw,1.12rem)!important;line-height:1.6!important;max-width:58ch}
-html body #app #iha-experience .ihx-form{
- display:flex!important;flex-direction:column!important;gap:10px!important;margin:8px 0 0!important;padding:18px!important;
- border:1px solid var(--ihx-edge)!important;border-radius:18px!important;
- background:rgba(8,22,40,.78)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important;backdrop-filter:blur(8px)!important;
-}
-html body #app #iha-experience .ihx-form label{font-size:1rem!important;font-weight:700!important;color:var(--ihx-ink)!important;letter-spacing:0!important}
-html body #app #iha-experience .ihx-form .os-simple-controls{display:flex!important;flex-direction:row!important;gap:10px!important}
-html body #app #iha-experience .ihx-form input{
- flex:1 1 auto;min-width:0;min-height:52px!important;padding:14px 16px!important;border-radius:12px!important;
- background:#f7fbff!important;color:#0b1a2b!important;border:1px solid #b9d7ea!important;font-size:1rem!important;
-}
-html body #app #iha-experience .ihx-form input::placeholder{color:#4f6475!important;opacity:1}
-html body #app #iha-experience :is(.ihx-form button,.ihx-button-primary){
- flex:none;width:auto!important;min-height:52px!important;padding:13px 22px!important;border-radius:12px!important;
- --iha-coherence-button-background:#9ceaff;--iha-coherence-button-ink:#04111f;--holo-accent:#04111f;
- background:#9ceaff!important;color:#04111f!important;border:1px solid #c6f4ff!important;
- font-weight:700!important;font-size:.98rem!important;line-height:1.2!important;cursor:pointer;box-shadow:none!important;
-}
-html body #app #iha-experience :is(.ihx-form button,.ihx-button-primary):hover{--iha-coherence-button-background:#c6f4ff;background:#c6f4ff!important}
-html body #app #iha-experience .ihx-note{font-size:.88rem!important}
-html body #app #iha-experience .os-matches:empty{display:none}
-html body #app #iha-experience .os-matches{padding:14px 16px;border:1px solid var(--ihx-edge);border-radius:14px;background:rgba(8,22,40,.86)}
-html body #app #iha-experience .os-matches :is(p,a,span){color:var(--ihx-ink)!important}
-html body #app #iha-experience .os-matches ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
-html body #app #iha-experience .os-matches a{display:flex;justify-content:space-between;gap:10px;text-decoration:underline;text-underline-offset:3px}
+/* 1. La casa */
+.pn .pn-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:grid!important;align-content:center!important;gap:26px!important;margin:0!important;border:0!important;border-radius:0!important;min-height:max(660px,min(100svh,980px))!important;padding:calc(var(--iha-glass-h,88px) + 26px) max(24px,calc((100% - 1240px)/2)) 34px!important;background:radial-gradient(58% 74% at 71% 62%,#20369a 0,#101d5e 34%,#080f33 60%,var(--noche) 82%)!important}
+.pn :is(.pn-hero)::before,.pn .pn-hero::after{content:none!important}
+.pn .pn-escena{position:absolute!important;inset:0!important;z-index:-1!important}
+.pn .pn-lienzo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.22) 30%,#000 56%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.22) 30%,#000 56%)!important}
+.pn .pn-copia,.pn .pn-respuesta{max-width:640px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:20px!important}
+.pn h1.ihx-title{font-size:clamp(2.5rem,4.7vw,4.2rem)!important;line-height:1.02!important;font-weight:700!important;max-width:none!important}
+.pn h1.ihx-title span{display:block!important;font:inherit!important;text-wrap:balance!important}
+.pn .ihx-lead{font-size:clamp(1.08rem,1.45vw,1.28rem)!important;line-height:1.52!important;color:#d3ddf8!important;max-width:44ch!important}
+.pn .pn-form{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;max-width:540px!important;margin:6px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important}
+.pn .pn-form label{font-size:1rem!important;font-weight:600!important;color:var(--luz)!important}
+.pn .pn-form .os-simple-controls{display:flex!important;flex-direction:row!important;gap:0!important;border-radius:8px!important;box-shadow:0 20px 60px rgba(2,6,24,.6)!important}
+.pn .pn-form input{flex:1 1 auto!important;min-width:0!important;min-height:60px!important;padding:16px 18px!important;border:0!important;border-radius:8px 0 0 8px!important;background:#f5f8ff!important;color:#0a1330!important;font-size:1.06rem!important}
+.pn .pn-form input::placeholder{color:#4d5a7e!important;opacity:1!important}
+.pn .pn-form button{flex:none!important;min-height:60px!important;border-radius:0 8px 8px 0!important;padding:14px 24px!important}
+.pn .ihx-note{font-size:.98rem!important}
+.pn .os-matches:empty{display:none!important}
+.pn .os-matches{width:100%!important;max-width:540px!important;padding:16px 18px!important;border:1px solid var(--filo)!important;border-radius:8px!important;background:rgba(7,14,44,.94)!important}
+.pn .os-matches :is(p,a,span){color:var(--luz)!important;font-size:1rem!important}
+.pn .os-matches ul{list-style:none!important;margin:8px 0!important;padding:0!important;display:grid!important;gap:4px!important}
+.pn .os-matches a{display:flex!important;justify-content:space-between!important;gap:10px!important;padding:8px 0!important;text-decoration:underline!important;text-underline-offset:4px!important;text-decoration-color:var(--holo)!important}
+.pn .pn-fichas{list-style:none!important;margin:10px 0 0!important;padding:0!important;display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+.pn .pn-fichas :is(a,button){min-height:44px!important;padding:10px 16px!important;border:1px solid rgba(121,228,255,.42)!important;border-radius:6px!important;background:rgba(7,15,48,.72)!important;color:var(--luz)!important;font-size:1rem!important;font-weight:600!important;cursor:pointer!important;line-height:1.2!important}
+.pn .pn-fichas :is(a,button):hover{border-color:var(--ventana)!important}
+.pn .pn-fichas :is(a,button)[aria-pressed=true]{background:var(--ventana)!important;border-color:var(--ventana)!important;color:var(--tinta)!important}
+.pn .pn-punto{position:absolute!important;left:0!important;top:0!important;width:0!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer!important;will-change:transform!important}
+.pn .pn-escena:not(.viva) .pn-punto{visibility:hidden!important}
+.pn .pn-punto::before{content:""!important;position:absolute!important;left:-24px!important;top:-24px!important;width:48px!important;height:48px!important;border-radius:50%!important;background:radial-gradient(circle,#fff 0 3px,var(--ventana) 3.5px 6px,rgba(255,194,122,.22) 6.5px 13px,transparent 13.5px)!important;transition:transform .2s!important}
+.pn .pn-abierta .pn-punto:not(.on):not(:hover) span{visibility:hidden!important}
+.pn .pn-punto:is(:hover,.on)::before{transform:scale(1.35)!important}
+.pn .pn-punto span{position:absolute!important;left:18px!important;top:-16px!important;padding:6px 11px!important;border-radius:5px!important;background:rgba(6,12,40,.84)!important;color:var(--luz)!important;font:600 .95rem/1.25 "Chakra Petch",sans-serif!important;white-space:nowrap!important;transition:background-color .2s,color .2s!important}
+.pn .pn-punto:is(.pn-reserva,.pn-anuncio,.pn-zona,.pn-impuestos) span{left:auto!important;right:18px!important}
+.pn .pn-punto:is(:hover,.on) span{background:var(--ventana)!important;color:var(--tinta)!important}
+.pn .pn-respuesta h2{font-size:clamp(2rem,3.9vw,3.2rem)!important;line-height:1.04!important;font-weight:700!important;outline:0!important;max-width:16ch!important}
+.pn .pn-volver{padding:8px 0!important;min-height:40px!important;border:0!important;background:none!important;color:var(--holo)!important;font-size:1rem!important;font-weight:600!important;text-decoration:underline!important;text-underline-offset:5px!important;cursor:pointer!important}
+.pn .pn-hoy{color:var(--ventana)!important;font-weight:600!important;font-size:1.1rem!important}
+.pn .pn-pasos{list-style:none!important;counter-reset:p!important;margin:-6px 0 0!important;padding:0!important;display:grid!important;gap:12px!important}
+.pn .pn-pasos li{counter-increment:p!important;position:relative!important;padding-left:44px!important;font-size:1.1rem!important;line-height:1.5!important;color:var(--luz)!important}
+.pn .pn-pasos li::before{content:counter(p)!important;position:absolute!important;left:0!important;top:-1px!important;width:30px!important;height:30px!important;border:1.5px solid var(--holo)!important;border-radius:50%!important;display:grid!important;place-items:center!important;font:700 1rem/1 "Chakra Petch",sans-serif!important;color:var(--holo)!important}
+.pn .pn-plazo{padding-left:16px!important;border-left:3px solid var(--ventana)!important;color:var(--luz)!important}
+.pn .pn-botones{display:flex!important;flex-wrap:wrap!important;gap:12px!important}
 
-/* 2. Profiles */
-html body #app #iha-experience .ihx-profiles{padding:clamp(44px,6vw,72px) 0 0}
-html body #app #iha-experience .ihx-profiles .ihx-h2{margin-bottom:24px!important}
-html body #app #iha-experience .ihx-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-html body #app #iha-experience .ihx-profile{
- display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--ihx-edge)!important;border-radius:20px!important;
- background:var(--ihx-card)!important;box-shadow:0 14px 34px rgba(0,0,0,.28)!important;
+/* 2. Hasta cuándo */
+.pn .pn-plazos{padding:var(--aire) 0!important;background:linear-gradient(180deg,var(--noche),#0b1749 50%,var(--noche))!important}
+.pn .pn-plazos-in{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:clamp(30px,6vw,96px)!important;align-items:start!important}
+.pn .pn-plazos-txt{display:grid!important;gap:18px!important;justify-items:start!important}
+.pn .pn-plazos-form{display:grid!important;gap:16px!important;width:100%!important;max-width:440px!important;margin-top:8px!important}
+.pn .pn-campo{display:grid!important;gap:7px!important}
+.pn .pn-campo label{font-weight:600!important;color:var(--luz)!important}
+.pn .pn-campo :is(select,input){width:100%!important;min-height:54px!important;padding:12px 14px!important;border:1.5px solid rgba(121,228,255,.45)!important;border-radius:6px!important;background:#070e30!important;color:var(--luz)!important;font-size:1.04rem!important;color-scheme:dark!important}
+.pn .pn-linea{list-style:none!important;min-height:232px!important;align-content:start!important;margin:0!important;padding:6px 0 0!important;position:relative!important;display:grid!important}
+.pn .pn-linea li{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:2px 20px!important;padding:0 0 34px 46px!important}
+.pn .pn-linea li::before{content:""!important;position:absolute!important;left:8px!important;top:8px!important;width:18px!important;height:18px!important;border-radius:50%!important;background:var(--ventana)!important;box-shadow:0 0 0 6px rgba(255,194,122,.18),0 0 34px rgba(255,194,122,.55)!important}
+.pn .pn-linea li:not(:last-child)::after{content:""!important;position:absolute!important;left:16px!important;top:34px!important;bottom:-4px!important;width:2px!important;background:linear-gradient(var(--holo),rgba(121,228,255,.18))!important}
+.pn .pn-linea time{font-size:clamp(1.5rem,2.7vw,2.2rem)!important;font-weight:700!important;line-height:1.1!important;color:var(--luz)!important}
+.pn .pn-linea strong{grid-column:1!important;font-family:"IHA Public Sans","Public Sans",sans-serif!important;font-weight:400!important;font-size:1.06rem!important;color:var(--bruma)!important}
+.pn .pn-linea span{grid-column:2!important;grid-row:1!important;align-self:center!important;color:var(--ventana)!important;font-weight:600!important}
+.pn .pn-linea .pn-hecho::before{background:var(--noche)!important;border:2px solid var(--holo)!important;box-shadow:none!important}
+.pn .pn-linea .pn-pasado :is(time,strong){color:#93a2cc!important}
+.pn .pn-linea .pn-pasado span{grid-column:1!important;grid-row:3!important;color:#ffb0a0!important}
+.pn .pn-pie{font-size:.94rem!important;padding-left:46px!important}
+
+/* 3. Tres puertas: la foto arriba, limpia; el texto, sobre la noche */
+.pn .ihx-profiles{padding:var(--aire) 0 0!important;display:grid!important;gap:clamp(30px,4vw,52px)!important}
+.pn .pn-puertas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(20px,3vw,44px)!important}
+.pn .ihx-profile{position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;transform:none!important}
+.pn .ihx-foto{display:block!important;position:relative!important;height:auto!important;aspect-ratio:5/4!important;overflow:hidden!important;border-radius:10px 10px 0 0!important}
+.pn .ihx-foto::after{content:""!important;position:absolute!important;inset:auto 0 0!important;height:5px!important;background:var(--holo)!important;transform:scaleX(.18)!important;transform-origin:0 50%!important;transition:transform .5s cubic-bezier(.2,.7,.2,1),background-color .3s!important}
+.pn .ihx-profile:is(:hover,:focus-within) .ihx-foto::after{transform:none!important;background:var(--ventana)!important}
+.pn .ihx-profile-photo{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center!important;display:block!important;border-radius:0!important}
+.pn .ihx-profile-body{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:14px!important;flex:1!important;padding:24px 0 0!important}
+.pn .ihx-profile h3{font-size:clamp(1.5rem,2.2vw,2rem)!important;line-height:1.08!important;font-weight:700!important}
+.pn .ihx-profile-text{font-size:1.04rem!important}
+.pn .ihx-issues{list-style:none!important;margin:0!important;padding:0!important;width:100%!important}
+.pn .ihx-issues a{display:block!important;padding:13px 0!important;border-top:1px solid rgba(121,228,255,.24)!important;color:var(--luz)!important;font-size:1.04rem!important;line-height:1.35!important}
+.pn .ihx-issues a:hover{color:var(--ventana)!important}
+.pn .ihx-date{padding-left:14px!important;border-left:3px solid var(--ventana)!important;color:var(--luz)!important;font-size:1rem!important}
+.pn .ihx-profile .ihx-button{margin-top:auto!important}
+.pn .ihx-price{color:var(--luz)!important;text-decoration:underline!important;text-underline-offset:4px!important;text-decoration-color:var(--holo)!important;font-size:1rem!important;padding:6px 0!important}
+
+/* 4. Herramientas */
+.pn .pn-taller{padding:var(--aire) 0!important;display:grid!important;gap:34px!important}
+.pn .pn-taller-in{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important;gap:clamp(24px,4vw,64px)!important;align-items:stretch!important}
+.pn .pn-tarifa{display:grid!important;gap:18px!important;justify-items:start!important;align-content:start!important;padding:clamp(26px,4vw,48px)!important;border-radius:10px!important;background:radial-gradient(90% 120% at 100% 0,#33308f,#131c62 46%,#0b1443)!important}
+.pn .pn-tarifa h3{font-size:clamp(1.6rem,2.7vw,2.3rem)!important;line-height:1.05!important;font-weight:700!important}
+.pn .pn-tarifa label{font-size:1.08rem!important;color:var(--luz)!important}
+.pn .pn-tarifa output{font-weight:700!important;font-size:1.3rem!important;color:var(--luz)!important}
+.pn .pn-tarifa input[type=range]{appearance:none!important;-webkit-appearance:none!important;width:100%!important;height:44px!important;min-height:44px!important;margin:-6px 0 0!important;padding:0!important;border:0!important;background:none!important;cursor:pointer!important}
+.pn .pn-tarifa input[type=range]::-webkit-slider-runnable-track{height:8px!important;border-radius:4px!important;background:linear-gradient(90deg,var(--ventana) var(--v,20%),rgba(182,196,234,.32) var(--v,20%))!important}
+.pn .pn-tarifa input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;width:30px!important;height:30px!important;margin-top:-11px!important;border-radius:50%!important;background:#fff!important;border:7px solid var(--ventana)!important}
+.pn .pn-tarifa input[type=range]::-moz-range-track{height:8px!important;border-radius:4px!important;background:rgba(182,196,234,.32)!important}
+.pn .pn-tarifa input[type=range]::-moz-range-progress{height:8px!important;border-radius:4px!important;background:var(--ventana)!important}
+.pn .pn-tarifa input[type=range]::-moz-range-thumb{width:18px!important;height:18px!important;border-radius:50%!important;background:#fff!important;border:7px solid var(--ventana)!important}
+.pn .pn-par{display:flex!important;flex-wrap:wrap!important;gap:14px 56px!important;margin:0!important}
+.pn .pn-par dt{color:var(--bruma)!important;font-size:1.02rem!important}
+.pn .pn-par dd{margin:2px 0 0!important}
+.pn .pn-cifra{font-size:clamp(1.9rem,3.6vw,2.9rem)!important;font-weight:700!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important;color:var(--luz)!important}
+.pn .pn-cifra-luz{color:var(--ventana)!important}
+.pn .pn-otras{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;align-content:space-between!important}
+.pn .pn-otras a{display:grid!important;gap:4px!important;padding:17px 0!important;border-bottom:1px solid rgba(121,228,255,.26)!important;color:var(--luz)!important}
+.pn .pn-otras li:first-child a{padding-top:0!important}
+.pn .pn-otras li:last-child a{border:0!important}
+.pn .pn-otras strong{font-size:1.24rem!important;font-weight:700!important;color:var(--luz)!important}
+.pn .pn-otras span{color:var(--bruma)!important}
+.pn .pn-otras a:hover strong{color:var(--ventana)!important}
+
+/* 5. Cómo funciona */
+.pn .ihx-method{padding:var(--aire) 0!important;background:#eaf2ff!important}
+.pn .ihx-method :is(h2,h3){color:#0a1440!important}
+.pn .ihx-method :is(p,li){color:#33426f!important}
+.pn .ihx-steps{list-style:none!important;margin:44px 0 0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;counter-reset:s!important}
+.pn .ihx-step{position:relative!important;display:grid!important;gap:10px!important;align-content:start!important;padding:34px 34px 0 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.pn .ihx-step::before{content:""!important;position:absolute!important;left:0!important;right:0!important;top:8px!important;height:3px!important;background:#3a49c9!important}
+.pn .ihx-step::after{content:""!important;position:absolute!important;left:0!important;top:0!important;width:19px!important;height:19px!important;border-radius:50%!important;background:#eaf2ff!important;border:5px solid #3a49c9!important}
+.pn .ihx-step:last-child::before{right:40%!important}
+.pn .ihx-step h3{font-size:1.5rem!important;font-weight:700!important;line-height:1.1!important}
+.pn .ihx-trust{display:grid!important;gap:16px!important;margin:64px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.pn .ihx-trust h3{font-size:1.5rem!important;font-weight:700!important}
+.pn .ihx-trust-list{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 40px!important}
+.pn .ihx-trust-list li{padding:0!important;font-size:1.08rem!important;line-height:1.5!important;color:#0a1440!important;font-weight:600!important}
+.pn .ihx-trust-list li::before{content:none!important}
+.pn .ihx-disclaimer{font-size:.98rem!important}
+
+/* 6. Cierre */
+.pn .ihx-closing{display:grid!important;justify-items:center!important;gap:30px!important;margin:0!important;padding:clamp(90px,12vw,170px) 24px!important;border:0!important;border-radius:0!important;text-align:center!important;background:radial-gradient(60% 120% at 50% 120%,#3344ba 0,#131f66 40%,var(--noche) 78%)!important}
+.pn .ihx-closing .ihx-h2{font-size:clamp(2.1rem,5vw,4rem)!important;max-width:18ch!important}
+
+@media(min-width:701px) and (max-height:780px){
+ .pn .pn-hero{min-height:max(540px,100svh)!important;gap:14px!important;padding:calc(var(--iha-glass-h,88px) + 8px) max(24px,calc((100% - 1240px)/2)) 20px!important}
+ .pn .pn-copia,.pn .pn-respuesta{gap:12px!important}
+ .pn h1.ihx-title{font-size:clamp(2.1rem,3.3vw,3rem)!important}
+ .pn .ihx-lead{font-size:1.06rem!important}
+ .pn .pn-respuesta h2{font-size:clamp(1.8rem,2.7vw,2.4rem)!important}
+ .pn .pn-pasos{gap:8px!important}
+ .pn .ihx-note{display:none!important}
 }
-html body #app #iha-experience .ihx-foto{display:contents}
-html body #app #iha-experience .ihx-foto source{display:none}
-html body #app #iha-experience .ihx-profile-photo{display:block;width:100%!important;height:150px!important;max-width:none!important;object-fit:cover;opacity:.92;border-radius:0!important}
-html body #app #iha-experience .ihx-profile-body{display:flex;flex-direction:column;gap:12px;flex:1;padding:22px}
-html body #app #iha-experience .ihx-profile h3{font-size:1.18rem!important;line-height:1.25!important;font-weight:600!important}
-html body #app #iha-experience .ihx-profile-text{font-size:.95rem!important;line-height:1.55!important}
-html body #app #iha-experience .ihx-issues{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(155,223,255,.2)}
-html body #app #iha-experience .ihx-issues li{border-bottom:1px solid rgba(155,223,255,.2)}
-html body #app #iha-experience .ihx-issues a{--holo-accent:#edf7ff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;font-size:.93rem!important;line-height:1.35;color:var(--ihx-ink)!important}
-html body #app #iha-experience .ihx-issues a::after{content:"→";flex:none;color:var(--ihx-accent)}
-html body #app #iha-experience .ihx-issues a:hover{--holo-accent:#9ceaff;color:var(--ihx-accent)!important}
-html body #app #iha-experience .ihx-price{margin-top:auto;font-size:.88rem!important;line-height:1.45;color:var(--ihx-accent)!important;text-decoration:underline!important;text-underline-offset:3px}
-html body #app #iha-experience .ihx-button{
- display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px 18px;border-radius:12px;
- --holo-accent:#edf7ff;border:1px solid var(--ihx-accent)!important;color:var(--ihx-ink)!important;background:rgba(156,234,255,.08)!important;font-weight:700!important;font-size:.95rem!important;line-height:1.25
+@media(max-width:1100px){
+ .pn .pn-copia,.pn .pn-respuesta{max-width:470px!important}
+ .pn .pn-punto span{font-size:.88rem!important}
 }
-html body #app #iha-experience .ihx-button:hover{background:rgba(156,234,255,.2)!important}
-
-/* 3. How it works and commitments */
-html body #app #iha-experience .ihx-method{padding:clamp(48px,6vw,76px) 0 0}
-html body #app #iha-experience .ihx-method .ihx-h2{margin-bottom:24px!important}
-html body #app #iha-experience .ihx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:ihx}
-html body #app #iha-experience .ihx-step{counter-increment:ihx;padding:22px;border:1px solid var(--ihx-edge);border-radius:18px;background:rgba(10,26,46,.55)}
-html body #app #iha-experience .ihx-step::before{content:counter(ihx,decimal-leading-zero);display:block;margin-bottom:10px;font-size:.9rem;font-weight:700;color:var(--ihx-accent)}
-html body #app #iha-experience .ihx-step h3{font-size:1.05rem!important;line-height:1.3!important;font-weight:600!important;margin-bottom:8px!important}
-html body #app #iha-experience .ihx-step p{font-size:.94rem!important;line-height:1.55!important}
-html body #app #iha-experience .ihx-trust{margin-top:20px;padding:22px;border:1px solid var(--ihx-edge);border-radius:18px;background:rgba(10,26,46,.4)}
-html body #app #iha-experience .ihx-trust h3{font-size:1.05rem!important;font-weight:600!important;margin-bottom:12px!important}
-html body #app #iha-experience .ihx-trust-list{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px}
-html body #app #iha-experience .ihx-trust-list li{position:relative;padding-left:22px;font-size:.94rem;line-height:1.5;color:var(--ihx-ink)}
-html body #app #iha-experience .ihx-trust-list li::before{content:"✓";position:absolute;left:0;color:var(--ihx-accent);font-weight:700}
-html body #app #iha-experience .ihx-disclaimer{font-size:.84rem!important;line-height:1.5!important}
-
-/* 4. Closing */
-html body #app #iha-experience .ihx-closing{margin-top:clamp(48px,6vw,76px);padding:clamp(28px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid var(--ihx-edge);border-radius:22px;background:linear-gradient(120deg,rgba(28,70,110,.6),rgba(40,30,90,.45))}
-html body #app #iha-experience .ihx-closing .ihx-h2{max-width:28ch}
-
-@media (max-width:980px){
- html body #app #iha-experience .ihx-profile-grid,html body #app #iha-experience .ihx-steps{grid-template-columns:1fr}
- html body #app #iha-experience .ihx-trust-list{grid-template-columns:1fr}
- html body #app #iha-experience .ihx-profile{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr)}
- html body #app #iha-experience .ihx-profile-photo{height:100%!important;min-height:180px}
+@media(max-width:980px){
+ .pn .pn-puertas{grid-template-columns:minmax(0,1fr)!important;gap:56px!important}
+ .pn .ihx-foto{aspect-ratio:16/9!important}
+ .pn :is(.pn-plazos-in,.pn-taller-in){grid-template-columns:minmax(0,1fr)!important}
 }
-@media (max-width:700px){
- html body #app #iha-experience.ihx-home{width:calc(100% - 28px);padding-bottom:44px}
- html body #app #iha-experience .ihx-hero{min-height:0;margin-top:calc(var(--iha-glass-h,70px) + 10px);padding:26px 18px 20px;border-radius:20px}
- html body #app #iha-experience .ihx-hero::before{background-image:url("/assets/iha-housing-observatory-900.webp");background-position:62% center;opacity:.55}
- html body #app #iha-experience .ihx-hero::after{background:linear-gradient(180deg,#050d19b3 0%,#050d19f0 45%,#050d19 100%)}
- html body #app #iha-experience .ihx-form{padding:14px!important}
- html body #app #iha-experience .ihx-form .os-simple-controls{flex-direction:column!important}
- html body #app #iha-experience :is(.ihx-form button,.ihx-button-primary){width:100%!important}
- html body #app #iha-experience .ihx-profile{display:flex}
- html body #app #iha-experience .ihx-profile-photo{display:none}
- html body #app #iha-experience .ihx-profile-body{padding:18px}
- html body #app #iha-experience .ihx-step{padding:18px}
- html body #app #iha-experience .ihx-closing{flex-direction:column;align-items:stretch;text-align:left}
+@media(max-width:700px){
+ .pn .pn-lienzo{-webkit-mask-image:none!important;mask-image:none!important}
+ .pn .pn-ancho{width:calc(100% - 36px)!important}
+ .pn .pn-hero{min-height:0!important;align-content:start!important;gap:0!important;padding:calc(var(--iha-glass-h,72px) + 22px) 18px 30px!important;background:linear-gradient(180deg,var(--noche) 0,#0d1a56 52%,#101f66 70%,var(--noche) 100%)!important}
+ .pn .pn-escena{position:relative!important;inset:auto!important;z-index:0!important;order:2!important;height:min(96vw,410px)!important;margin:6px -18px 0!important}
+ .pn .pn-copia{display:contents!important}
+ .pn .pn-copia[hidden]{display:none!important}
+ .pn .pn-copia>:is(h1,.ihx-lead){order:0!important;margin-bottom:14px!important}
+ .pn .pn-copia>:is(form,.os-matches,.ihx-note){order:4!important;margin-top:16px!important}
+ .pn h1.ihx-title{font-size:clamp(2.35rem,11vw,3rem)!important}
+ .pn .pn-fichas{order:3!important;flex-wrap:nowrap!important;overflow-x:auto!important;margin:0 -18px!important;padding:2px 18px 8px!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important}
+ .pn .pn-fichas li{flex:none!important;scroll-snap-align:start!important;scroll-margin-left:18px!important}
+ .pn .pn-punto span{display:none!important}
+ .pn .pn-respuesta{order:4!important;max-width:none!important;margin-top:10px!important;gap:16px!important}
+ .pn .pn-botones :is(a){width:100%!important}
+ .pn .pn-form .os-simple-controls{flex-direction:column!important;gap:10px!important;box-shadow:none!important}
+ .pn .pn-form :is(input,button){border-radius:8px!important;width:100%!important}
+ .pn .pn-linea li{grid-template-columns:minmax(0,1fr)!important}
+ .pn .pn-linea span{grid-column:1!important;grid-row:auto!important}
+ .pn :is(.ihx-steps,.ihx-trust-list){grid-template-columns:minmax(0,1fr)!important}
+ .pn .ihx-step{padding:0 0 34px 36px!important}
+ .pn .ihx-step::before{left:8px!important;right:auto!important;top:4px!important;bottom:0!important;width:3px!important;height:auto!important}
+ .pn .ihx-step:last-child::before{display:none!important}
 }
-@media (prefers-reduced-motion:reduce){html body #app #iha-experience *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.pn *{transition:none!important}}
+}
 
-html body #app #iha-experience .ihx-price{padding-block:4px}
-
-/* ── Paleta de la aplicación (31/12/2026) ──
-   Las hojas anteriores definían superficies blancas para un tema claro que ya no existe; con los textos claros del tema actual,
-   la ficha de resultado, la vía express y la lista de control quedaban en blanco sobre blanco. Aquí se fija una sola paleta oscura
-   para todas las vistas de la aplicación. Cualquier color nuevo debe salir de estas variables. */
+/* ── Paleta de la aplicación (enero de 2027) ──
+   Una sola paleta nocturna para todas las vistas de la aplicación, la misma de iha-sistema.css. Cualquier color nuevo sale de estas variables. */
 html body[data-th][data-th]{
- --bg:#06101d!important;--surface:#0c1d31!important;--surface-2:#112840!important;
- --ink:#eef6ff!important;--muted:#cddbea!important;--line:#28506e!important;--line-strong:#4b86a8!important;
- --navy:#0c1d31!important;--on-navy:#eef6ff!important;--on-navy-muted:#cddbea!important;--on-navy-accent:#8ee3ff!important;
- --teal:#8ee3ff!important;--teal-soft:#12324a!important;--blue:#8ee3ff!important;--blue-soft:#12324a!important;--plum:#c9b8ff!important;--plum-soft:#2a2350!important;
- --gold:#f6d55c!important;--gold-soft:#2d2a12!important;--gold-line:#8a782d!important;
- --green:#86e3b4!important;--green-soft:#0f3328!important;--orange:#ffc27a!important;--orange-soft:#3a2810!important;--red:#ffabab!important;--red-soft:#41191f!important;
- --primary:#8ee3ff!important;--on-primary:#04111f!important;--focus:#b2f1ff!important;--wa:#0f7a43!important;--on-wa:#ffffff!important;
- --band-bg:#0c1d31!important;--band-ink:#eef6ff!important;--band-muted:#cddbea!important;--band-chip:#112840!important;--band-chip-line:#28506e!important;
- --sa:#0c1d31!important;--sb:#0c1d31!important;--ta:#0c1d31!important;--tb:#0c1d31!important;--th:#8ee3ff!important;--th-soft:#12324a!important;
- --cta:#8ee3ff!important;--cta-hover:#c4f3ff!important;--on-cta:#04111f!important;--cta2:#112840!important;--cta2-hover:#17385a!important;--on-cta2:#eef6ff!important;
- --link:#8ee3ff!important;--iha-paper:#0c1d31!important;--iha-highlight:#12324a!important;--iha-mist:#112840!important;
+ --bg:#050a1f!important;--surface:#0a143f!important;--surface-2:#101d58!important;
+ --ink:#eef4ff!important;--muted:#c3cfee!important;--line:#26387f!important;--line-strong:#5a78d8!important;
+ --navy:#0a143f!important;--on-navy:#eef4ff!important;--on-navy-muted:#c3cfee!important;--on-navy-accent:#79e4ff!important;
+ --teal:#79e4ff!important;--teal-soft:#12256b!important;--blue:#79e4ff!important;--blue-soft:#12256b!important;--plum:#c9b8ff!important;--plum-soft:#2b2468!important;
+ --gold:#ffc27a!important;--gold-soft:#33240f!important;--gold-line:#a8773a!important;
+ --green:#7fe9b8!important;--green-soft:#0d3446!important;--orange:#ffc27a!important;--orange-soft:#33240f!important;--red:#ffb0a4!important;--red-soft:#451b2b!important;
+ --primary:#79e4ff!important;--on-primary:#050a1f!important;--focus:#ffc27a!important;--wa:#0f7a43!important;--on-wa:#ffffff!important;
+ --band-bg:#0a143f!important;--band-ink:#eef4ff!important;--band-muted:#c3cfee!important;--band-chip:#101d58!important;--band-chip-line:#26387f!important;
+ --sa:#0a143f!important;--sb:#0a143f!important;--ta:#0a143f!important;--tb:#0a143f!important;--th:#79e4ff!important;--th-soft:#12256b!important;
+ --cta:#ffc27a!important;--cta-hover:#ffd7a6!important;--on-cta:#1b1029!important;--cta2:#101d58!important;--cta2-hover:#1a2c7c!important;--on-cta2:#eef4ff!important;
+ --link:#79e4ff!important;--iha-paper:#0a143f!important;--iha-highlight:#12256b!important;--iha-mist:#101d58!important;
 }
 html body[data-th] #app :is(input,select,textarea){color-scheme:dark}
