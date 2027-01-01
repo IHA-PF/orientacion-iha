@@ -30,8 +30,9 @@ try{
     assert.equal(await page.locator(".iha-global-feature-card, .iha-global-trust").count(),0,path+" no generic repeated blocks");
     assert.equal(await page.locator(".iha-global-actions a").count(),2,path+" two clear actions");
     assert.equal(await page.locator(".iha-global-visual").count(),0,path+" hero uses text and actions");
-    const style=await page.locator(".iha-global-hero").evaluate(n=>getComputedStyle(n).display);
-    assert.equal(style,"grid",path+" premium grid CSS should be active");
+    // Encabezado de 2027: una banda de lado a lado con la casa dibujada.
+    await page.locator(".iha-global-hero canvas.sis-casa").waitFor({state:"attached",timeout:9000});
+    assert.ok(await page.locator(".iha-global-hero").evaluate(n=>n.getBoundingClientRect().width>=document.documentElement.clientWidth-1),path+" full-width hero band");
    }
    assert.equal(errors.length,0,path+" browser errors "+JSON.stringify(errors));
    const dims=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.body.scrollWidth}));
@@ -94,18 +95,20 @@ try{
   if(path.includes("?lang=es")){
     const photo=await page.locator(".ihx-profile-photo").first().evaluate(el=>{el.loading="eager";return el.decode().then(()=>el.naturalWidth>0)});
     assert.ok(photo,path+" homepage photo loads");
-    // Like interior pages, the homepage hero starts below the fixed header.
-    assert.ok(hero&&hero.y>=style.headerHeight&&hero.y<style.headerHeight+60,path+" homepage begins beneath the header");
+    // El dibujo pasa por debajo del vidrio de la cabecera; el título empieza después de ella.
+    const titulo=await page.locator(".ihx-hero h1").boundingBox();
+    assert.ok(hero&&hero.y<=1&&titulo.y>=style.headerHeight,path+" hero under the glass, title below the header");
   }else{
     const bounds=await page.evaluate(()=>{
       const edges=selector=>{
         const {left,right}=document.querySelector(selector).getBoundingClientRect();
         return [Math.round(left),Math.round(right)];
       };
-      return [edges(".iha-nav-layout"),edges(".iha-global-hero"),edges("main.w"),edges("footer > .w")];
+      return [edges(".iha-nav-layout"),edges(".iha-global-hero-copy"),edges("main.w"),edges("footer > .w")];
     });
     assert.ok(bounds.every(([left,right])=>left===bounds[0][0]&&right===bounds[0][1]),path+" common grid");
-    assert.ok(hero&&hero.y>=style.headerHeight,path+" interior hero starts below the header");
+    const titulo=await page.locator(".iha-global-hero h1").boundingBox();
+    assert.ok(hero&&titulo.y>=style.headerHeight,path+" interior title starts below the header");
   }
   await page.evaluate(()=>window.scrollTo(0,550));
   await page.waitForFunction(()=>document.body.classList.contains("iha-glass-scrolled"),{timeout:3000});

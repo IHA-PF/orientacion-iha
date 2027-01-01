@@ -38,7 +38,7 @@ assert.match(read("index.html"),/<script src="\/iha-navigation\.js[^"]*" defer>/
 
 const publicHome=read("index.html")+read("iha-app.js")+read("tr-en.js");
 assert.ok(!publicHome.includes("Cuéntenos qué pasó. Le mostramos sus opciones en Colombia."));
-assert.ok(publicHome.includes("Exponga su situación")&&publicHome.includes("Set out your situation"));
+assert.ok(publicHome.includes("O cuéntelo con sus palabras")&&publicHome.includes("Or tell us in your own words"));
 // Solo vivienda: los cuestionarios y la carta no ofrecen temas de otros sectores; llevan al asesor.
 assert.ok(!/(Ofrezco en ella: anfitrión o vendedor|Trabajo en ella: conductor o repartidor)/.test(publicHome));
 assert.match(publicHome,/"a-cancelacion", "a-sobreventa", "a-desalojo", "a-anuncio", "a-cobros"\]/);

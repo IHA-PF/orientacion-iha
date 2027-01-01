@@ -42,7 +42,7 @@
    main.dataset.ihaServicePremium="ready";
    document.body.classList.add("iha-service-premium");
    if(location.pathname.includes("plan-anfitrion")||location.pathname.includes("compliance-plan")||location.pathname.includes("abonnement-hote")||location.pathname.includes("plano-anfitriao"))document.body.classList.add("iha-service-plan");
-   const planned=/(?:curso-en-linea|online-course|cours-en-ligne|curso-on-line|auditoria-de-trans|audit-de-transition|zoning-plan-pot|auditoria-de-transicao)/i.test(location.pathname);
+   const planned=/(?:curso-en-linea|online-course|cours-en-ligne|curso-on-line)/i.test(location.pathname);
    const editorial={"es":{"request":"Solicitar este servicio","price":"Honorarios","scope":"Alcance de la prestación","exclusions":"Exclusiones del servicio","timing":"Plazo de prestación"},"en":{"request":"Request this service","price":"Fees","scope":"Scope of service","exclusions":"Service exclusions","timing":"Service delivery timeframe"},"fr":{"request":"Demander cette prestation","price":"Honoraires","scope":"Périmètre de la prestation","exclusions":"Exclusions de la prestation","timing":"Délai de réalisation"},"pt":{"request":"Solicitar este serviço","price":"Honorários","scope":"Escopo da prestação","exclusions":"Exclusões do serviço","timing":"Prazo de prestação"}}[lang]||{"request":"Solicitar este servicio","price":"Honorarios","scope":"Alcance de la prestación","exclusions":"Exclusiones del servicio","timing":"Plazo de prestación"};
    // Keep planned/paused offers' original action and all existing price and service terms.
    if(!planned){
@@ -56,6 +56,8 @@
    const intro=node("div","iha-service-hero-copy");
    intro.append(node("span","iha-service-eyebrow",l.eyebrow));
    if(planned)intro.append(node("span","iha-service-state",l.planned));
+   const crumb=main.querySelector(":scope > .crumb");
+   if(crumb)intro.prepend(crumb);
    intro.append(heading,lead);
    const primary=link.cloneNode(true);
    primary.className="iha-service-hero-action";
@@ -72,10 +74,10 @@
    const artwork=node("div","iha-service-hero-art");
    artwork.setAttribute("aria-hidden","true");
    const mark=node("div","iha-service-art-inner");
-   // El recuadro muestra el precio del servicio (antes: «IHA · LEGAL 360», concepto interno).
-   const amountText=(price.querySelector("p")?.textContent||"").trim(),amount=amountText.match(/\$\s?[\d.,]+/);
+   // El recuadro muestra el precio del servicio, en la forma en que lo escribe cada idioma ($689.500, COP 689,500, 689 500 COP).
+   const amountText=(price.querySelector("p")?.textContent||"").trim(),amount=amountText.match(/\$\s?[\d.,]+|COP\s?\d+(?:[.,]\d+)*|\d+(?:\s\d{3})+(?=\s?COP)/);
    const priceWord=editorial.price;
-   if(amount){mark.append(node("span","iha-service-art-text",priceWord),node("span","iha-service-art-mark iha-service-art-price",amount[0].replace(/\s/g,"")),node("span","iha-service-art-text",amountText.slice(amountText.indexOf(amount[0])+amount[0].length).replace(/^[\s,]+/,"").split(/[.;]/)[0]))}
+   if(amount){mark.append(node("span","iha-service-art-text",priceWord),node("span","iha-service-art-mark iha-service-art-price",/^\$/.test(amount[0])?amount[0].replace(/\s/g,""):amount[0].replace(/\s/g,"\u00a0")),node("span","iha-service-art-text",amountText.slice(amountText.indexOf(amount[0])+amount[0].length).replace(/^[\s,]+/,"").match(/^(?:\([^)]*\)|[^.;(])*/)[0].trim()))}
    else mark.append(node("span","iha-service-art-mark","IHA"),node("span","iha-service-art-text","Soluciones Legales"));
    artwork.append(mark);hero.append(intro,artwork);
    const layout=node("div","iha-service-layout");

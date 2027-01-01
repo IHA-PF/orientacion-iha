@@ -67,7 +67,7 @@ try{
    assert.equal(await page.locator(".langs a[hreflang]").count(),3,path+" language links missing");
    const dim=await page.evaluate(()=>({vw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth}));
    assert.ok(dim.sw<=dim.vw+10,path+" has horizontal overflow "+JSON.stringify(dim));
-   const upcoming=/(?:curso-en-linea|online-course|cours-en-ligne|curso-on-line|auditoria-de-trans|audit-de-transition|zoning-plan-pot|auditoria-de-transicao)/.test(path);
+   const upcoming=/(?:curso-en-linea|online-course|cours-en-ligne|curso-on-line)/.test(path);
    assert.equal(await hero.locator(".iha-service-state").count(),upcoming?1:0,path+" upcoming status wrong");
    await page.locator("body.iha-nav-ready").waitFor({state:"attached"});
    const related=await page.locator("main section.rel a[href]").evaluateAll(a=>a.map(x=>new URL(x.href).pathname));

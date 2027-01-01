@@ -35,7 +35,8 @@ try{
    assert.equal(await page.locator("header .iha-nav-start").getAttribute("href"),want[2],url+" main action sends the case");
    // Cada entrada de menú tiene título y destino propio; ninguna se repite.
    const items=await page.locator("header .iha-nav-organised a.iha-nav-item").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
-   assert.equal(items.length,13,url+" only necessary menu entries");
+   // 16 desde enero de 2027: el menú «Recursos» ofrece tres herramientas gratuitas (plazos, simulador y carta).
+   assert.equal(items.length,16,url+" only necessary menu entries");
    const catalogueLinks=await menus.nth(1).locator("a.iha-nav-item").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
    assert.deepEqual(catalogueLinks,["guests","hosts","professionals"].map(id=>want[0]+"#"+id),url+" one canonical catalogue entry per audience");
    // 13/12/2026: the homepage uses the same header as every other page; the cinematic menu is gone.
@@ -80,5 +81,17 @@ try{
    console.log("Navigation",url,width,"OK");
    await page.close();
   }
+ }
+ // Letra más ancha (otro tipo de letra o texto ampliado): el botón pasa a dos líneas y el menú sigue dentro de la pantalla.
+ for(const lang of ["es","en","fr","pt"])for(const width of [390,360,320]){
+  const page=await browser.newPage({viewport:{width,height:844},reducedMotion:"reduce"});
+  await page.goto("http://127.0.0.1:8765/?lang="+lang,{waitUntil:"domcontentloaded"});
+  await page.locator("body.iha-nav-ready > header .iha-nav-mobile-button").waitFor({state:"visible",timeout:13000});
+  const margin=await page.evaluate(()=>{
+   for(const e of document.querySelectorAll("body > header *"))if(!e.closest("svg"))e.style.setProperty("letter-spacing",".06em","important");
+   return Math.round(innerWidth-document.querySelector("header .iha-nav-mobile-button").getBoundingClientRect().right);
+  });
+  assert.ok(margin>=8,lang+" "+width+" px: wider letters push the menu to "+margin+" px from the edge");
+  await page.close();
  }
 }finally{await browser.close();}

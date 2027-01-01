@@ -13,6 +13,7 @@ const CONTENIDO = [
   ["node", "scripts/iha-brand-coverage.mjs", "marca y estadísticas en todas las páginas"],
 ];
 const NAVEGADOR = [
+  ["node", "scripts/portada-estatica.mjs", "portada escrita en index.html", "--revisar"],
   ["node", "scripts/fichas-smoke.mjs", "cuestionarios, fichas de resultado y lectura"],
   ["node", "scripts/guia-smoke.mjs", "buscador de la guía y de la portada"],
   ["node", "scripts/browser-smoke.mjs", "precios y solicitud de servicio"],
